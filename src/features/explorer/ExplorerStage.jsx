@@ -10,19 +10,13 @@ const layouts = {
 }
 
 export default function ExplorerStage({ project }) {
-  const [view, setView] = useState(project.views[0])
+  // Each project remembers its screen, so peeking at another one does not lose it.
+  const [chosen, setChosen] = useState({})
+  const view = chosen[project.slug] ?? project.views[0]
+
   // Screens stay once they have been shown, so going back to one is instant.
   const [shown, setShown] = useState([{ project, view }])
-
-  const show = (nextProject, nextView) => {
-    setView(nextView)
-    if (!shown.some((screen) => screen.view === nextView)) {
-      setShown([...shown, { project: nextProject, view: nextView }])
-    }
-  }
-
-  // A different project was chosen: start at its first screen, in this same render.
-  if (!project.views.includes(view)) show(project, project.views[0])
+  if (!shown.some((screen) => screen.view === view)) setShown([...shown, { project, view }])
 
   return (
     <div className="flex flex-col border-y border-border laptop:border-x laptop:border-y-0">
@@ -52,11 +46,12 @@ export default function ExplorerStage({ project }) {
 
             return (
               <button
-                key={option.id}
+                // By position, so a focused button survives when the project changes around it.
+                key={index}
                 type="button"
                 aria-pressed={isActive}
                 aria-label={`${index + 1}, ${option.label}`}
-                onClick={() => show(project, option)}
+                onClick={() => setChosen({ ...chosen, [project.slug]: option })}
                 className="group grid size-11 place-items-center rounded-control laptop:w-9"
               >
                 <span

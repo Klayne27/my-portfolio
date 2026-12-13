@@ -3,9 +3,9 @@ import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import Footer from './Footer.jsx'
 import Header from './Header.jsx'
 
-// Every page opened directly has the key "default". Adding the path stops one page from
-// starting at another page's saved scroll position.
-const getScrollKey = ({ key, pathname }) => `${pathname}:${key}`
+// Every page opened directly has the key "default". Adding the full address stops one page
+// or section from starting at another one's saved scroll position.
+const getScrollKey = ({ key, pathname, search, hash }) => `${pathname}${search}${hash}:${key}`
 
 export default function Layout() {
   const location = useLocation()

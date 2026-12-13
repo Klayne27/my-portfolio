@@ -1,14 +1,34 @@
 import { useEffect, useRef, useState } from 'react'
 import { explorer } from '../../data/site.js'
 
+let hasArrived = false
+
+/*
+ * A link such as /?project=chassets opens at the explorer, not at the top of the page.
+ * Only on arrival: reloading or going back keeps the reader's place.
+ */
+function isSharedLink() {
+  if (hasArrived) return false
+  hasArrived = true
+
+  const { search, hash } = window.location
+  const [visit] = performance.getEntriesByType('navigation')
+  return visit?.type === 'navigate' && !hash && new URLSearchParams(search).has('project')
+}
+
 /*
  * The explorer loads separately, once the visitor gets close to it.
  * The frame keeps its final height from the start, so nothing below it moves when it arrives.
  */
 export default function ExplorerSection() {
+  const sectionRef = useRef(null)
   const frameRef = useRef(null)
   const [Explorer, setExplorer] = useState(null)
   const [hasFailed, setHasFailed] = useState(false)
+
+  useEffect(() => {
+    if (isSharedLink()) sectionRef.current.scrollIntoView()
+  }, [])
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -27,7 +47,7 @@ export default function ExplorerSection() {
   }, [])
 
   return (
-    <section id="explorer" tabIndex={-1} aria-labelledby="explorer-title" className="outline-none">
+    <section ref={sectionRef} id="explorer" tabIndex={-1} aria-labelledby="explorer-title" className="outline-none">
       <div className="page-container">
         <div className="border-t border-border py-section">
           <h2 id="explorer-title" className="max-w-[14em] text-heading">
