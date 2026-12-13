@@ -14,6 +14,8 @@ export default function ExplorerScreenBar({ project, activeIndex, onChoose }) {
               key={index}
               type="button"
               aria-pressed={isActive}
+              data-tooltip-id="tip"
+              data-tooltip-content={label}
               aria-label={`${index + 1}, ${label}`}
               onClick={() => onChoose(index)}
               className="group grid size-11 place-items-center rounded-control laptop:w-9"

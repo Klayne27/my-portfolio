@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useResolvedPath } from 'react-router-dom'
 
 const styles = {
   default:
@@ -9,12 +9,20 @@ const styles = {
   quiet: 'decoration-accent-text decoration-2 underline-offset-4 hover:underline',
 }
 
+/* Fades to another page. Links within the same page just scroll. */
+function PageLink({ to, ...props }) {
+  const { pathname } = useLocation()
+  const isOtherPage = useResolvedPath(to).pathname !== pathname
+
+  return <Link to={to} viewTransition={isOtherPage} {...props} />
+}
+
 /* Use `to` for pages on this site and `href` for everything else. */
 export default function TextLink({ to, href, variant = 'default', className = '', ...props }) {
   const classes = `rounded-frame ${styles[variant]} ${className}`
 
   return to ? (
-    <Link to={to} className={classes} {...props} />
+    <PageLink to={to} className={classes} {...props} />
   ) : (
     <a href={href} className={classes} {...props} />
   )

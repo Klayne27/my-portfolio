@@ -14,6 +14,7 @@ The personal website of Wayne Austria, a self-taught developer who mostly makes 
 - Contact links, with a button that copies the email address
 - A line under the header that shows how far down the page you are
 - A small label beside the mouse cursor that says what a click does. The normal cursor always stays visible
+- Short tooltips, and a quick fade between pages
 - Dark and light themes. The first visit follows the system setting, and a choice is remembered
 - Page navigation with a mobile menu, a skip link and a "not found" page
 
@@ -24,9 +25,7 @@ The personal website of Wayne Austria, a self-taught developer who mostly makes 
 
 ## Technologies
 
-**In use:** React 19, Vite 8, JavaScript, Tailwind CSS 4, React Router DOM 7, Framer Motion 15, ESLint, and the Schibsted Grotesk and Newsreader fonts.
-
-**Planned:** React Tooltip.
+**In use:** React 19, Vite 8, JavaScript, Tailwind CSS 4, React Router DOM 7, Framer Motion 15, React Tooltip 6, ESLint, and the Schibsted Grotesk and Newsreader fonts.
 
 ## Setup
 

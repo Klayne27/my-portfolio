@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phases C and D are done. E2 is built and verified, waiting for Wayne's review. Next task: E3, not started.
+**Current stage:** Phases C and D are done. E3 is built and verified, waiting for Wayne's review. It is the last task of Phase E. Next task: F1, not started.
 
 **Status words used here**
 - **Proposed:** recommended, waiting for Wayne's approval.
@@ -329,7 +329,7 @@ The email address in large type with a copy button that changes to "Copied" for 
 | Project previews | Swap the mat and screen in 240ms with a small horizontal shift | Tap | 100ms fade |
 | Scroll progress | 3px lime line filling the header divider. In light it rests on a dark rule | Same | No spring |
 | Cursor tag | A 7px lime square trails below the native cursor and opens into a label: Peek, Open, Next, Copy | Off | Off |
-| Tooltips | Icon-only controls and table cells | Not needed to understand anything | No movement |
+| Tooltips | Theme switch, numbered screen buttons and the squares in the tools table | Not needed to understand anything | No movement |
 | Page change | 240ms crossfade, then focus moves to the page heading | Same | Instant |
 
 **Cursor tag rules:** the native cursor always stays visible. The tag ignores pointer events, hides over plain text, and only runs on devices with hover and a precise pointer. Labels come from a `data-cursor` attribute, and the words are in `site.js`. Other links and buttons show the plain square. A thin edge in the background colour separates the tag from lime text. Its code loads only where it can run.
@@ -386,7 +386,7 @@ src/
   hooks/        useTheme.js, useExplorerParams.js, useMediaQuery.js, usePageMeta.js
   lib/          motion.js
   components/
-    layout/     Layout, Header, ScrollProgress, CursorTag, Footer, PageTransition
+    layout/     Layout, Header, ScrollProgress, CursorTag, Tooltips, Footer
     ui/         ThemeSwitch, TextLink, Button, ProjectMat, Screenshot, Swap, CopyButton
   features/
     hero/  selected-work/  explorer/  about/  tools/  contact/
@@ -399,7 +399,7 @@ src/
 App
   ThemeProvider
     Header (ThemeSwitch, ScrollProgress)
-    PageTransition
+    Pages, with the crossfade from the browser's View Transitions
       HomePage
         Hero > HeroSentence, HeroPreview
         SelectedWork > KlayneFeature, B2BFeature, ChassetsFeature
@@ -411,7 +411,7 @@ App
         Contact > CopyButton
       KlaynePage, B2BPage, NotFoundPage
     Footer
-    CursorTag
+    CursorTag, Tooltips
 ```
 
 `ProjectMat`, `Screenshot` and `Swap` (shows one screen at a time) are shared by the hero, selected work, explorer and project pages.
@@ -529,7 +529,7 @@ One task at a time. Every task needs approval before it starts and ends with a r
 
 - [x] **E1. Scroll progress.** *Needs: A4.* Accept: visible in both themes, smooth, no layout shift.
 - [x] **E2. Cursor tag.** *Needs: C1, D2.* Accept: follows every cursor rule in section 7.
-- [ ] **E3. Tooltips and page transitions.** *Needs: A4, C4.* Accept: focus lands on the new page heading.
+- [x] **E3. Tooltips and page transitions.** *Needs: A4, C4.* Accept: focus lands on the new page heading.
 
 ### Phase F: Project pages
 
@@ -585,3 +585,4 @@ Checked before launch:
 | 2026-12-13 | D3, tablet and mobile | List beside the stage with notes below on tablets, and an accordion with swipeable screens on phones. Fixed a fault from D1: if a visitor reached the explorer just as the page loaded, it sometimes never appeared (6 of 36 tries, and 0 of 90 after the fix). Tested in Chrome: 77 new checks pass at 320, 360, 430, 767, 768 and 1023px, including real swipes, turning the phone and a closed project. All earlier checks still pass. First-load JavaScript is 141.7 kB compressed of 150 kB, and the explorer adds 3.5 kB later |
 | 2026-12-13 | E1, scroll progress | A 3px lime line on the header divider, with a thin dark line under it, drawn over the page so nothing shifts. It also follows changes in page height. Tested in Chrome: 47 new checks pass at 360, 768, 1280 and 1600px in both themes, and with reduced motion. All earlier checks still pass. First-load JavaScript is 143.1 kB compressed of 150 kB, so about 7 kB is left. Load the cursor tag (E2) and the tooltips (E3) separately |
 | 2026-12-13 | E2, cursor tag | Next on the hero sentence, Peek on explorer names, Open on project, tools and contact links, Copy on the copy button. Klayne's three names keep the plain square, because hovering already shows their screen. `useMediaQuery` does the job planned for `usePointerType`, so that hook is dropped. Tested in Chrome: 71 new checks pass at 768, 1280 and 1600px in both themes, and it never loads on phones or with reduced motion. All earlier checks still pass. First-load JavaScript is 143.3 kB compressed of 150 kB, plus 0.9 kB on devices with a mouse |
+| 2026-12-13 | E3, tooltips and page transitions | A 240ms crossfade using View Transitions through React Router, so no `PageTransition` component is needed. Browsers without it change page at once. Focus moves to the new heading, or to the section in the link. React Tooltip loads on the first mouse move or key press, only on devices with a mouse. Story pages loaded separately in Phase F must keep the focus move working. Tested in Chrome: 83 new checks pass at 360, 768, 1280 and 1600px in both themes, and with reduced motion. All earlier checks still pass. First-load JavaScript is 143.8 kB compressed of 150 kB. React Tooltip adds 15.1 kB later |

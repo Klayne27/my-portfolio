@@ -3,6 +3,7 @@ import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import { useMediaQuery } from '../../hooks/useMediaQuery.js'
 import Footer from './Footer.jsx'
 import Header from './Header.jsx'
+import Tooltips from './Tooltips.jsx'
 
 // Every page opened directly has the key "default". Adding the full address stops one page
 // or section from starting at another one's saved scroll position.
@@ -12,17 +13,22 @@ const getScrollKey = ({ key, pathname, search, hash }) => `${pathname}${search}$
 const CursorTag = lazy(() => import('./CursorTag.jsx').catch(() => ({ default: () => null })))
 
 export default function Layout() {
-  const hasMouse = useMediaQuery(
-    '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
-  )
+  const hasMouse = useMediaQuery('(hover: hover) and (pointer: fine)')
+  const allowsMotion = useMediaQuery('(prefers-reduced-motion: no-preference)')
   const location = useLocation()
   const mainRef = useRef(null)
+  const lastPath = useRef(location.pathname)
 
   // ScrollRestoration scrolls to the section in the URL. This moves keyboard focus there too.
+  // On a new page without a section, focus goes to the heading, so it is read out.
   useEffect(() => {
-    if (location.hash) {
-      document.getElementById(location.hash.slice(1))?.focus({ preventScroll: true })
-    }
+    const isNewPage = location.pathname !== lastPath.current
+    lastPath.current = location.pathname
+
+    const target = location.hash
+      ? document.getElementById(location.hash.slice(1))
+      : isNewPage && mainRef.current.querySelector('h1')
+    if (target) target.focus({ preventScroll: true })
   }, [location])
 
   return (
@@ -43,7 +49,8 @@ export default function Layout() {
       </main>
       <Footer />
       <ScrollRestoration getKey={getScrollKey} />
-      {hasMouse && (
+      {hasMouse && <Tooltips />}
+      {hasMouse && allowsMotion && (
         <Suspense fallback={null}>
           <CursorTag />
         </Suspense>

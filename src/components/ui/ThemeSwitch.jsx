@@ -1,3 +1,4 @@
+import { themeTips } from '../../data/site.js'
 import { useTheme } from '../../hooks/useTheme.js'
 
 function SunIcon() {
@@ -35,6 +36,9 @@ export default function ThemeSwitch() {
       role="switch"
       aria-checked={isDark}
       aria-label="Dark theme"
+      data-tooltip-id="tip"
+      data-tooltip-content={themeTips[theme]}
+      data-tooltip-place="bottom"
       onClick={toggleTheme}
       className="group grid h-11 w-16 place-items-center rounded-control"
     >

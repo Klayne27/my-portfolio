@@ -7,7 +7,7 @@ export default function B2BPage() {
 
   return (
     <div className="page-container py-section">
-      <h1 className="text-hero">B2B Billiards</h1>
+      <h1 tabIndex={-1} className="text-hero outline-none">B2B Billiards</h1>
       <p className="mt-4 text-text-muted">This page is not built yet.</p>
       <p className="mt-8">
         <TextLink to="/#work">Back to my work</TextLink>

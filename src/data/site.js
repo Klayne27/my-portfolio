@@ -22,6 +22,8 @@ export const cursorLabels = {
   copy: 'Copy',
 }
 
+export const themeTips = { dark: 'Switch to light', light: 'Switch to dark' }
+
 export const selectedWork = {
   title: 'Selected work',
   klayne: {
@@ -74,6 +76,8 @@ export const toolsSection = {
   toolLabel: 'Tool',
   usedLabel: 'Used',
   unusedLabel: 'Not used',
+  // "React in Klayne"
+  join: 'in',
 }
 
 export const contact = {

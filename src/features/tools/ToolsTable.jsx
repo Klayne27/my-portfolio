@@ -100,7 +100,11 @@ export default function ToolsTable() {
                     >
                       {uses(project, tool) && (
                         // The edge keeps the square visible in the light theme, where lime alone is too pale.
-                        <span className="block size-3.5 border border-accent-text bg-accent" />
+                        <span
+                          data-tooltip-id="tip"
+                          data-tooltip-content={`${tool.name} ${toolsSection.join} ${project.name}`}
+                          className="block size-3.5 border border-accent-text bg-accent"
+                        />
                       )}
                       <span className="sr-only">
                         {uses(project, tool) ? toolsSection.usedLabel : toolsSection.unusedLabel}

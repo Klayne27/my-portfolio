@@ -55,7 +55,7 @@ export default function HeroSentence({ projects, activeSlug, onNext }) {
   const arrive = { duration: (total / 3) * 2, delay: total / 3, ease }
 
   return (
-    <h1 className="text-hero">
+    <h1 tabIndex={-1} className="text-hero outline-none">
       {hero.greeting} {hero.built}{' '}
       <button
         type="button"

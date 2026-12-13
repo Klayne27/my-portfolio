@@ -26,3 +26,18 @@
   transition-property: color, background-color, border-color, fill, stroke;
   transition-duration: var(--duration-change);
 }
+
+/* Moving to another page is a short crossfade. */
+html:not([data-theme-change])::view-transition-group(root),
+html:not([data-theme-change])::view-transition-old(root),
+html:not([data-theme-change])::view-transition-new(root) {
+  animation-duration: var(--duration-change);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-theme-change])::view-transition-group(root),
+  html:not([data-theme-change])::view-transition-old(root),
+  html:not([data-theme-change])::view-transition-new(root) {
+    animation: none;
+  }
+}

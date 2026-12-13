@@ -6,7 +6,7 @@ export default function NotFoundPage() {
 
   return (
     <div className="page-container grid gap-6 py-section">
-      <h1 className="max-w-[12em] text-hero">
+      <h1 tabIndex={-1} className="max-w-[12em] text-hero outline-none">
         There’s <span className="highlight">nothing</span> at this address.
       </h1>
       <p className="measure text-text-secondary">
