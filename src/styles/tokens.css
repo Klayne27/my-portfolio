@@ -1,0 +1,105 @@
+/*
+ * Raw design values. BLUEPRINT.md section 5 explains each one.
+ * index.css turns these into Tailwind utilities, so components never read them directly.
+ * To add a theme, copy the light block and change its values.
+ */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --raw-background: #141513;
+  --raw-surface: #1c1d1a;
+  --raw-surface-raised: #262822;
+
+  --raw-text-primary: #efefe8;
+  --raw-text-secondary: #bdbeb4;
+  --raw-text-muted: #92948a;
+
+  --raw-border: #31332d;
+  --raw-border-strong: #6b6f63;
+
+  --raw-accent: #b8f135;
+  --raw-accent-hover: #cbf95c;
+  --raw-accent-text: #b8f135;
+  --raw-on-accent: #141513;
+
+  /* Emphasised words: lime text here, a lime highlight in the light theme. */
+  --raw-mark: transparent;
+  --raw-on-mark: #b8f135;
+
+  --raw-hover: #232520;
+  --raw-pressed: #2c2f28;
+  --raw-focus: #b8f135;
+
+  --raw-tooltip: #efefe8;
+  --raw-on-tooltip: #141513;
+  --raw-frame: #3a3d35;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --raw-background: #f0f1ec;
+  --raw-surface: #e6e8e0;
+  --raw-surface-raised: #fbfcf9;
+
+  --raw-text-primary: #171814;
+  --raw-text-secondary: #44473e;
+  --raw-text-muted: #5f6357;
+
+  --raw-border: #cdd0c4;
+  --raw-border-strong: #7f8475;
+
+  --raw-accent: #b8f135;
+  --raw-accent-hover: #a9e022;
+  --raw-accent-text: #456300;
+  --raw-on-accent: #171814;
+
+  --raw-mark: #b8f135;
+  --raw-on-mark: #171814;
+
+  --raw-hover: #dcdfd4;
+  --raw-pressed: #d0d4c6;
+  --raw-focus: #171814;
+
+  --raw-tooltip: #171814;
+  --raw-on-tooltip: #f0f1ec;
+  --raw-frame: #171814;
+}
+
+:root {
+  --duration-feedback: 140ms;
+  --duration-change: 240ms;
+  --duration-scene: 420ms;
+
+  --page-gutter: 20px;
+  --section-space: 72px;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --page-gutter: 32px;
+    --section-space: 112px;
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --page-gutter: 48px;
+  }
+}
+
+@media (width >= 90rem) {
+  :root {
+    --section-space: 168px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-feedback: 0ms;
+    --duration-change: 100ms;
+    --duration-scene: 0ms;
+  }
+}

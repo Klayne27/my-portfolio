@@ -1,0 +1,133 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/schibsted-grotesk/wght.css';
+@import '@fontsource-variable/newsreader/wght.css';
+@import './tokens.css';
+@import './base.css';
+
+/* Remove Tailwind's default design choices, so only approved values can be used. */
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --breakpoint-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --blur-*: initial;
+  --ease-*: initial;
+  --animate-*: initial;
+
+  --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Newsreader Variable', ui-serif, Georgia, serif;
+
+  --text-hero: clamp(2.5rem, 6vw, 5.5rem);
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.035em;
+  --text-hero--font-weight: 600;
+
+  --text-heading: clamp(1.875rem, 3.5vw, 3rem);
+  --text-heading--line-height: 1.08;
+  --text-heading--letter-spacing: -0.025em;
+  --text-heading--font-weight: 600;
+
+  --text-title: clamp(1.5rem, 2.5vw, 2.25rem);
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.02em;
+  --text-title--font-weight: 600;
+
+  --text-story: 1.25rem;
+  --text-story--line-height: 1.55;
+
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.55;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.4;
+  --text-small--font-weight: 450;
+
+  --breakpoint-tablet: 48rem;
+  --breakpoint-laptop: 64rem;
+  --breakpoint-desktop: 90rem;
+
+  --container-page: 1360px;
+
+  --radius-frame: 2px;
+  --radius-control: 4px;
+
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --default-transition-timing-function: var(--ease-standard);
+}
+
+/* Inline, so utilities point at the raw values and follow the nearest data-theme. */
+@theme inline {
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-background: var(--raw-background);
+  --color-surface: var(--raw-surface);
+  --color-surface-raised: var(--raw-surface-raised);
+  --color-text-primary: var(--raw-text-primary);
+  --color-text-secondary: var(--raw-text-secondary);
+  --color-text-muted: var(--raw-text-muted);
+  --color-border: var(--raw-border);
+  --color-border-strong: var(--raw-border-strong);
+  --color-accent: var(--raw-accent);
+  --color-accent-hover: var(--raw-accent-hover);
+  --color-accent-text: var(--raw-accent-text);
+  --color-on-accent: var(--raw-on-accent);
+  --color-hover: var(--raw-hover);
+  --color-pressed: var(--raw-pressed);
+  --color-focus: var(--raw-focus);
+  --color-tooltip: var(--raw-tooltip);
+  --color-on-tooltip: var(--raw-on-tooltip);
+  --color-frame: var(--raw-frame);
+
+  --spacing-gutter: var(--page-gutter);
+  --spacing-section: var(--section-space);
+
+  --default-transition-duration: var(--duration-feedback);
+}
+
+@utility page-container {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* Keep reading text under about 62 characters a line. Newsreader is narrower, so it needs less. */
+@utility measure {
+  max-width: 28em;
+}
+
+@utility measure-story {
+  max-width: 25em;
+}
+
+@utility duration-change {
+  --tw-duration: var(--duration-change);
+  transition-duration: var(--duration-change);
+}
+
+@utility duration-scene {
+  --tw-duration: var(--duration-scene);
+  transition-duration: var(--duration-scene);
+}
+
+/*
+ * Emphasised words in large headings.
+ * The fill stops just below the line above, so it never covers that line's descenders.
+ * The gradient is a single flat colour: it is the only way to size a background per line.
+ * The negative margin keeps the words in the same place in both themes.
+ */
+@utility highlight {
+  margin-inline: -0.08em;
+  padding-inline: 0.08em;
+  background-image: linear-gradient(var(--raw-mark), var(--raw-mark));
+  background-repeat: no-repeat;
+  background-position: 0 0.23em;
+  background-size: 100% 0.99em;
+  color: var(--raw-on-mark);
+}

@@ -1,0 +1,519 @@
+# Portfolio blueprint
+
+The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
+
+**Current stage:** Phase A. A1 and A2 are done. Next task: A3, waiting for approval to start.
+
+**Status words used here**
+- **Proposed:** recommended, waiting for Wayne's approval.
+- **Approved:** confirmed by Wayne. Changing it needs a new decision.
+- **Open:** needs information.
+
+The whole blueprint was approved on 2026-12-13. Approving the blueprint does not start any task: each task in section 10 still needs its own go-ahead. Copy drafts are approved in B1 and images in B2.
+
+## Contents
+
+1. [Decision log](#1-decision-log)
+2. [Open questions](#2-open-questions)
+3. [Project facts](#3-project-facts)
+4. [Design direction](#4-design-direction)
+5. [Design tokens](#5-design-tokens)
+6. [Pages and sections](#6-pages-and-sections)
+7. [Interactions](#7-interactions)
+8. [Architecture](#8-architecture)
+9. [Images](#9-images)
+10. [Implementation phases](#10-implementation-phases)
+11. [Quality targets](#11-quality-targets)
+12. [Progress log](#12-progress-log)
+
+---
+
+## 1. Decision log
+
+| # | Decision | Reason | Status |
+|---|---|---|---|
+| D1 | The site introduces him as Wayne Austria | Easy to find, and keeps "Klayne" as the name of the app | Approved |
+| D2 | Ourverse and the bar exam planner are anonymized: demo content, no names or photos, no links to live sites or repos | They were made for a real person | Approved |
+| D3 | B2B Billiards is labelled a concept for a real hall | It was not commissioned | Approved |
+| D4 | Contact shows GitHub, email, YouTube, Facebook, Instagram and X | Wayne's choice | Approved |
+| D5 | Dark editorial look, off-white text, lime accent, full light theme | From the brief | Approved |
+| D6 | "Made for someone" is the organizing idea, and project mats are the only other colour | True of nearly every project, and it keeps decoration out | Approved |
+| D7 | Colour tokens in section 5 | Text contrast checked in both themes | Approved |
+| D8 | Schibsted Grotesk and Newsreader | Editorial, readable, self-hosted | Approved |
+| D9 | Hero is an interactive sentence | Introduces Wayne and the work in one move | Approved |
+| D10 | Explorer is a list, a stage and notes, filtered by who each project was for | More personal than filtering by technology, still familiar to use | Approved |
+| D11 | Only Klayne and B2B Billiards get their own pages | Avoids thin pages | Approved |
+| D12 | The native cursor is never hidden | A custom cursor should not cost usability | Approved |
+| D13 | No Zustand and no Immer | Only the theme and the explorer have shared state | Approved |
+| D14 | JavaScript, not TypeScript | Small site, and the preferred stack | Approved |
+| D15 | No SKILL.md | CLAUDE.md and this file already cover the workflow | Approved |
+| D16 | PWA is the last, optional phase | From the brief | Approved |
+| D17 | Oathbreakers is left out of the portfolio | It is not deployed anywhere | Approved |
+| D18 | Timeblocker is left out of the portfolio | Wayne's choice | Approved |
+| D19 | Chassets appears under both "One person" and "Myself", so a project can have more than one `madeFor` value | It was made for Wayne and someone else | Approved |
+| D20 | The "590 hours" note may be shown | Confirmed by Wayne | Approved |
+| D21 | Wayne handles all commits, pushes and deployments. Remote: `https://github.com/Klayne27/my-portfolio.git` | Wayne's choice | Approved |
+
+## 2. Open questions
+
+| # | Question | Blocks |
+|---|---|---|
+| Q8 | Should the site link to the live Chassets app? Its code lists profile names on the lock screen before a PIN is entered. Suggestion: show demo screenshots and leave out the live link | B1 |
+| Q9 | Is the Facebook link fine, given that its address shows a different name from Wayne Austria? | B1 |
+
+## 3. Project facts
+
+Checked on 2026-12-13 against docs, dependencies, routes, data models and key screens. Not every file was read and no app was tested while logged in. Do not add a claim to the site that is not supported here or confirmed by Wayne.
+
+| Project | Year | Made for | What it is | State |
+|---|---|---|---|---|
+| Klayne | 2025 to 2026 | A community | Social app for people who study | Live at `https://klayne.onrender.com` |
+| B2B Billiards | 2026 | A business | Table booking for a 3-table billiards hall | Core build complete. Live at `https://b2bbilliards.netlify.app` |
+| Chassets | 2026 | Myself and one person | Budget app in Philippine pesos | Looks feature complete. Live at `https://chassets.netlify.app` |
+| Ourverse | 2026 | One person | Private app shared by two people | Looks feature complete, shown as demo only |
+| Bar exam planner | 2026 | One person | Study planner for the Philippine bar exam | Live, not linked (D2) |
+| Albion market simulator | 2025 | Myself | Real game market prices with pretend trading | Live at `https://wayne-albion-market.netlify.app` |
+
+### Verified features
+
+- **Klayne:** posts with images, video, polls and scheduling. Direct, group and public chat with voice messages. Focus timer, live study sessions, streaks, levels, badges and leaderboards. Wardrobe of unlockable rings, fonts and nameplates. Todo lists, community board, daily Wordle, notifications, installable. Started June 2, 2025, paused about six months, then resumed.
+- **B2B Billiards:** live open or closed status and free tables. Booking without an account. GCash payment with screenshot upload and a countdown. Status page with a booking code. Owner panel for payments, today's schedule, walk-ins, refunds and settings. The database refuses a second booking for the same table and hour.
+- **Chassets:** accounts, income, expenses and transfers. Budgets with alerts, repeating bills, loans, calendar, receipt photos, charts, PIN lock, several profiles, ten colour themes, installable.
+- **Ourverse:** memories, timeline, sealed letters, voice notes, shared playlist, calendar, and a bucket list where both people must agree. A photo booth two people can use from different places, with a photo strip editor. Installable.
+- **Bar exam planner:** six law subjects as a syllabus that opens level by level and can be ticked off. Progress charts, search, notes and flashcards that can be reviewed for a whole section.
+- **Albion market simulator:** search and filter by city, tier, quality and type. Buy and sell with pretend silver, and an inventory. It has no price history, so never call it a price tracker.
+
+### Public links
+
+Provided or confirmed by Wayne for publishing. All responded on 2026-12-13.
+
+| Label | Link |
+|---|---|
+| Email | `weavonklayne@gmail.com` |
+| GitHub | `https://github.com/Klayne27` |
+| YouTube | `https://www.youtube.com/@wayne_austria` |
+| Facebook | `https://www.facebook.com/kleavonwayne.dufourt` |
+| Instagram | `https://www.instagram.com/weavon_klayne/` |
+| X | `https://x.com/coVertKlayne` |
+
+### Tools used where
+
+From each project's package files.
+
+| Tool | Klayne | B2B | Chassets | Ourverse | Bar planner | Albion |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| JavaScript | x | x | x | x | x | x |
+| React | x | x | x | x | x | x |
+| Tailwind CSS | x | x | x | x | x | x |
+| TanStack Query | x | x | x | x | x | x |
+| Node.js and Express | x | x | x | x | x | |
+| MongoDB | x | x | x | x | x | |
+| Cloudinary | x | x | x | x | | |
+| Framer Motion | | x | x | x | x | |
+| Zustand | x | | x | x | x | |
+| Recharts | x | | x | | x | |
+| Socket.IO | x | | | x | | |
+| Firebase | x | | | | | |
+| Redux Toolkit | | | | | | x |
+
+## 4. Design direction
+
+### Made for someone
+
+Wayne mostly builds for specific people: study friends, a local hall, someone close to him, himself. The site is organized around that.
+
+The site itself is charcoal, off-white and lime. **Other colour only enters through the projects.** Each screenshot sits on a flat mat in that project's own colour, like a print on coloured card. The mats change as visitors explore.
+
+### Principles
+
+1. Layout, type, spacing and borders create interest. Decoration does not.
+2. Every interaction reveals something about the work or gives feedback.
+3. Sections have different compositions. Content often starts at column 4 or 5, with the left side used for notes.
+4. Show, then say. Short text beside real screens.
+
+The list of banned patterns and the copy rules live in [CLAUDE.md](CLAUDE.md).
+
+## 5. Design tokens
+
+### Colour
+
+| Token | Dark | Light | Use |
+|---|---|---|---|
+| `--color-background` | `#141513` | `#F0F1EC` | Page |
+| `--color-surface` | `#1C1D1A` | `#E6E8E0` | Explorer panels |
+| `--color-surface-raised` | `#262822` | `#FBFCF9` | Mobile menu |
+| `--color-text-primary` | `#EFEFE8` | `#171814` | Headings, body |
+| `--color-text-secondary` | `#BDBEB4` | `#44473E` | Supporting text |
+| `--color-text-muted` | `#92948A` | `#5F6357` | Years, captions |
+| `--color-border` | `#31332D` | `#CDD0C4` | Decorative dividers only |
+| `--color-border-strong` | `#6B6F63` | `#7F8475` | Edges of controls, on background or surface |
+| `--color-accent` | `#B8F135` | `#B8F135` | Lime fills |
+| `--color-accent-hover` | `#CBF95C` | `#A9E022` | Hovered lime fills |
+| `--color-accent-text` | `#B8F135` | `#456300` | Accent text and links |
+| `--color-on-accent` | `#141513` | `#171814` | Text on lime |
+| `--color-hover` | `#232520` | `#DCDFD4` | Hovered rows and controls |
+| `--color-pressed` | `#2C2F28` | `#D0D4C6` | Pressed controls |
+| `--color-focus` | `#B8F135` | `#171814` | Focus ring, 2px with a 3px offset |
+| `--color-tooltip` | `#EFEFE8` | `#171814` | Tooltip background |
+| `--color-on-tooltip` | `#141513` | `#F0F1EC` | Tooltip text |
+| `--color-frame` | `#3A3D35` | `#171814` | 1px line around screenshots |
+
+Rules:
+- In dark, lime may be text, a line or a fill.
+- In light, lime is only a fill behind dark text. On the light background it has a contrast of 1.18:1, so it is never text or a thin line there.
+- Emphasised words in large headings use the `highlight` utility: lime text in dark, a flat lime fill in light. Do not build this by hand, because a plain background covers the letters on the line above.
+- Muted text is not used on pressed backgrounds.
+- No shadows. No form tokens until the site has a form.
+
+### Project mats
+
+| Project | Mat | Source |
+|---|---|---|
+| Klayne | `#1D9BF0` | Estimated from screenshots. Confirm in B1 |
+| B2B Billiards | `#0A0A0C` with a `#449BFF` line | Its stylesheet |
+| Chassets | `#F8D2E0` | Its stylesheet |
+| Ourverse | `#D8C7EF` | Its stylesheet |
+| Bar exam planner | `#0A1628` with a `#C9A84C` line | Its Tailwind config |
+| Albion market simulator | `#212A55` | Its source |
+
+No text is placed on a mat. Dark mats get a `--color-frame` outline so they stay visible in the dark theme.
+
+### Type
+
+- **Schibsted Grotesk Variable:** headings, interface, body.
+- **Newsreader Variable:** longer notes and project stories only.
+
+| Role | Size | Weight | Line height | Tracking |
+|---|---|---|---|---|
+| Hero sentence | `clamp(2.5rem, 6vw, 5.5rem)` | 600 | 1.02 | -0.035em |
+| Section heading | `clamp(1.875rem, 3.5vw, 3rem)` | 600 | 1.08 | -0.025em |
+| Project title | `clamp(1.5rem, 2.5vw, 2.25rem)` | 600 | 1.15 | -0.02em |
+| Story text (Newsreader) | 1.25rem | 400 | 1.55 | 0 |
+| Body | 1.0625rem | 400 | 1.55 | 0 |
+| Small | 0.875rem | 450 | 1.4 | 0 |
+
+Text lines stay under 62 characters, using the `measure` utility for body text and `measure-story` for Newsreader. Sentence case everywhere.
+
+### Space and shape
+
+- Scale in px: 4, 8, 12, 16, 24, 32, 48, 72, 112, 168.
+- Section spacing: 112 to 168 on desktop, 72 on mobile.
+- Grid: 12 columns, 1360px maximum. Page gutters: 20 mobile, 32 tablet, 48 desktop.
+- Breakpoints: mobile under 768, tablet 768 to 1023, laptop 1024 to 1439, desktop from 1440.
+- Radius: 2px for frames, 4px for controls.
+
+### Motion
+
+| Token | Value | Use |
+|---|---|---|
+| `--duration-feedback` | 140ms | Hover, press |
+| `--duration-change` | 240ms | Swapping words, screens, panels |
+| `--duration-scene` | 420ms | Theme wipe, page change |
+| `--ease-standard` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | Everything except the scroll spring |
+
+Only the hero has an entrance animation. Other sections do not animate in on scroll.
+
+## 6. Pages and sections
+
+| Route | Page |
+|---|---|
+| `/` | Home |
+| `/work/klayne` | Klayne story |
+| `/work/b2b-billiards` | B2B Billiards story |
+| `*` | Not found, with a link home |
+
+All copy below is a draft until approved in B1.
+
+### Header and footer
+
+"Wayne Austria" on the left. Work, About, Contact and the theme switch on the right. The header stays at the top and its bottom divider is the scroll progress bar. On mobile the name and switch stay visible and a menu button opens the three links at full width. The footer is one line: name, year, GitHub.
+
+### Hero
+
+> I'm Wayne. I built **a study app** for **friends who study online**.
+
+The two marked parts are one button. Pressing it moves to the next project, changing the words, mat and screenshot together.
+
+| Project | What | For |
+|---|---|---|
+| Klayne | a study app | friends who study online |
+| B2B Billiards | a booking site | a billiards hall |
+| Chassets | a budget app | me and someone I know |
+| Albion | a market simulator | a game I play |
+
+- Supporting line: "Self-taught developer. I mostly make web apps for people I know."
+- Link: "See the work"
+- It never changes by itself.
+- Desktop: the sentence spans columns 1 to 8 and the preview overlaps columns 7 to 12. Mobile: the preview sits below the sentence.
+- Space for the longest sentence is reserved so nothing below moves.
+
+### Selected work
+
+Three different layouts.
+
+1. **Klayne.** Full width, with one large screen on its mat. Three names change the screen on hover, focus or tap: "Study together", "Talk", "Level up". Links: "Read the story", "Visit Klayne".
+2. **B2B Billiards.** Columns 4 to 12. The booking grid beside the owner's view. Label: "Concept for a real hall in Caloocan". Link: "Read the story".
+3. **Chassets.** Text in columns 1 to 5, two phone screens in columns 7 to 11. Link: "Open in the explorer".
+
+### Project explorer
+
+Heading: "Everything I've made, by who it's for".
+
+One framed workspace with three parts.
+
+- **List:** filters, then project names with their year. Filters: Everyone, A community, One person, A business, Myself. A project can appear under more than one.
+- **Stage:** the mat, the screenshot and numbered buttons for more views.
+- **Notes:** what it is, who it was for, three highlights, tools, state, links.
+
+| Action | Result |
+|---|---|
+| Hover or focus a name | Shows that project after 120ms, without selecting it |
+| Click, Enter or Space | Selects it and updates the URL |
+| Leave the list | Returns to the selected project |
+| Up and Down, Home and End | Move through the list |
+| Choose a filter | Shortens the list. If the selected project is hidden, the first visible one is selected |
+
+- First visit shows Klayne selected.
+- The URL holds the state: `/?project=chassets&for=myself`. Unknown values fall back to the default. Selecting a project adds a history entry, and peeking does not.
+- **Desktop and laptop:** three columns, about 3 / 6 / 3.
+- **Tablet:** list beside the stage, notes below.
+- **Mobile:** an accordion. Tapping a name opens its swipeable screens and notes under it. One open at a time.
+- Desktop and tablet use the vertical tabs pattern with manual activation. Mobile uses buttons with `aria-expanded`.
+
+### About
+
+Text in columns 5 to 10, with a margin note on the left.
+
+> I taught myself to code by building things I wanted to use. In June 2025 I started Klayne, a place to study with friends online. I worked on it every day, stopped for six months, then came back and saw how much I had learned.
+>
+> Since then I've kept making things for people around me. I like the part where someone actually uses it.
+
+Margin note: "590 hours of focus time logged in my own app."
+
+### Tools
+
+Heading: "What I used, and where". The table from section 3, with lime squares for the marks. Hovering or focusing a row highlights its projects. Project names open that project in the explorer. HTML and CSS are mentioned in one line above the table. On mobile each tool lists its project names as text.
+
+### Contact
+
+> Have something in mind? Write to me.
+
+The email address in large type with a copy button that changes to "Copied" and announces it to screen readers. Below it, a text list: GitHub, YouTube, Facebook, Instagram, X. There is no form.
+
+### Project pages
+
+- **Klayne:** what it is, why it exists, four areas (study, talk, level up, play), one hard part explained in plain words, what Wayne would change.
+- **B2B Billiards:** booking a table step by step, the owner's side, how two people are stopped from booking the same table.
+- Wayne supplies or confirms the personal parts. Each page ends with a link to the other.
+
+## 7. Interactions
+
+| Feature | Behaviour | Touch | Reduced motion |
+|---|---|---|---|
+| Theme switch | Flat rocker switch that tips when pressed. The new theme wipes down the page in 420ms using View Transitions, with a short crossfade where that is unsupported | Same | Instant |
+| Project previews | Swap the mat and screen in 240ms with a small horizontal shift | Tap | 100ms fade |
+| Scroll progress | 3px lime line filling the header divider. In light it rests on a dark rule | Same | No spring |
+| Cursor tag | A 7px lime square trails below the native cursor and opens into a label: Peek, Open, Next, Copy | Off | Off |
+| Tooltips | Icon-only controls and table cells | Not needed to understand anything | No movement |
+| Page change | 240ms crossfade, then focus moves to the page heading | Same | Instant |
+
+**Cursor tag rules:** the native cursor always stays visible. The tag ignores pointer events, hides over plain text, and only runs on devices with hover and a precise pointer. Labels come from a `data-cursor` attribute.
+
+**Theme rules:** the first visit follows the system setting. A choice is saved in `localStorage` under `theme`. An inline script in `index.html` sets the theme before the first paint and still works if storage is blocked. The switch is a button with `role="switch"` and a clear label.
+
+## 8. Architecture
+
+| Area | Choice | Reason |
+|---|---|---|
+| App | React 19, Vite 8, JavaScript | Preferred stack |
+| Styling | Tailwind CSS 4 with `@tailwindcss/vite` | Works directly with CSS variables |
+| Routing | `react-router-dom` 7 | Preferred. Version 8 uses the `react-router` package, so a later upgrade is mostly an import change |
+| Animation | `framer-motion` 15 with `LazyMotion` | Preferred, and loads only the features used |
+| Tooltips | `react-tooltip` 6 | Preferred |
+| Fonts | `@fontsource-variable/schibsted-grotesk`, `@fontsource-variable/newsreader` | Served from the site itself |
+| Icons | A few local SVG components | Too few to need a library |
+| Hosting | Netlify suggested | Already used for other projects. Decide in G3 |
+
+### State
+
+| State | Where it lives |
+|---|---|
+| Theme | `ThemeProvider` context and the `data-theme` attribute |
+| Explorer selection and filter | URL search parameters |
+| Explorer peek, hero position, mobile menu | Local component state |
+| Cursor and scroll position | Motion values, so React does not re-render |
+
+Add Zustand or Immer only if this table stops being enough, and ask first.
+
+### Theme system
+
+1. `tokens.css` holds raw values. Dark is on `:root`, light on `[data-theme="light"]`.
+2. `index.css` maps them to Tailwind with `@theme inline`, giving utilities such as `bg-background` and `text-accent-text`. The Tailwind names must not refer to themselves, so raw values use a `--raw-` prefix and the names in section 5 are the public ones.
+3. Components use only those utilities. No hex values and no `dark:` classes. Tailwind's own colours, text sizes, shadows and radii are removed, so classes such as `text-lg` or `bg-red-500` do nothing.
+   Breakpoints are named `tablet`, `laptop` and `desktop`.
+4. A mat is set with a `--project-mat` variable that comes from project data.
+
+A new theme is one more block in `tokens.css`.
+
+### Folder structure
+
+```text
+index.html
+public/
+  projects/<slug>/
+src/
+  main.jsx
+  App.jsx
+  styles/       index.css, tokens.css, base.css, transitions.css
+  data/         projects.js, tools.js, links.js
+  context/      ThemeProvider.jsx
+  hooks/        useTheme.js, useExplorerParams.js, usePointerType.js, usePageMeta.js
+  lib/          motion.js
+  components/
+    layout/     Header, ScrollProgress, CursorTag, Footer, PageTransition
+    ui/         ThemeSwitch, TextLink, Button, ProjectMat, Screenshot, CopyButton
+  features/
+    hero/  selected-work/  explorer/  about/  tools/  contact/
+  pages/        HomePage, KlaynePage, B2BPage, NotFoundPage
+```
+
+### Component tree
+
+```text
+App
+  ThemeProvider
+    Header (ThemeSwitch, ScrollProgress)
+    PageTransition
+      HomePage
+        Hero > HeroSentence, HeroPreview
+        SelectedWork > KlayneFeature, B2BFeature, ChassetsFeature
+        Explorer > ExplorerFilters, ExplorerList, ExplorerStage, ExplorerNotes, ExplorerAccordion
+        About
+        ToolsTable
+        Contact > CopyButton
+      KlaynePage, B2BPage, NotFoundPage
+    Footer
+    CursorTag
+```
+
+`ProjectMat` and `Screenshot` are shared by the hero, selected work, explorer and project pages.
+
+### Project data shape
+
+```js
+{
+  slug: 'b2b-billiards',
+  name: 'B2B Billiards',
+  year: '2026',
+  madeFor: ['business'],      // community, person, business, myself. One or more
+  hero: { what: 'a booking site', who: 'a billiards hall' },
+  summary: '',
+  highlights: ['', '', ''],
+  tools: ['react', 'express'],
+  state: '',
+  mat: { background: '#0A0A0C', line: '#449BFF' },
+  views: [{ src: 'booking', alt: '', label: '' }],
+  links: { live: 'https://b2bbilliards.netlify.app', code: null, story: '/work/b2b-billiards' },
+}
+```
+
+This is the one place in JavaScript where hex values are allowed.
+
+## 9. Images
+
+- Capture new screens with demo accounts and invented content.
+- Never show real users, their messages, names or faces, or any private photo.
+- Of Klayne's existing screenshots, only the focus timer and wardrobe screens may be reused, because they show only Wayne.
+- AVIF with a WebP fallback, 800 and 1600px wide. Always set width, height and alt text. Load lazily below the first screen.
+- If a project cannot be captured honestly, leave the image out and say so. Never fake a screen.
+
+| Project | Screens wanted |
+|---|---|
+| Klayne | Focus timer, live sessions, chat, leaderboard, wardrobe, Wordle |
+| B2B Billiards | Home, booking grid, payment step, owner's schedule |
+| Chassets | Dashboard, budgets, calendar, a second colour theme |
+| Ourverse | Photo booth editor, sealed letter, shared plans |
+| Bar exam planner | Subject overview, open syllabus, flashcard |
+| Albion market simulator | Market list, item panel, inventory |
+
+## 10. Implementation phases
+
+One task at a time. Every task needs approval before it starts and ends with a report. Tick a box only after the task is verified.
+
+### Phase A: Base
+
+- [x] **A1. Scaffold.** Vite, React, linting, git. *Needs: blueprint approval.*
+  Accept: dev server, lint and build all run. README has working commands.
+- [x] **A2. Tokens and type.** `tokens.css`, Tailwind mapping, fonts, base styles. *Needs: A1.*
+  Accept: every token in section 5 exists in both themes. Fonts load from the site itself.
+- [ ] **A3. Theme.** Provider, inline script, theme switch, wipe. *Needs: A2.*
+  Accept: follows the system first, remembers a choice, no flash on reload, works by keyboard.
+- [ ] **A4. Shell.** Routes, header, mobile menu, footer, 404. *Needs: A3.*
+  Accept: every route opens directly and on reload. There is a skip link.
+
+### Phase B: Content
+
+- [ ] **B1. Data and copy.** `projects.js`, `tools.js`, `links.js`. *Needs: A1.*
+  Accept: Wayne approves every sentence. Every claim matches section 3.
+- [ ] **B2. Images.** Agree on a capture list, then capture and optimize. *Needs: B1.*
+  Accept: Wayne approves every image. Section 9 rules are met.
+
+### Phase C: Home
+
+- [ ] **C1. Hero.** *Needs: A4, B1, B2.* Accept: changes by click, tap and keyboard without moving the page below.
+- [ ] **C2. Selected work.** *Needs: B2.* Accept: three distinct layouts, and all screens reachable by tap.
+- [ ] **C3. About.** *Needs: B1.* Accept: final text approved.
+- [ ] **C4. Tools.** *Needs: B1.* Accept: matches section 3 and is a real table for screen readers.
+- [ ] **C5. Contact.** *Needs: B1.* Accept: all links work and copying is announced.
+
+### Phase D: Project explorer
+
+- [ ] **D1. Workspace.** List, filters, stage, notes. *Needs: B1, B2.* Accept: all projects show correct content.
+- [ ] **D2. Peek, keys and URL.** *Needs: D1.* Accept: every action in section 6 works, including back and forward.
+- [ ] **D3. Tablet and mobile.** *Needs: D2.* Accept: all information is reachable by touch at 360px.
+
+### Phase E: Details
+
+- [ ] **E1. Scroll progress.** *Needs: A4.* Accept: visible in both themes, smooth, no layout shift.
+- [ ] **E2. Cursor tag.** *Needs: C1, D2.* Accept: follows every cursor rule in section 7.
+- [ ] **E3. Tooltips and page transitions.** *Needs: A4, C4.* Accept: focus lands on the new page heading.
+
+### Phase F: Project pages
+
+- [ ] **F1. Klayne.** *Needs: B2.* Accept: Wayne approves the story.
+- [ ] **F2. B2B Billiards.** *Needs: B2.* Accept: Wayne approves the story. The concept label is visible.
+
+### Phase G: Launch
+
+- [ ] **G1. Accessibility and performance.** *Needs: A to F.* Accept: section 11 targets met.
+- [ ] **G2. SEO basics.** Titles, descriptions, favicon, share image, sitemap, robots. *Needs: F.* Accept: the share preview looks right.
+- [ ] **G3. Deploy.** *Needs: G1, G2, and a separate approval.* Accept: every route works on the live site.
+
+### Phase H: Optional
+
+- [ ] **H1. PWA.** Plan it, get approval, then add dependencies.
+
+## 11. Quality targets
+
+Checked with each interface task:
+- `npm run lint` and `npm run build` pass.
+- Checked at 360, 768, 1280 and 1600px, in both themes.
+- Fully usable by keyboard, with visible focus.
+- Checked with reduced motion turned on.
+
+Checked before launch:
+- Lighthouse mobile: performance 95 or more, accessibility 100.
+- Under 150 kB of compressed JavaScript on first load.
+- Layout shift under 0.05.
+- No broken links.
+
+## 12. Progress log
+
+| Date | Task | Result |
+|---|---|---|
+| 2026-12-13 | Phase 1, inspection | Portfolio folder empty. Seven project repositories inspected |
+| 2026-12-13 | Phases 2 and 3, design and architecture | Plan presented and accepted as the basis for the documents |
+| 2026-12-13 | Phase 4, documents | CLAUDE.md, README.md and BLUEPRINT.md written |
+| 2026-12-13 | Phase 5, review | Blueprint approved. Open questions answered. Oathbreakers and Timeblocker left out |
+| 2026-12-13 | A1, scaffold | React 19, Vite 8, ESLint 10 and a local git repo with the remote set. Lint and build pass, and the dev and production pages render in Chrome. Nothing committed |
+| 2026-12-13 | A2, tokens and type | Tailwind 4, both palettes, two self-hosted fonts, base styles. `App.jsx` holds a temporary sample until A4. Checked at 360, 768, 1280 and 1600px: no sideways scrolling, no external requests. No favicon yet, so the browser logs one 404. It belongs to G2 |

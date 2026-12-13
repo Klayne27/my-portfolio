@@ -1,0 +1,49 @@
+/* Defaults for plain HTML. Raw tokens are used here so a nested data-theme also works. */
+
+@layer base {
+  /* Set everywhere, so colour transitions never fade the focus ring in from another colour. */
+  * {
+    outline-color: var(--raw-focus);
+  }
+
+  html {
+    background-color: var(--raw-background);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    color: var(--raw-text-primary);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline-width: 2px;
+    outline-style: solid;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--raw-accent);
+    color: var(--raw-on-accent);
+  }
+}
