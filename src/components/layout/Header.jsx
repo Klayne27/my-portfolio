@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import TextLink from '../ui/TextLink.jsx'
 import ThemeSwitch from '../ui/ThemeSwitch.jsx'
+import ScrollProgress from './ScrollProgress.jsx'
 
 const navigation = [
   { label: 'Work', to: '/#work' },
@@ -89,6 +90,8 @@ export default function Header() {
           ))}
         </ul>
       </nav>
+
+      <ScrollProgress />
     </header>
   )
 }

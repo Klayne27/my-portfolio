@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phase C is done. D3 is built and verified, waiting for Wayne's review. It is the last task of Phase D. Next task: E1, not started.
+**Current stage:** Phases C and D are done. E1 is built and verified, waiting for Wayne's review. Next task: E2, not started.
 
 **Status words used here**
 - **Proposed:** recommended, waiting for Wayne's approval.
@@ -62,7 +62,7 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D28 | Selected work may crop screenshots to the part that matters: both B2B screens, and Klayne's on phones | Whole desktop screens are too small to read at those sizes | Approved |
 | D29 | In the tools table, rows react to the pointer only. By keyboard, focusing a project name marks its tools instead | Rows do nothing when pressed, so making them focusable would add 13 empty stops for keyboard users. The table holds the same information without any highlight | Approved |
 | D30 | The explorer's code loads separately, when a visitor gets within about 1000px of it. Its frame has a fixed height before and after | Keeps the first load under the limit without moving anything below it | Approved |
-| D31 | On phones the explorer also crops desktop screenshots to a square, using a `focus` point in `projects.js`. The booking grid and the bar exam countdown stay whole | Same reason as D28. Those two lose meaning when cropped | Proposed |
+| D31 | On phones the explorer also crops desktop screenshots to a square, using a `focus` point in `projects.js`. The booking grid and the bar exam countdown stay whole | Same reason as D28. Those two lose meaning when cropped | Approved |
 
 ## 2. Open questions
 
@@ -527,7 +527,7 @@ One task at a time. Every task needs approval before it starts and ends with a r
 
 ### Phase E: Details
 
-- [ ] **E1. Scroll progress.** *Needs: A4.* Accept: visible in both themes, smooth, no layout shift.
+- [x] **E1. Scroll progress.** *Needs: A4.* Accept: visible in both themes, smooth, no layout shift.
 - [ ] **E2. Cursor tag.** *Needs: C1, D2.* Accept: follows every cursor rule in section 7.
 - [ ] **E3. Tooltips and page transitions.** *Needs: A4, C4.* Accept: focus lands on the new page heading.
 
@@ -583,3 +583,4 @@ Checked before launch:
 | 2026-12-13 | D1, explorer workspace | List, filters, stage with numbered screens, and notes, for all six projects. Below 1024px the parts are stacked until D3, so D3 must set the reserved heights in `ExplorerSection.jsx` again. The contact heading now matches the other headings. Tested in Chrome: 80 new checks pass at 360, 768, 1280 and 1600px in both themes, including all 23 screens, slow connections and a failed load. All earlier checks still pass. First-load JavaScript is 141.2 kB compressed of 150 kB, and the explorer adds 1.7 kB later. Found an older fault in `Layout.jsx`: opening the site twice in one tab, at two different sections, lands at the first one's scroll position. Fix proposed for D2 |
 | 2026-12-13 | D2, peek, keys and address | Hover and focus peek after 120ms, arrow keys, Home and End, and `useExplorerParams.js` for the address. The list is now vertical tabs at every width until D3. Fixed the older scroll fault in `Layout.jsx`: saved positions now belong to the full address. Tested in Chrome: 83 new checks pass, including back, forward, reload, shared links and unknown values. All earlier checks still pass. First-load JavaScript is 141.6 kB compressed of 150 kB, and the explorer adds 2.4 kB later |
 | 2026-12-13 | D3, tablet and mobile | List beside the stage with notes below on tablets, and an accordion with swipeable screens on phones. Fixed a fault from D1: if a visitor reached the explorer just as the page loaded, it sometimes never appeared (6 of 36 tries, and 0 of 90 after the fix). Tested in Chrome: 77 new checks pass at 320, 360, 430, 767, 768 and 1023px, including real swipes, turning the phone and a closed project. All earlier checks still pass. First-load JavaScript is 141.7 kB compressed of 150 kB, and the explorer adds 3.5 kB later |
+| 2026-12-13 | E1, scroll progress | A 3px lime line on the header divider, with a thin dark line under it, drawn over the page so nothing shifts. It also follows changes in page height. Tested in Chrome: 47 new checks pass at 360, 768, 1280 and 1600px in both themes, and with reduced motion. All earlier checks still pass. First-load JavaScript is 143.1 kB compressed of 150 kB, so about 7 kB is left. Load the cursor tag (E2) and the tooltips (E3) separately |
