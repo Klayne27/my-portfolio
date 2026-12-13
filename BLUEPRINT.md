@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phases A to F and G1 are done and approved. G2 is built and verified, waiting for Wayne's review. Next task: G3, not started.
+**Current stage:** Phases A to F, G1 and G2 are done and approved. G3 is prepared, and waits for Wayne to deploy. The live site still has to be tested.
 
 **Status words used here**
 - **Proposed:** recommended, waiting for Wayne's approval.
@@ -68,7 +68,8 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D34 | The page asks for the main font, and the first picture on the home and Klayne pages, before React starts. The picture's sizes are repeated in `index.html` and must match `HeroPreview.jsx` and `KlaynePage.jsx` | The first picture showed up to 2 seconds later without it | Approved |
 | D35 | In high contrast mode the lime fills stay, and the selected project uses the system's highlight colour | Without them the tools table looked empty and nothing showed what was selected | Approved |
 | D36 | A build script, `build/pageFiles.js`, writes one HTML file per page with its own title, description and share image, plus `404.html`, `robots.txt` and `sitemap.xml`. The catch-all `_redirects` rule is gone | Apps that show link previews do not run JavaScript. Unknown addresses now give a real 404 | Approved |
-| D37 | Each page has its own share image, with its project on its mat. The icon is a dark W on a lime square | Uses the same idea as the site, and stays readable in a browser tab | Proposed |
+| D37 | Each page has its own share image, with its project on its mat. The icon is a dark W on a lime square | Uses the same idea as the site, and stays readable in a browser tab | Approved |
+| D38 | Netlify builds the site from GitHub, using the settings in `netlify.toml` | Already used for other projects, it fills in the live address by itself, and nothing has to be typed in on its website | Proposed |
 
 ## 2. Open questions
 
@@ -357,7 +358,7 @@ The email address in large type with a copy button that changes to "Copied" for 
 | Tooltips | `react-tooltip` 6 | Preferred |
 | Fonts | `@fontsource-variable/schibsted-grotesk`, `@fontsource-variable/newsreader` | Served from the site itself |
 | Icons | A few local SVG components | Too few to need a library |
-| Hosting | Netlify suggested | Already used for other projects. Decide in G3 |
+| Hosting | Netlify, set up in `netlify.toml` | See D38 |
 
 ### State
 
@@ -384,6 +385,7 @@ A new theme is one more block in `tokens.css`.
 
 ```text
 index.html
+netlify.toml    build settings and caching
 build/
   pageFiles.js  one HTML file per page, 404, robots and sitemap
 public/
@@ -557,6 +559,7 @@ One task at a time. Every task needs approval before it starts and ends with a r
 - [x] **G1. Accessibility and performance.** *Needs: A to F.* Accept: section 11 targets met.
 - [x] **G2. SEO basics.** Titles, descriptions, favicon, share image, sitemap, robots. *Needs: F.* Accept: the share preview looks right.
 - [ ] **G3. Deploy.** *Needs: G1, G2, and a separate approval.* Accept: every route works on the live site.
+  Prepared: `netlify.toml`, and a trial install and build from a clean copy. Left: Wayne deploys, then test every route, the 404 response, link previews, the sitemap and Lighthouse on the live address.
 
 ### Phase H: Optional
 
@@ -608,3 +611,4 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-13 | F2, B2B Billiards story | Four booking steps, the owner's side, and how double bookings are refused, using all four approved screens. Every claim was checked in the project's source. The page is its own 2.2 kB file, and first-load JavaScript is 144.0 kB compressed of 150 kB. The closing links moved into a shared `NextStory`. Tested in Chrome: 159 new checks pass at 360, 768, 1280 and 1600px in both themes, by mouse, touch and keyboard, with reduced motion, on a slow connection and with a failed load. All earlier checks still pass. Story approved by Wayne |
 | 2026-12-13 | G1, accessibility and performance | **Performance:** the home page scored 84 and Klayne 88 at first, because the font and the first picture were requested late. Lighthouse mobile, median of five: home 96, Klayne 97, B2B 95, not found 95. Single runs went as low as 83, because this computer is about half as fast as Lighthouse expects. With the slowdown set to match, the medians are 99, 99, 99 and 100. **Accessibility:** 100 on every page. axe found no real faults on any page at 320, 360, 768, 1280 and 1600px in both themes, with the menu open and with each project open. **Fixed:** larger phone text pushed the explorer sideways, and high contrast mode hid what was used or selected. **Also met:** layout shift 0, first-load JavaScript 144.0 kB of 150 kB, all links respond. Left for G2: the missing favicon and page descriptions. Not tested: Safari, Firefox, real phones and a real screen reader. All earlier checks still pass |
 | 2026-12-13 | G2, SEO basics | Titles, descriptions, icon, three share images, robots and sitemap. Tested on a local server that works like Netlify: 34 new checks pass, and all earlier checks still pass. Lighthouse now gives 100 for accessibility, best practices and SEO on all three pages. Performance is unchanged: side by side on the same busy computer, the home page scored 93 to 94 both before and after, and 99 with the slowdown set to match. First-load JavaScript is 144.2 kB compressed of 150 kB. The live address is still open (Q1), so real previews in Messenger and Facebook must be checked in G3 |
+| 2026-12-13 | G3, deploy, part 1 | `netlify.toml` added. A clean copy installs and builds with the settings Netlify uses, and fills in the live address, share images and sitemap. No secrets or private names in the files or the git history. All four linked live sites respond. Not deployed yet, so nothing has been tested on a live address |

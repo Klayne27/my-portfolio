@@ -52,9 +52,11 @@ The site opens at `http://localhost:5173`.
 | `npm run preview` | Serves the built site locally |
 | `npm run lint` | Checks the code with ESLint |
 
-## Before publishing
+## Publishing
 
-Set `siteUrl` in `src/data/pages.js` to the live address. Link previews and the sitemap need it. If Netlify builds the site from GitHub, it can stay `null`.
+Connect the GitHub repository to Netlify. The settings are in `netlify.toml`, so nothing has to be changed on its website. Every push to `main` then publishes the site.
+
+On another host, set `siteUrl` in `src/data/pages.js` to the live address first. Link previews and the sitemap need it. Netlify fills it in by itself.
 
 The build writes one HTML file per page and a `404.html`, so the host needs no redirect rules.
 
@@ -74,6 +76,7 @@ src/lib/           shared animation values
 src/styles/        colours, type and base styles
 build/             writes one HTML file per page when the site is built
 public/            files served as they are, including screenshots, icons and share images
+netlify.toml       build settings and caching for Netlify
 vite.config.js     Vite settings
 eslint.config.js   lint rules
 BLUEPRINT.md       design, architecture, tasks and progress
