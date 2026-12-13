@@ -6,6 +6,8 @@ const styles = {
   // The line grows with the text, for links in heading sizes.
   large:
     'underline decoration-accent-text decoration-[0.05em] underline-offset-[0.14em] hover:decoration-[0.09em]',
+  // For links that wrap a whole tile, which show hover in their own way.
+  plain: '',
   quiet: 'decoration-accent-text decoration-2 underline-offset-4 hover:underline',
 }
 

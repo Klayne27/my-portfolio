@@ -2,12 +2,15 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phases A to F, G1 and G2 are done and approved. G3 is prepared, and waits for Wayne to deploy. The live site still has to be tested.
+**Current stage:** Phases A to F, G1, G2 and R1 are done and approved. R2 is built and verified, waiting for Wayne's review. Next task: R3, not started. G3 (deploy) is prepared and waits for Phase R.
+
+**Until Phase R is built, sections 4 to 9 describe the goal, not the current site.** Parts that are still to be built are marked "Phase R".
 
 **Status words used here**
 - **Proposed:** recommended, waiting for Wayne's approval.
 - **Approved:** confirmed by Wayne. Changing it needs a new decision.
 - **Open:** needs information.
+- **Replaced by:** was approved, then changed by a later decision. It describes the current site until that task is built.
 
 The whole blueprint was approved on 2026-12-13. Approving the blueprint does not start any task: each task in section 10 still needs its own go-ahead. Copy drafts are approved in B1 and images in B2.
 
@@ -41,10 +44,10 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D7 | Colour tokens in section 5 | Text contrast checked in both themes | Approved |
 | D8 | Schibsted Grotesk and Newsreader | Editorial, readable, self-hosted | Approved |
 | D9 | Hero is an interactive sentence | Introduces Wayne and the work in one move | Approved |
-| D10 | Explorer is a list, a stage and notes, filtered by who each project was for | More personal than filtering by technology, still familiar to use | Approved |
-| D11 | Only Klayne and B2B Billiards get their own pages | Avoids thin pages | Approved |
+| D10 | Explorer is a list, a stage and notes, filtered by who each project was for | More personal than filtering by technology, still familiar to use | Replaced by D39 |
+| D11 | Only Klayne and B2B Billiards get their own pages | Avoids thin pages | Replaced by D40 |
 | D12 | The native cursor is never hidden | A custom cursor should not cost usability | Approved |
-| D13 | No Zustand and no Immer | Only the theme and the explorer have shared state | Approved |
+| D13 | No Zustand and no Immer | Only the theme and the explorer have shared state | Approved. Still true without the explorer |
 | D14 | JavaScript, not TypeScript | Small site, and the preferred stack | Approved |
 | D15 | No SKILL.md | CLAUDE.md and this file already cover the workflow | Approved |
 | D16 | PWA is the last, optional phase | From the brief | Approved |
@@ -59,23 +62,33 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D25 | The hero calls B2B Billiards "a booking concept", so the sentence does not suggest the hall hired Wayne | Follows D3 | Approved |
 | D26 | The hero sentence ends with a small arrow, and the project name and demo note sit under the preview | Shows that the sentence can be pressed, also on touch screens. The note is required for demo data | Approved |
 | D27 | On desktop the preview starts at the third line of the sentence, and the words wrap around it | Gives the overlap without text on a mat, and keeps the preview in view on laptops | Approved |
-| D28 | Selected work may crop screenshots to the part that matters: both B2B screens, and Klayne's on phones | Whole desktop screens are too small to read at those sizes | Approved |
-| D29 | In the tools table, rows react to the pointer only. By keyboard, focusing a project name marks its tools instead | Rows do nothing when pressed, so making them focusable would add 13 empty stops for keyboard users. The table holds the same information without any highlight | Approved |
-| D30 | The explorer's code loads separately, when a visitor gets within about 1000px of it. Its frame has a fixed height before and after | Keeps the first load under the limit without moving anything below it | Approved |
-| D31 | On phones the explorer also crops desktop screenshots to a square, using a `focus` point in `projects.js`. The booking grid and the bar exam countdown stay whole | Same reason as D28. Those two lose meaning when cropped | Approved |
-| D32 | The Klayne story follows the order it happened: why, the four areas, coming back after the break, the hardest part, what Wayne would change. Phones crop its screens to a square (as in D28), and the Wordle screen is always cropped to its middle column | Wayne's notes tell it that way: the break is when the hard part happened | Approved |
-| D33 | The B2B story shows each side as a pair on one mat, a wide screen beside a phone, and the owner's side mirrors the visitor's. Wide screens are cropped as in D28. The concept label sits above the page heading | Shows two sides of one booking, and keeps the page different from the Klayne story | Approved |
-| D34 | The page asks for the main font, and the first picture on the home and Klayne pages, before React starts. The picture's sizes are repeated in `index.html` and must match `HeroPreview.jsx` and `KlaynePage.jsx` | The first picture showed up to 2 seconds later without it | Approved |
+| D28 | Selected work may crop screenshots to the part that matters: both B2B screens, and Klayne's on phones | Whole desktop screens are too small to read at those sizes | Replaced by D39 and D41 |
+| D29 | In the tools table, rows react to the pointer only. By keyboard, focusing a project name marks its tools instead | Rows do nothing when pressed, so making them focusable would add 13 empty stops for keyboard users. The table holds the same information without any highlight | Approved. Project names will open the project page instead of the explorer |
+| D30 | The explorer's code loads separately, when a visitor gets within about 1000px of it. Its frame has a fixed height before and after | Keeps the first load under the limit without moving anything below it | Replaced by D39 |
+| D31 | On phones the explorer also crops desktop screenshots to a square, using a `focus` point in `projects.js`. The booking grid and the bar exam countdown stay whole | Same reason as D28. Those two lose meaning when cropped | Replaced by D39 |
+| D32 | The Klayne story follows the order it happened: why, the four areas, coming back after the break, the hardest part, what Wayne would change. Phones crop its screens to a square (as in D28), and the Wordle screen is always cropped to its middle column | Wayne's notes tell it that way: the break is when the hard part happened | Approved. The order and words stay. The picture layout is replaced by D41 |
+| D33 | The B2B story shows each side as a pair on one mat, a wide screen beside a phone, and the owner's side mirrors the visitor's. Wide screens are cropped as in D28. The concept label sits above the page heading | Shows two sides of one booking, and keeps the page different from the Klayne story | Approved. The concept label stays. The picture layout is replaced by D41 |
+| D34 | The page asks for the main font, and the first picture on the home and Klayne pages, before React starts. The picture's sizes are repeated in `index.html` and must match `HeroPreview.jsx` and `KlaynePage.jsx` | The first picture showed up to 2 seconds later without it | Approved. Since R2 the build adds this to every page, and the sizes are shared, so nothing has to be kept in step by hand |
 | D35 | In high contrast mode the lime fills stay, and the selected project uses the system's highlight colour | Without them the tools table looked empty and nothing showed what was selected | Approved |
 | D36 | A build script, `build/pageFiles.js`, writes one HTML file per page with its own title, description and share image, plus `404.html`, `robots.txt` and `sitemap.xml`. The catch-all `_redirects` rule is gone | Apps that show link previews do not run JavaScript. Unknown addresses now give a real 404 | Approved |
 | D37 | Each page has its own share image, with its project on its mat. The icon is a dark W on a lime square | Uses the same idea as the site, and stays readable in a browser tab | Approved |
-| D38 | Netlify builds the site from GitHub, using the settings in `netlify.toml` | Already used for other projects, it fills in the live address by itself, and nothing has to be typed in on its website | Proposed |
+| D38 | Netlify builds the site from GitHub, using the settings in `netlify.toml` | Already used for other projects, it fills in the live address by itself, and nothing has to be typed in on its website | Approved |
+| D39 | All six projects are shown as an edge-to-edge wall, which replaces Selected work and the explorer. The "made for" filters go away | One strong section instead of three that show the same work. Wayne's choice | Approved |
+| D40 | Every project gets its own page | Wayne's choice. The wall needs somewhere to lead | Approved |
+| D41 | A project page opens with a gallery that moves sideways as the visitor scrolls down. The story follows below it as a normal page | Wayne's choice. More people read the story than if it sat behind a button | Approved |
+| D42 | The hero, About, Tools and Contact keep their words and layout, and each gets one scroll effect. Links get a hover effect | Makes the whole site feel like one piece. Wayne's choice | Approved |
+| D43 | Smooth scrolling with `lenis`, only with a mouse and with motion allowed. It loads after the page shows | Wayne's choice. Phones already scroll smoothly | Approved |
+| D44 | dhk.co.za is the reference for layout and behaviour. Its code, pictures, wording, bracket buttons and lowercase type are not copied | Inspiration, not a copy. The site keeps its own colours, fonts and mats | Approved |
+| D45 | The motion rules in section 7 replace the old ban on parallax | The scroll effects need clear limits instead | Approved |
+| D46 | B2B Billiards stays, and says plainly that it is an unfinished demo. It gets a "What I'd change" about the payment step, and no link to the live demo | Wayne let Claude decide. Stopping double bookings is the best engineering story on the site, and what hurt it was looking like finished work. The site never mentions a possible client | Approved |
+| D47 | The words for Chassets, Ourverse and the bar exam planner in `src/data/stories.js` are drafts | Wayne asked for generic text now and will revise it | Approved as drafts |
 
 ## 2. Open questions
 
 | # | Question | Blocks |
 |---|---|---|
 | Q1 | What is the live address? It goes into `siteUrl` in `src/data/pages.js`. It can stay empty if Netlify runs the build, because Netlify tells the build its address. Without either, link previews have no image and there is no sitemap | Launch (G3) |
+| Q2 | Wayne's own words for Chassets, Ourverse and the bar exam planner, to replace the drafts (D47) | Nothing |
 
 ## 3. Project facts
 
@@ -84,7 +97,7 @@ Checked on 2026-12-13 against docs, dependencies, routes, data models and key sc
 | Project | Year | Made for | What it is | State |
 |---|---|---|---|---|
 | Klayne | 2025 to 2026 | A community | Social app for people who study | Live at `https://klayne.onrender.com` |
-| B2B Billiards | 2026 | A business | Table booking for a 3-table billiards hall | Core build complete. Live at `https://b2bbilliards.netlify.app` |
+| B2B Billiards | 2026 | A business | Table booking for a 3-table billiards hall | Unfinished demo, says Wayne. Online at `https://b2bbilliards.netlify.app`, but not linked (D46) |
 | Chassets | 2026 | Myself and one person | Budget app in Philippine pesos | Looks feature complete. Live at `https://chassets.netlify.app` |
 | Ourverse | 2026 | One person | Private app shared by two people | Looks feature complete, shown as demo only |
 | Bar exam planner | 2026 | One person | Study planner for the Philippine bar exam | Live, not linked (D2) |
@@ -142,6 +155,19 @@ Wayne mostly builds for specific people: study friends, a local hall, someone cl
 
 The site itself is charcoal, off-white and lime. **Other colour only enters through the projects.** Each screenshot sits on a flat mat in that project's own colour, like a print on coloured card. The mats change as visitors explore.
 
+### Reference
+
+Phase R follows the featured projects section of `https://www.dhk.co.za` and its project pages, such as `/projects/maison-grace`. Reviewed in a browser on 2026-12-13, on desktop and phone (D44).
+
+| Part | What dhk does |
+|---|---|
+| Wall | Three columns with no gaps. One full-width tile, then two tiles and an empty cell, then an empty cell and two tiles |
+| Hover on a tile | A bar with name and year slides up from the bottom in 200ms, and "view project" follows the cursor |
+| Wall on a phone | One column, with name and year always visible |
+| Project page | Full-height pictures side by side, with numbered captions. Scrolling down moves the row sideways. The last picture leads to the next project |
+| Project page on a phone | The name in large type, then pictures stacked normally |
+| Elsewhere | Smooth scrolling, text that travels down beside a picture, and a short fade between pages |
+
 ### Principles
 
 1. Layout, type, spacing and borders create interest. Decoration does not.
@@ -194,7 +220,7 @@ Rules:
 | Bar exam planner | `#0A1628` with a `#C9A84C` line | Its Tailwind config |
 | Albion market simulator | `#212A55` | Its source |
 
-No text is placed on a mat. Dark mats get a `--color-frame` outline so they stay visible in the dark theme.
+No text is placed on a mat. A tile's name sits on its own bar in the background colour. Dark mats get a `--color-frame` outline so they stay visible in the dark theme.
 
 ### Type
 
@@ -230,22 +256,21 @@ Text lines stay under 62 characters, using the `measure` utility for body text a
 | `--duration-scene` | 420ms | Theme wipe, page change |
 | `--ease-standard` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | Everything except the scroll spring |
 
-Only the hero has an entrance animation. Other sections do not animate in on scroll.
+Only the hero has an entrance animation. Scroll effects (Phase R) follow the rules in section 7.
 
 ## 6. Pages and sections
 
 | Route | Page |
 |---|---|
 | `/` | Home |
-| `/work/klayne` | Klayne story |
-| `/work/b2b-billiards` | B2B Billiards story |
+| `/work/<slug>` | One page for each of the six projects. Unknown slugs show the not found page |
 | `*` | Not found, with a link home |
 
 Copy was approved in B1. The final words live in `src/data/`, so if this file differs, the data files win.
 
 ### Header and footer
 
-"Wayne Austria" on the left. Work, About, Contact and the theme switch on the right. The header stays at the top and its bottom divider is the scroll progress bar. On mobile the name and switch stay visible and a menu button opens the three links at full width. The footer is one line: name, year, GitHub.
+"Wayne Austria" on the left. Work, About, Contact and the theme switch on the right. The header stays at the top and its bottom divider is the scroll progress bar. On project pages the header also shows the project name and a "Close" link, which returns to the work section (in R4, to the same place on the wall). On mobile the name and switch stay visible and a menu button opens the three links at full width. The footer is one line: name, year, GitHub.
 
 ### Hero
 
@@ -267,46 +292,34 @@ The two marked parts are one button. Pressing it moves to the next project, chan
 - The preview starts at the third line. The first two lines may use all 8 columns, and the rest wrap before the mat.
 - A small arrow ends the sentence and belongs to the button.
 - Space for the longest sentence is reserved so nothing below moves.
+- Phase R: the preview moves slower than the text as the page scrolls away.
 
-### Selected work
+### Project wall (Phase R, replaces Selected work and the explorer)
 
-Three different layouts.
+Heading: "Projects", starting at column 5. Edge to edge, with no gaps between tiles.
 
-1. **Klayne.** Full width, with one large screen on its mat. Three names change the screen on hover, focus or tap: "Study together", "Talk", "Level up". Links: "Read the story", "Visit Klayne".
-   The names sit under the screen, and both fit in one laptop window. The last one shown stays.
-2. **B2B Billiards.** Columns 4 to 12. The booking grid beside the owner's view. Label: "Concept for a real hall in Caloocan". Link: "Read the story".
-3. **Chassets.** Text in columns 1 to 5, two phone screens in columns 7 to 11. Link: "Open in the explorer".
+```text
+[ Klayne                                    ]
+[ B2B Billiards ][ Chassets ][              ]
+[               ][ Ourverse ][ Bar planner  ]
+[ Albion market simulator    ][             ]
+```
 
-### Project explorer
+- Each tile is one real link to the project page. The mat fills the tile and the screenshot sits on it.
+- A bar at the bottom of the tile holds the name and year. B2B Billiards also keeps "Concept for a real hall in Caloocan" there.
+- The screenshot drifts slightly inside its mat while the page scrolls.
+- "Shown with demo data" sits once under the wall.
+- Tablet: two columns. Phone: one column.
 
-Heading: "Everything I've made, by who it's for".
-
-One framed workspace with three parts.
-
-- **List:** filters, then project names with their year. Filters: Everyone, A community, One person, A business, Myself. A project can appear under more than one.
-- **Stage:** the mat, the screenshot and numbered buttons for more views.
-- **Notes:** what it is, who it was for, three highlights, tools, state, links.
-
-| Action | Result |
+| Visitor | How the name shows |
 |---|---|
-| Hover or focus a name | Shows that project after 120ms, without selecting it |
-| Click, Enter or Space | Selects it and updates the URL |
-| Leave the list | Returns to the selected project |
-| Up and Down, Home and End | Move through the list |
-| Choose a filter | Shortens the list. If the selected project is hidden, the first visible one is selected |
-
-- First visit shows Klayne selected.
-- The URL holds the state: `/?project=chassets&for=myself`. Unknown values fall back to the default. Selecting a project or a filter adds a history entry, and peeking does not.
-- A shared link such as `/?project=chassets` opens at the explorer. Reloading or going back keeps the reader's place.
-- Each project remembers which of its screens was open, until the page is reloaded or left.
-- **Desktop and laptop:** three columns, about 3 / 6 / 3.
-- **Tablet:** list beside the stage, notes below.
-- **Mobile:** an accordion. Tapping a name opens its swipeable screens and notes under it. One open at a time, and tapping the open one closes it. The tapped name stays in place on the screen.
-- Desktop and tablet use the vertical tabs pattern with manual activation. Mobile uses buttons with `aria-expanded`.
+| Mouse | The bar slides up, the cursor tag says "View project", and the screenshot grows slightly |
+| Keyboard | Focus shows the same bar and a clear ring |
+| Touch | Always visible |
 
 ### About
 
-Text in columns 5 to 10, with a margin note on the left. On mobile and tablet the note follows the text.
+Text in columns 5 to 10, with a margin note on the left. On mobile and tablet the note follows the text. Phase R: on laptop and desktop the note travels down beside the text while scrolling.
 
 > I taught myself to code by building things I wanted to use. In June 2025 I started Klayne, a place to study with friends online. I worked on it every day, stopped for six months, then came back and saw how much I had learned.
 >
@@ -316,21 +329,32 @@ Margin note: "590 hours of focus time logged in my own app."
 
 ### Tools
 
-Heading: "What I used, and where". The table from section 3, with lime squares for the marks. Hovering a row highlights its projects. Hovering or focusing a project name highlights its tools (D29). Project names open that project in the explorer. HTML and CSS are mentioned in one line above the table. On mobile each tool lists its project names as text.
+Heading: "What I used, and where". The table from section 3, with lime squares for the marks. Hovering a row highlights its projects. Hovering or focusing a project name highlights its tools (D29). Project names open that project in the explorer (Phase R: its page). Phase R: the squares fill in row by row while scrolling. HTML and CSS are mentioned in one line above the table. On mobile each tool lists its project names as text.
 
 ### Contact
 
 > Have something in mind? Write to me.
 
-The email address in large type with a copy button that changes to "Copied" for two seconds and announces it to screen readers. If the browser refuses, it says "Couldn't copy". Below it, a text list: GitHub, YouTube, Facebook, Instagram, X. There is no form.
+The email address in large type with a copy button that changes to "Copied" for two seconds and announces it to screen readers. If the browser refuses, it says "Couldn't copy". Below it, a text list: GitHub, YouTube, Facebook, Instagram, X. There is no form. Phase R: the line under the email draws itself while scrolling, and thickens on hover.
 
-### Project pages
+### Project pages (built in R2, Albion follows in R3)
 
-- **Klayne:** what it is, why it exists, four areas (study, talk, level up, play), one hard part explained in plain words, what Wayne would change.
-- **B2B Billiards:** booking a table step by step, the owner's side, how two people are stopped from booking the same table.
-- Wayne supplies or confirms the personal parts. Each page ends with a link to the other, and one back to the work section.
-- In "Level up", two names switch between the wardrobe and the leaderboard, by hover, focus or tap, as in selected work.
-- Story pages load separately. The old page stays until the new one is ready. If it cannot load, a short message offers to try again.
+The same four parts for every project:
+
+1. **Opening panel.** The first item in the row: heading, summary, who it was for, year and links. The edge of the first screen shows beside it, as a hint. B2B Billiards keeps its concept label above the heading.
+2. **Sideways gallery.** Every screen at full height on the project's mat, with its number and label under it. Phone screens make narrower slides. Scrolling down moves the row sideways.
+3. **Story.** A normal page below the gallery, without repeating the pictures.
+   - **Klayne:** why it exists, four areas (study, talk, level up, play), coming back after the break, the hardest part, what Wayne would change.
+   - **B2B Billiards:** booking a table step by step, the owner's side, how two people are stopped from booking the same table, and what Wayne would change.
+   - **Chassets, Ourverse and the bar exam planner:** what it is for, three parts, and a closing line. Drafts in `src/data/stories.js` (D47).
+   - A strip of facts comes first on every page: made for, state, tools, and the demo note.
+4. **Next project.** A full-width tile that leads to the next one, looping through all six in the order of the wall.
+
+- The row moves sideways in windows at least 1024px wide and 640px tall, with motion allowed. The condition is written in three places that must match: `styles/gallery.css`, `styles/index.css` and `lib/gallery.js`.
+- On phones, tablets and short windows, and with reduced motion, the screens are a normal vertical stack under the opening panel.
+- The gallery's height is worked out in CSS, so nothing jumps while it loads and going back keeps the reader's place.
+- The approved words of the Klayne and B2B stories stay as they are.
+- Ourverse and the bar exam planner show demo screens and approved text only, with no links out (D2).
 
 ## 7. Interactions
 
@@ -339,9 +363,22 @@ The email address in large type with a copy button that changes to "Copied" for 
 | Theme switch | Flat rocker switch that tips when pressed. The new theme wipes down the page in 420ms using View Transitions, with a short crossfade where that is unsupported | Same | Instant |
 | Project previews | Swap the mat and screen in 240ms with a small horizontal shift | Tap | 100ms fade |
 | Scroll progress | 3px lime line filling the header divider. In light it rests on a dark rule | Same | No spring |
-| Cursor tag | A 7px lime square trails below the native cursor and opens into a label: Peek, Open, Next, Copy | Off | Off |
+| Cursor tag | A 7px lime square trails below the native cursor and opens into a label: Peek, Open, Next, Copy. Phase R adds View project and drops Peek | Off | Off |
 | Tooltips | Theme switch, numbered screen buttons and the squares in the tools table | Not needed to understand anything | No movement |
+| Wall tile (Phase R) | Name bar slides up in 240ms and the screenshot grows slightly | Name always visible, nothing moves | Name shows at once |
+| Scroll drift (Phase R) | Screenshots on the wall and the hero preview move a little slower than the page | Same | Off |
+| Sideways gallery | The row moves sideways as the visitor scrolls down | Vertical stack | Vertical stack |
+| Smooth scrolling (Phase R) | The page glides after the mouse wheel | Off, phones do this themselves | Off |
+| Links (Phase R) | The underline sweeps in on hover | None | Shows at once |
 | Page change | 240ms crossfade, then focus moves to the page heading | Same | Instant |
+
+**Motion rules (D45):**
+- Text is never hidden while waiting for an animation. If scripts fail, everything can still be read.
+- Only position, size and opacity move, and nothing around them shifts.
+- With reduced motion there is no smooth scrolling, no drifting and no sideways gallery.
+- Section links, back, forward, reload and keyboard focus must land in the right place with smooth scrolling on.
+- Values that follow the scroll use motion values, not React state.
+- One effect per section. If it does not help the work or guide the eye, leave it out.
 
 **Cursor tag rules:** the native cursor always stays visible. The tag ignores pointer events, hides over plain text, and only runs on devices with hover and a precise pointer. Labels come from a `data-cursor` attribute, and the words are in `site.js`. Other links and buttons show the plain square. A thin edge in the background colour separates the tag from lime text. Its code loads only where it can run.
 
@@ -355,6 +392,8 @@ The email address in large type with a copy button that changes to "Copied" for 
 | Styling | Tailwind CSS 4 with `@tailwindcss/vite` | Works directly with CSS variables |
 | Routing | `react-router-dom` 7 | Preferred. Version 8 uses the `react-router` package, so a later upgrade is mostly an import change |
 | Animation | `framer-motion` 15 with `LazyMotion` | Preferred, and loads only the features used |
+| Scroll effects (Phase R) | `useScroll` and `useTransform` from `framer-motion` | Already installed, so GSAP is not needed |
+| Smooth scrolling (Phase R) | `lenis` 1.3, about 6 kB compressed | The library dhk uses. Loaded separately (D43) |
 | Tooltips | `react-tooltip` 6 | Preferred |
 | Fonts | `@fontsource-variable/schibsted-grotesk`, `@fontsource-variable/newsreader` | Served from the site itself |
 | Icons | A few local SVG components | Too few to need a library |
@@ -365,8 +404,8 @@ The email address in large type with a copy button that changes to "Copied" for 
 | State | Where it lives |
 |---|---|
 | Theme | `ThemeProvider` context and the `data-theme` attribute |
-| Explorer selection and filter | URL search parameters |
-| Explorer peek, hero position, mobile menu | Local component state |
+| Explorer selection and filter (until R4) | URL search parameters |
+| Explorer peek (until R4), hero position, mobile menu | Local component state |
 | Cursor and scroll position | Motion values, so React does not re-render |
 
 Add Zustand or Immer only if this table stops being enough, and ask first.
@@ -395,19 +434,32 @@ public/
 src/
   main.jsx
   App.jsx
-  styles/       index.css, tokens.css, base.css, transitions.css
-  data/         projects.js, tools.js, links.js, site.js (section copy), pages.js (titles, descriptions, live address)
+  styles/       index.css, tokens.css, base.css, transitions.css, gallery.css
+  data/         projects.js, tools.js, links.js, site.js (section copy), pages.js (titles, descriptions, live address), stories.js (drafts)
   context/      ThemeProvider.jsx, themeContext.js
   hooks/        useTheme.js, useExplorerParams.js, useMediaQuery.js, usePageMeta.js
-  lib/          motion.js
+  lib/          motion.js, gallery.js, heroSizes.js
   components/
     layout/     Layout, Header, ScrollProgress, CursorTag, Tooltips, Footer, PageError
     ui/         ThemeSwitch, TextLink, Button, ProjectMat, Screenshot, Swap, CopyButton
   features/
     hero/  selected-work/  explorer/  about/  tools/  contact/
-    story/      StorySection, StoryScreen, ScreenPair, NextStory (for the project pages)
-  pages/        HomePage, KlaynePage, B2BPage, NotFoundPage
+    project/    ProjectGallery, ProjectIntro, ProjectFacts, NextProject
+    story/      KlayneStory, B2BStory, ShortStory, and their parts: StorySection, StoryParts, StoryClosing, StoryNote
+  pages/        HomePage, ProjectPage, NotFoundPage
 ```
+
+### Changes in Phase R
+
+The folder structure above and the tree below show the current site. They are updated as each task is built.
+
+| | Files |
+|---|---|
+| Still to come | `features/wall/` (ProjectWall, ProjectTile), `components/layout/SmoothScroll` |
+| Reused | `ProjectMat`, `Screenshot`, `TextLink`, `CursorTag`, `StorySection`, `usePageMeta`, `lib/motion.js`, `data/projects.js`, `build/pageFiles.js`, and the separate loading of story pages |
+| Removed once replaced | `features/explorer/`, `features/selected-work/`, `useExplorerParams`, `explorerPath`, and their copy in `site.js` |
+
+Addresses such as `/?project=chassets` stop working. Nothing is published yet, so no shared link breaks.
 
 ### Component tree
 
@@ -425,8 +477,8 @@ App
         About
         ToolsTable
         Contact > CopyButton
-      KlaynePage (loaded separately) > StorySection, StoryScreen, NextStory
-      B2BPage (loaded separately) > StorySection, ScreenPair, NextStory
+      ProjectPage (loaded separately) > ProjectGallery > ProjectIntro
+        ProjectFacts, KlayneStory or B2BStory or ShortStory, NextProject
       NotFoundPage
     Footer
     CursorTag, Tooltips
@@ -466,7 +518,7 @@ This is the one place in JavaScript where hex values are allowed.
 
 ### Capture list
 
-**Status: approved.** Desktop images are 16:10, from windows 1120 to 1440px wide so the text stays readable. Phone images are 390 x 844. All were captured at double resolution.
+**Status: approved.** In Phase R every screen below is shown in its project's gallery, and the "Used in" column is updated as tasks are built. Desktop images are 16:10, from windows 1120 to 1440px wide so the text stays readable. Phone images are 390 x 844. All were captured at double resolution.
 
 | Project | # | Screen | Size | Used in |
 |---|---|---|---|---|
@@ -554,11 +606,22 @@ One task at a time. Every task needs approval before it starts and ends with a r
 - [x] **F1. Klayne.** *Needs: B2.* Accept: Wayne approves the story.
 - [x] **F2. B2B Billiards.** *Needs: B2.* Accept: Wayne approves the story. The concept label is visible.
 
+### Phase R: Refactor
+
+Asked for by Wayne before launch. Built after G2 and before G3. The order keeps the site working after every task.
+
+- [x] **R1. Documents.** This file and CLAUDE.md. *Needs: the approved plan.* Accept: Wayne approves the updated blueprint.
+- [x] **R2. Project page.** Opening panel, sideways gallery, story, close link and next project. Klayne, B2B Billiards, Chassets, Ourverse and the bar exam planner, each with all its screens, a title, a description and a share image. Wayne moved the last three here from R3. *Needs: R1.* Accept: both stories keep every approved word. Works by wheel, keyboard and touch.
+- [ ] **R3. Albion page.** With a story, a title, a description and a share image. *Needs: R2.* Accept: Wayne approves the new words. Privacy rules are met.
+- [ ] **R4. Project wall.** Selected work and the explorer are removed. *Needs: R3.* Accept: every project is reachable by mouse, keyboard and touch.
+- [ ] **R5. Smooth scrolling and section effects.** `lenis`, hero, About, Tools, Contact and links. *Needs: R4.* Accept: every motion rule in section 7 is met.
+- [ ] **R6. Recheck.** Accessibility, performance, link previews and the sitemap. *Needs: R5.* Accept: section 11 targets met again.
+
 ### Phase G: Launch
 
 - [x] **G1. Accessibility and performance.** *Needs: A to F.* Accept: section 11 targets met.
 - [x] **G2. SEO basics.** Titles, descriptions, favicon, share image, sitemap, robots. *Needs: F.* Accept: the share preview looks right.
-- [ ] **G3. Deploy.** *Needs: G1, G2, and a separate approval.* Accept: every route works on the live site.
+- [ ] **G3. Deploy.** *Needs: G1, G2, Phase R, and a separate approval.* Accept: every route works on the live site.
   Prepared: `netlify.toml`, and a trial install and build from a clean copy. Left: Wayne deploys, then test every route, the 404 response, link previews, the sitemap and Lighthouse on the live address.
 
 ### Phase H: Optional
@@ -572,6 +635,8 @@ Checked with each interface task:
 - Checked at 360, 768, 1280 and 1600px, in both themes.
 - Fully usable by keyboard, with visible focus.
 - Checked with reduced motion turned on.
+- Phase R: also checked in a short window, and by mouse wheel with smooth scrolling on.
+- First-load JavaScript measured. If a task would go over the limit, stop and explain.
 
 Checked before launch:
 - Lighthouse mobile: performance 95 or more, accessibility 100.
@@ -612,3 +677,5 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-13 | G1, accessibility and performance | **Performance:** the home page scored 84 and Klayne 88 at first, because the font and the first picture were requested late. Lighthouse mobile, median of five: home 96, Klayne 97, B2B 95, not found 95. Single runs went as low as 83, because this computer is about half as fast as Lighthouse expects. With the slowdown set to match, the medians are 99, 99, 99 and 100. **Accessibility:** 100 on every page. axe found no real faults on any page at 320, 360, 768, 1280 and 1600px in both themes, with the menu open and with each project open. **Fixed:** larger phone text pushed the explorer sideways, and high contrast mode hid what was used or selected. **Also met:** layout shift 0, first-load JavaScript 144.0 kB of 150 kB, all links respond. Left for G2: the missing favicon and page descriptions. Not tested: Safari, Firefox, real phones and a real screen reader. All earlier checks still pass |
 | 2026-12-13 | G2, SEO basics | Titles, descriptions, icon, three share images, robots and sitemap. Tested on a local server that works like Netlify: 34 new checks pass, and all earlier checks still pass. Lighthouse now gives 100 for accessibility, best practices and SEO on all three pages. Performance is unchanged: side by side on the same busy computer, the home page scored 93 to 94 both before and after, and 99 with the slowdown set to match. First-load JavaScript is 144.2 kB compressed of 150 kB. The live address is still open (Q1), so real previews in Messenger and Facebook must be checked in G3 |
 | 2026-12-13 | G3, deploy, part 1 | `netlify.toml` added. A clean copy installs and builds with the settings Netlify uses, and fills in the live address, share images and sitemap. No secrets or private names in the files or the git history. All four linked live sites respond. Not deployed yet, so nothing has been tested on a live address |
+| 2026-12-13 | R1, documents | Wayne asked for a more interactive site before launch, modelled on the project wall and project pages of dhk.co.za. The site was reviewed on desktop and phone, and Wayne chose the direction (D39 to D45). Phase R added. CLAUDE.md's motion, hover and stack rules updated to match. No code changed |
+| 2026-12-13 | R2, project page | One shared page for five projects. Scrolling moves a full-height row of screens sideways, then the story follows. All 20 of their screens are used. Klayne and B2B Billiards keep every approved word, checked by a script. B2B Billiards now says it is unfinished (D46). Found and fixed while testing: the row ended up to 5px short. Tested in Chrome: 459 new checks pass at 360, 768, 1280 and 1600px in both themes, by wheel, keyboard and touch, with reduced motion and in a short window, and axe finds nothing. All earlier checks still pass. The page is its own 9.9 kB file. First-load JavaScript is 144.7 kB compressed of 150 kB |

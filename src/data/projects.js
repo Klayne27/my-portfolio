@@ -99,7 +99,7 @@ export const projects = [
     year: '2026',
     madeFor: ['business'],
     hero: { what: 'a booking concept', who: 'a real billiards hall' },
-    summary: 'A booking site for a three-table hall in Caloocan. It’s a concept, so the hall didn’t hire me.',
+    summary: 'A booking demo for a three-table hall in Caloocan. It isn’t finished, and the hall didn’t hire me or use it.',
     highlights: [
       'Pick a table and a time, pay by GCash, and send the receipt. No account needed.',
       'The owner approves payments and runs the day from a phone.',
@@ -115,7 +115,7 @@ export const projects = [
       'cloudinary',
       'framer-motion',
     ],
-    state: 'Live concept',
+    state: 'Unfinished demo',
     mat: { background: '#0a0a0c', line: '#449bff' },
     demoData: true,
     views: [
@@ -144,7 +144,8 @@ export const projects = [
       },
     ],
     links: {
-      live: 'https://b2bbilliards.netlify.app',
+      // Online at https://b2bbilliards.netlify.app, but not linked, because it is unfinished.
+      live: null,
       code: 'https://github.com/Klayne27/b2bbilliards',
       story: '/work/b2b-billiards',
     },
@@ -205,7 +206,7 @@ export const projects = [
     links: {
       live: 'https://chassets.netlify.app',
       code: 'https://github.com/Klayne27/chassets',
-      story: null,
+      story: '/work/chassets',
     },
   },
   {
@@ -255,7 +256,7 @@ export const projects = [
         device: 'phone',
       },
     ],
-    links: { live: null, code: null, story: null },
+    links: { live: null, code: null, story: '/work/ourverse' },
   },
   {
     slug: 'bar-exam-planner',
@@ -302,7 +303,7 @@ export const projects = [
         focus: '100%',
       },
     ],
-    links: { live: null, code: null, story: null },
+    links: { live: null, code: null, story: '/work/bar-exam-planner' },
   },
   {
     slug: 'albion-market',

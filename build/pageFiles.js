@@ -1,17 +1,37 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import process from 'node:process'
-import { pages, siteUrl } from '../src/data/pages.js'
-
-const { notFound, home, klayne, b2b } = pages
-const publicPages = [home, klayne, b2b]
+import { pages, projectPages, siteUrl } from '../src/data/pages.js'
+import { getProject } from '../src/data/projects.js'
+import { heroSizes } from '../src/lib/heroSizes.js'
+import { screenSizes } from '../src/lib/gallery.js'
 
 const escape = (text) =>
   text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
+const { notFound, home } = pages
+const publicPages = [home, ...Object.values(projectPages)]
+
+// The picture each page opens with, and how wide it is shown.
+const firstPictures = new Map([
+  [home, { slug: 'klayne', sizes: heroSizes.desktop }],
+  ...Object.entries(projectPages).map(([slug, page]) => [page, { slug, sizes: screenSizes(getProject(slug).views[0]) }]),
+])
+
+/* Asks for the first picture right away. Otherwise the browser only finds it once React has drawn the page. */
+function preloadPicture(page) {
+  const { slug, sizes } = firstPictures.get(page)
+  const [view] = getProject(slug).views
+  const widths = view.device === 'phone' ? [390, 780] : [800, 1600]
+  const srcset = widths.map((width) => `/projects/${slug}/${view.id}-${width}.avif ${width}w`).join(', ')
+
+  return `<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="${srcset}" imagesizes="${escape(sizes)}" />`
+}
+
 const meta = (kind, name, content) => `<meta ${kind}="${name}" content="${escape(content)}" />`
 
-function headFor({ path, title, description, image }, address) {
+function headFor(page, address) {
+  const { path, title, description, image } = page
   // Apps that show link previews only accept full addresses.
   const withAddress = address
     ? [
@@ -32,6 +52,7 @@ function headFor({ path, title, description, image }, address) {
     meta('property', 'og:description', description),
     meta('name', 'twitter:card', 'summary_large_image'),
     ...withAddress,
+    preloadPicture(page),
   ].join('\n    ')
 }
 

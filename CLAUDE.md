@@ -34,14 +34,16 @@ Never use:
 - Glass effects, shadows, pills or heavily rounded cards.
 - Card grids, SaaS landing page layouts or logo walls.
 - Skill bars, percentages or invented numbers.
-- Parallax, loading screens, auto-rotating content or fade-in on every section.
+- Loading screens, auto-rotating content, or text that stays hidden until an animation runs.
+- Scroll effects outside the motion rules in BLUEPRINT.md section 7. One effect per section.
+- Code, pictures, wording or signature details from the reference site (D44). Follow its layout and behaviour only.
 - Uppercase labels above every heading, or monospace as decoration.
 
 Always:
 - Give each section its own composition. Use type, spacing and borders first.
 - Give every animation a purpose, using the shared durations and easing.
 - Design light mode on purpose. Lime is never text or a thin line on a light background.
-- Keep information available without hover.
+- Keep information available without hover. A project tile may show its name on hover only if keyboard focus and touch screens show it too.
 - Keep the native cursor visible.
 
 ## Writing rules
@@ -62,14 +64,14 @@ For everything a visitor reads:
 
 ## Stack
 
-React, Vite, JavaScript, Tailwind CSS 4, React Router DOM, Framer Motion, React Tooltip. Reasons are in BLUEPRINT.md section 8.
+React, Vite, JavaScript, Tailwind CSS 4, React Router DOM, Framer Motion, React Tooltip, and Lenis for smooth scrolling (from task R5). Reasons are in BLUEPRINT.md section 8.
 
-No Zustand, Immer, TypeScript, icon library or PWA package without a new approved decision.
+No GSAP, Zustand, Immer, TypeScript, icon library or PWA package without a new approved decision.
 
 ## Code conventions
 
 - Function components. One component per file, named like the file.
-- `features/` for page sections, `components/` for shared parts, `data/` for copy and facts. No project copy inside components, except the long text of the two project pages.
+- `features/` for page sections, `components/` for shared parts, `data/` for copy and facts. No project copy inside components, except the long text of the project stories.
 - Colours come from tokens through Tailwind utilities. No hex values in components and no `dark:` classes. Mat colours live in `data/projects.js`.
 - Animation values come from `lib/motion.js`. Every animation respects reduced motion.
 - Values that change on every frame use motion values, not React state.

@@ -4,6 +4,10 @@
 @import './tokens.css';
 @import './base.css';
 @import './transitions.css';
+@import './gallery.css';
+
+/* Where project galleries move sideways. The same conditions are in gallery.css and lib/gallery.js. */
+@custom-variant sideways (@media (width >= 64rem) and (height >= 40rem) and (prefers-reduced-motion: no-preference));
 
 /*
  * Arial, scaled to the measurements of Schibsted Grotesk. It shows until the real font has loaded,

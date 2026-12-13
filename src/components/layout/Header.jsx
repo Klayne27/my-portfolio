@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import TextLink from '../ui/TextLink.jsx'
 import ThemeSwitch from '../ui/ThemeSwitch.jsx'
+import { projectPages } from '../../data/pages.js'
+import { getProject } from '../../data/projects.js'
+import { projectPage } from '../../data/site.js'
 import ScrollProgress from './ScrollProgress.jsx'
 
 const navigation = [
@@ -13,6 +16,7 @@ const navigation = [
 export default function Header() {
   const location = useLocation()
   const headerRef = useRef(null)
+  const slug = Object.keys(projectPages).find((key) => projectPages[key].path === location.pathname)
   const menuButtonRef = useRef(null)
 
   // Remembers where the menu was opened, so any navigation closes it.
@@ -42,11 +46,24 @@ export default function Header() {
   return (
     <header ref={headerRef} className="sticky top-0 z-10 border-b border-border bg-background">
       <div className="page-container flex h-(--header-height) items-center justify-between gap-4">
-        <TextLink to="/" variant="quiet" className="py-2.5 font-semibold">
-          Wayne Austria
-        </TextLink>
+        <div className="flex min-w-0 items-center gap-4 tablet:gap-6">
+          <TextLink to="/" variant="quiet" className="py-2.5 font-semibold whitespace-nowrap">
+            Wayne Austria
+          </TextLink>
+          {slug && (
+            // The page heading says the same, so this is only for the eye.
+            <span aria-hidden="true" className="hidden truncate text-text-muted laptop:block">
+              {getProject(slug).name}
+            </span>
+          )}
+        </div>
 
-        <div className="flex items-center gap-4 tablet:gap-8">
+        <div className="flex items-center gap-2 tablet:gap-8">
+          {slug && (
+            <TextLink to="/#work" aria-label={projectPage.closeLabel} className="py-2.5">
+              {projectPage.close}
+            </TextLink>
+          )}
           <nav aria-label="Main" className="hidden tablet:block">
             <ul className="flex gap-8">
               {navigation.map(({ label, to }) => (

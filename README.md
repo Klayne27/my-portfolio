@@ -2,7 +2,7 @@
 
 The personal website of Wayne Austria, a self-taught developer who mostly makes web apps for people he knows.
 
-**Status: early development.** The home page and both project stories work at every size. The site is not launched yet.
+**Status: early development.** The home page and five project pages work at every size. The site is not launched yet.
 
 ## Working features
 
@@ -11,8 +11,7 @@ The personal website of Wayne Austria, a self-taught developer who mostly makes 
 - A project explorer that filters six projects by who they were made for, with previews on hover, arrow keys, shareable addresses and swipeable screens on phones
 - A short about section
 - A table of which tools each project uses
-- The story of Klayne: why it exists, what you can do there, the hardest part, and what I would change
-- The story of B2B Billiards: booking a table step by step, the owner's side, and how double bookings are stopped
+- A page for five projects. Scrolling down moves a row of full-height screens sideways, and the story follows below it. On phones, and with reduced motion, the screens are stacked
 - Contact links, with a button that copies the email address
 - A line under the header that shows how far down the page you are
 - A small label beside the mouse cursor that says what a click does. The normal cursor always stays visible
@@ -24,6 +23,9 @@ The personal website of Wayne Austria, a self-taught developer who mostly makes 
 
 ## Planned features
 
+- A page for the Albion market simulator
+- A wall of projects on the home page, in place of the selected work and the explorer
+- Smooth scrolling and more scroll effects
 - The live site
 
 ## Technologies

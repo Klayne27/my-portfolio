@@ -91,3 +91,24 @@ export const pageError = {
   title: 'This page didn’t load.',
   reload: 'Try again',
 }
+
+export const projectPage = {
+  close: 'Close',
+  // Where Close leads, for screen readers.
+  closeLabel: 'Close, back to my work',
+  liveLink: 'Visit the site',
+  codeLink: 'See the code',
+  madeForLabel: 'Made for',
+  stateLabel: 'State',
+  toolsLabel: 'Tools',
+  galleryLabel: 'Screens',
+  next: 'Next project',
+  // Shown under the name in the opening panel. Projects without one show only the summary.
+  leads: {
+    klayne: 'It started as a Twitter clone. It became a place to study together.',
+    'b2b-billiards': 'Book a table from your phone, and find it free when you get there.',
+    chassets: 'A budget app for two people, with a PIN each.',
+    ourverse: 'A private place for two people.',
+    'bar-exam-planner': 'A huge syllabus, turned into a checklist.',
+  },
+}

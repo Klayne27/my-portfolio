@@ -1,0 +1,30 @@
+/*
+ * The sideways gallery on project pages. A sticky stage stays in view while the row behind it
+ * moves left by --shift. Every size comes from CSS, so the page has its full height before
+ * any script or picture has loaded.
+ */
+
+.gallery {
+  --shift: 0px;
+}
+
+/* The same conditions as the `sideways` variant in index.css and SIDEWAYS in lib/gallery.js. */
+@media (width >= 64rem) and (height >= 40rem) and (prefers-reduced-motion: no-preference) {
+  .gallery {
+    --caption-height: 3.5rem;
+    --stage-height: calc(100svh - var(--header-height));
+    --mat-height: calc(var(--stage-height) - var(--caption-height));
+    --screen-height: min(calc(var(--mat-height) * 0.86), 50vw);
+    --screen-gap: calc(var(--screen-height) * var(--gap));
+    /* Lines up with the header, also on windows wider than the page. */
+    --intro-edge: calc(max(0px, (100vw - var(--container-page)) / 2) + var(--page-gutter));
+    --intro-width: calc(var(--intro-edge) + min(36vw, 31rem));
+    --row-width: calc(
+      var(--intro-width) + var(--screen-height) * (1.6 * var(--wide) + 0.4621 * var(--tall)) + var(--screen-gap) *
+        (var(--wide) + var(--tall))
+    );
+    --shift: max(0px, calc(var(--row-width) - 100vw));
+
+    height: calc(var(--stage-height) + var(--shift));
+  }
+}

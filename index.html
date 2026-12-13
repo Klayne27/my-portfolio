@@ -25,26 +25,6 @@
         document.documentElement.dataset.theme = theme
       })()
     </script>
-    <script>
-      // Asks for the first picture before React has started, on the pages that open with one.
-      // The sizes must match HeroPreview.jsx and KlaynePage.jsx, or the browser fetches a second file.
-      ;(function () {
-        var sizes = {
-          '/': '(width >= 90rem) 580px, (width >= 64rem) 42vw, 85vw',
-          '/work/klayne': '(width >= 90rem) 1230px, (width >= 48rem) 88vw, 130vw',
-        }[location.pathname]
-        if (!sizes) return
-        var link = document.createElement('link')
-        link.rel = 'preload'
-        link.as = 'image'
-        link.type = 'image/avif'
-        link.fetchPriority = 'high'
-        link.imageSizes = sizes
-        link.imageSrcset =
-          '/projects/klayne/focus-timer-800.avif 800w, /projects/klayne/focus-timer-1600.avif 1600w'
-        document.head.append(link)
-      })()
-    </script>
   </head>
   <body>
     <div id="root"></div>

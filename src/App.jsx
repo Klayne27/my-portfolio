@@ -5,7 +5,7 @@ import PageError from './components/layout/PageError.jsx'
 import HomePage from './pages/HomePage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
-// Stories load separately. The router waits for one before it leaves the old page,
+// Project pages load separately. The router waits for one before it leaves the old page,
 // so the fade and the focus move still work.
 const loadPage = (load) => () =>
   load().then(
@@ -21,8 +21,7 @@ const router = createBrowserRouter([
     hydrateFallbackElement: <></>,
     children: [
       { path: '/', element: <HomePage /> },
-      { path: '/work/klayne', lazy: loadPage(() => import('./pages/KlaynePage.jsx')) },
-      { path: '/work/b2b-billiards', lazy: loadPage(() => import('./pages/B2BPage.jsx')) },
+      { path: '/work/:slug', lazy: loadPage(() => import('./pages/ProjectPage.jsx')) },
       { path: '*', element: <NotFoundPage /> },
     ],
   },
