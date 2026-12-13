@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phase B. B1 is done. B2 is captured and waiting for Wayne to approve the images.
+**Current stage:** Phase B is done. Next task: C1, waiting for approval to start.
 
 **Status words used here**
 - **Proposed:** recommended, waiting for Wayne's approval.
@@ -434,7 +434,7 @@ This is the one place in JavaScript where hex values are allowed.
 
 ### Capture list
 
-**Status: list approved, images waiting for approval.** Desktop images are 16:10, from windows 1120 to 1440px wide so the text stays readable. Phone images are 390 x 844. All were captured at double resolution.
+**Status: approved.** Desktop images are 16:10, from windows 1120 to 1440px wide so the text stays readable. Phone images are 390 x 844. All were captured at double resolution.
 
 | Project | # | Screen | Size | Used in |
 |---|---|---|---|---|
@@ -494,7 +494,7 @@ One task at a time. Every task needs approval before it starts and ends with a r
 
 - [x] **B1. Data and copy.** `projects.js`, `tools.js`, `links.js`. *Needs: A1.*
   Accept: Wayne approves every sentence. Every claim matches section 3.
-- [ ] **B2. Images.** Agree on a capture list, then capture and optimize. *Needs: B1.*
+- [x] **B2. Images.** Agree on a capture list, then capture and optimize. *Needs: B1.*
   Accept: Wayne approves every image. Section 9 rules are met.
 
 ### Phase C: Home
@@ -560,4 +560,4 @@ Checked before launch:
 | 2026-12-13 | A4, shell | React Router 7, four routes, sticky header, mobile menu, footer, skip link and the finished 404 page. Home and project pages are placeholders. Tested in Chrome: 43 new checks pass, and the 32 theme checks still pass. First-load JavaScript is 102 kB compressed of a 150 kB limit, before Framer Motion and React Tooltip. Load the project pages separately in Phase F, and measure again in C1 and E3 |
 | 2026-12-13 | B1, data and copy | Written and checked against section 3 and the source code of each project. All links respond. Copy approved by Wayne |
 | 2026-12-13 | B2, images, part 1 | Checked how each app starts and which settings it needs. Capture list of 23 screens proposed and approved |
-| 2026-12-13 | B2, images, part 2 | 23 screens captured from temporary copies with invented data, saved as 92 files, 2.6 MB in total. The largest 1600px AVIF is 65 kB. Connected in `projects.js` with alt text. Waiting for Wayne to approve the images |
+| 2026-12-13 | B2, images, part 2 | 23 screens captured from temporary copies with invented data, saved as 92 files, 2.6 MB in total. The largest 1600px AVIF is 65 kB. Connected in `projects.js` with alt text. The photo strip was retaken with a neutral template. Images approved by Wayne |
