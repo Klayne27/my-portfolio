@@ -1,0 +1,58 @@
+// Words for the page sections. Project words are in projects.js.
+
+export const hero = {
+  greeting: 'I’m Wayne.',
+  intro: 'Self-taught developer. I mostly make web apps for people I know.',
+  action: 'See the work',
+}
+
+// Shown next to screenshots of projects that have demoData.
+export const demoNote = 'Shown with demo data'
+
+export const selectedWork = {
+  title: 'Selected work',
+  klayne: {
+    // Each one shows a different screen.
+    scenes: [
+      { id: 'study', title: 'Study together', text: 'Start a timer and see who else is at it.' },
+      { id: 'talk', title: 'Talk', text: 'Posts, group chats, and a room for everyone.' },
+      { id: 'level-up', title: 'Level up', text: 'Hours turn into levels, badges and new looks.' },
+    ],
+    storyLink: 'Read the story',
+    liveLink: 'Visit Klayne',
+  },
+  b2b: {
+    label: 'Concept for a real hall in Caloocan',
+    text: 'Book a table in a few taps. On the other side, the owner sees the whole day on one screen.',
+    storyLink: 'Read the story',
+  },
+  chassets: {
+    text: 'Every peso in, every peso out, and a warning before the budget runs out.',
+    explorerLink: 'Open in the explorer',
+  },
+}
+
+export const explorer = {
+  title: 'Everything I’ve made, by who it’s for',
+  filterLabel: 'Made for',
+}
+
+export const about = {
+  title: 'About',
+  paragraphs: [
+    'I taught myself to code by building things I wanted to use. In June 2025 I started Klayne, a place to study with friends online. I worked on it every day, stopped for six months, then came back and saw how much I had learned.',
+    'Since then I’ve kept making things for people around me. I like the part where someone actually uses it.',
+  ],
+  note: '590 hours of focus time logged in my own app.',
+}
+
+export const toolsSection = {
+  title: 'What I used, and where',
+  intro: 'All of it sits on plain HTML and CSS.',
+}
+
+export const contact = {
+  title: 'Have something in mind? Write to me.',
+  copy: 'Copy email',
+  copied: 'Copied',
+}

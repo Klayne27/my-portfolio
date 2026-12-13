@@ -53,10 +53,10 @@ src/App.jsx        routes
 src/pages/         one file per page
 src/components/    layout and shared parts
 src/context/       theme state
-src/data/          links, and later all project content
+src/data/          all project content, section copy and links
 src/hooks/         shared React hooks
 src/styles/        colours, type and base styles
-public/            files served as they are
+public/            files served as they are, including project screenshots
 vite.config.js     Vite settings
 eslint.config.js   lint rules
 BLUEPRINT.md       design, architecture, tasks and progress

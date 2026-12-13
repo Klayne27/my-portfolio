@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phase A is done. Next task: B1, waiting for approval to start and for answers to Q8 and Q9.
+**Current stage:** Phase B. B1 is done. B2 is captured and waiting for Wayne to approve the images.
 
 **Status words used here**
 - **Proposed:** recommended, waiting for Wayne's approval.
@@ -53,13 +53,16 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D19 | Chassets appears under both "One person" and "Myself", so a project can have more than one `madeFor` value | It was made for Wayne and someone else | Approved |
 | D20 | The "590 hours" note may be shown | Confirmed by Wayne | Approved |
 | D21 | Wayne handles all commits, pushes and deployments. Remote: `https://github.com/Klayne27/my-portfolio.git` | Wayne's choice | Approved |
+| D22 | The site links to the live Chassets app and shows demo screenshots | Wayne's choice | Approved |
+| D23 | The Facebook link stays, although its address shows a different name | Wayne's choice | Approved |
+| D24 | Klayne's source code link is a marked placeholder in `projects.js` until Wayne replaces its README screenshots | Privacy rules | Approved |
+| D25 | The hero calls B2B Billiards "a booking concept", so the sentence does not suggest the hall hired Wayne | Follows D3 | Approved |
 
 ## 2. Open questions
 
 | # | Question | Blocks |
 |---|---|---|
-| Q8 | Should the site link to the live Chassets app? Its code lists profile names on the lock screen before a PIN is entered. Suggestion: show demo screenshots and leave out the live link | B1 |
-| Q9 | Is the Facebook link fine, given that its address shows a different name from Wayne Austria? | B1 |
+| | None | |
 
 ## 3. Project facts
 
@@ -78,10 +81,10 @@ Checked on 2026-12-13 against docs, dependencies, routes, data models and key sc
 
 - **Klayne:** posts with images, video, polls and scheduling. Direct, group and public chat with voice messages. Focus timer, live study sessions, streaks, levels, badges and leaderboards. Wardrobe of unlockable rings, fonts and nameplates. Todo lists, community board, daily Wordle, notifications, installable. Started June 2, 2025, paused about six months, then resumed.
 - **B2B Billiards:** live open or closed status and free tables. Booking without an account. GCash payment with screenshot upload and a countdown. Status page with a booking code. Owner panel for payments, today's schedule, walk-ins, refunds and settings. The database refuses a second booking for the same table and hour.
-- **Chassets:** accounts, income, expenses and transfers. Budgets with alerts, repeating bills, loans, calendar, receipt photos, charts, PIN lock, several profiles, ten colour themes, installable.
+- **Chassets:** accounts, income, expenses and transfers. Budgets with alerts, repeating bills, loans, calendar, receipt photos, charts, PIN lock, up to ten profiles, ten colour themes, installable.
 - **Ourverse:** memories, timeline, sealed letters, voice notes, shared playlist, calendar, and a bucket list where both people must agree. A photo booth two people can use from different places, with a photo strip editor. Installable.
-- **Bar exam planner:** six law subjects as a syllabus that opens level by level and can be ticked off. Progress charts, search, notes and flashcards that can be reviewed for a whole section.
-- **Albion market simulator:** search and filter by city, tier, quality and type. Buy and sell with pretend silver, and an inventory. It has no price history, so never call it a price tracker.
+- **Bar exam planner:** six law subjects as a syllabus that opens level by level and can be ticked off. Progress charts, search, notes, a countdown to the exam, and the number of topics a day needed to finish in time. Flashcards that can be reviewed for a whole section.
+- **Albion market simulator:** search and filter by city, tier, quality and type. Buy and sell with pretend silver, starting with ten billion, and an inventory. It has no price history, so never call it a price tracker.
 
 ### Public links
 
@@ -169,7 +172,7 @@ Rules:
 
 | Project | Mat | Source |
 |---|---|---|
-| Klayne | `#1D9BF0` | Estimated from screenshots. Confirm in B1 |
+| Klayne | `#1D9BF0` | Its Tailwind config |
 | B2B Billiards | `#0A0A0C` with a `#449BFF` line | Its stylesheet |
 | Chassets | `#F8D2E0` | Its stylesheet |
 | Ourverse | `#D8C7EF` | Its stylesheet |
@@ -222,7 +225,7 @@ Only the hero has an entrance animation. Other sections do not animate in on scr
 | `/work/b2b-billiards` | B2B Billiards story |
 | `*` | Not found, with a link home |
 
-All copy below is a draft until approved in B1.
+Copy was approved in B1. The final words live in `src/data/`, so if this file differs, the data files win.
 
 ### Header and footer
 
@@ -237,7 +240,7 @@ The two marked parts are one button. Pressing it moves to the next project, chan
 | Project | What | For |
 |---|---|---|
 | Klayne | a study app | friends who study online |
-| B2B Billiards | a booking site | a billiards hall |
+| B2B Billiards | a booking concept | a real billiards hall |
 | Chassets | a budget app | me and someone I know |
 | Albion | a market simulator | a game I play |
 
@@ -366,7 +369,7 @@ src/
   main.jsx
   App.jsx
   styles/       index.css, tokens.css, base.css, transitions.css
-  data/         projects.js, tools.js, links.js
+  data/         projects.js, tools.js, links.js, site.js (section copy)
   context/      ThemeProvider.jsx, themeContext.js
   hooks/        useTheme.js, useExplorerParams.js, usePointerType.js, usePageMeta.js
   lib/          motion.js
@@ -413,7 +416,8 @@ App
   tools: ['react', 'express'],
   state: '',
   mat: { background: '#0A0A0C', line: '#449BFF' },
-  views: [{ src: 'booking', alt: '', label: '' }],
+  demoData: true,             // pages must then show "Shown with demo data"
+  views: [{ id: 'booking', label: '', alt: '' }],   // add device: 'phone' for phone screens
   links: { live: 'https://b2bbilliards.netlify.app', code: null, story: '/work/b2b-billiards' },
 }
 ```
@@ -425,17 +429,51 @@ This is the one place in JavaScript where hex values are allowed.
 - Capture new screens with demo accounts and invented content.
 - Never show real users, their messages, names or faces, or any private photo.
 - Of Klayne's existing screenshots, only the focus timer and wardrobe screens may be reused, because they show only Wayne.
-- AVIF with a WebP fallback, 800 and 1600px wide. Always set width, height and alt text. Load lazily below the first screen.
+- AVIF with a WebP fallback. Desktop 800 and 1600px wide, phone 390 and 780px wide. Files are named `<id>-<width>.avif`. Always set width, height and alt text. Load lazily below the first screen.
 - If a project cannot be captured honestly, leave the image out and say so. Never fake a screen.
 
-| Project | Screens wanted |
-|---|---|
-| Klayne | Focus timer, live sessions, chat, leaderboard, wardrobe, Wordle |
-| B2B Billiards | Home, booking grid, payment step, owner's schedule |
-| Chassets | Dashboard, budgets, calendar, a second colour theme |
-| Ourverse | Photo booth editor, sealed letter, shared plans |
-| Bar exam planner | Subject overview, open syllabus, flashcard |
-| Albion market simulator | Market list, item panel, inventory |
+### Capture list
+
+**Status: list approved, images waiting for approval.** Desktop images are 16:10, from windows 1120 to 1440px wide so the text stays readable. Phone images are 390 x 844. All were captured at double resolution.
+
+| Project | # | Screen | Size | Used in |
+|---|---|---|---|---|
+| Klayne | K1 | Focus timer, running, with a task | Desktop | Hero, selected work (Study together), explorer, story |
+| | K2 | Live sessions with five people studying | Desktop | Selected work (Study together), story |
+| | K3 | Group chat with replies and reactions | Desktop | Selected work (Talk), explorer, story |
+| | K4 | Study leaderboard | Desktop | Story |
+| | K5 | Wardrobe | Desktop | Selected work (Level up), explorer, story |
+| | K6 | Daily Wordle, solved | Desktop | Story |
+| B2B Billiards | B1 | Booking grid with some hours taken | Desktop | Hero, selected work, explorer, story |
+| | B2 | Payment step with the countdown | Phone | Explorer, story |
+| | B3 | The owner's day on one screen | Desktop | Selected work, explorer, story |
+| | B4 | The owner approving a payment | Phone | Story |
+| Chassets | C1 | Dashboard | Phone | Hero, selected work, explorer |
+| | C2 | Budgets, one of them nearly used up | Phone | Selected work, explorer |
+| | C3 | Calendar | Phone | Explorer |
+| | C4 | Dashboard in another colour theme | Phone | Explorer |
+| Ourverse | O1 | Photo strip editor | Phone | Explorer |
+| | O2 | Sealed letter | Phone | Explorer |
+| | O3 | Bucket list | Phone | Explorer |
+| Bar exam planner | P1 | Countdown and daily pace | Desktop | Explorer |
+| | P2 | One subject opened to single topics | Desktop | Explorer |
+| | P3 | Flashcard | Desktop | Explorer |
+| Albion market simulator | A1 | Market list | Desktop | Hero, explorer |
+| | A2 | Selling from the inventory | Desktop | Explorer |
+| | A3 | Inventory after a few purchases | Desktop | Explorer |
+
+The B2B home page is left out because its background photo shows a real person.
+
+Changes from the approved list: Ourverse is a phone-shaped app even on wide screens, so it was captured as a phone. A2 shows selling, because the real buy window still contains "Lorem ipsum" placeholder text.
+
+### How the captures are made
+
+- Each app runs from a fresh copy of its public code in a temporary folder, with a temporary database and made-up keys. Wayne's project folders, `.env` files and live databases are never used. Albion is the exception: it has no accounts, so its live site is used.
+- Invented people: Mika, Theo, June, Ari and Noel, with flat-colour avatars. Wayne appears by first name, without a photo.
+- All numbers are invented. Pages that show them say "Shown with demo data".
+- The app itself is never changed to look better. Cropping is allowed, and is used on the bar exam planner to leave out its header and footer, which contain a personal name.
+- Photos inside Ourverse are simple drawings made for the demo.
+- Target: under 150 kB for each 1600px AVIF.
 
 ## 10. Implementation phases
 
@@ -454,7 +492,7 @@ One task at a time. Every task needs approval before it starts and ends with a r
 
 ### Phase B: Content
 
-- [ ] **B1. Data and copy.** `projects.js`, `tools.js`, `links.js`. *Needs: A1.*
+- [x] **B1. Data and copy.** `projects.js`, `tools.js`, `links.js`. *Needs: A1.*
   Accept: Wayne approves every sentence. Every claim matches section 3.
 - [ ] **B2. Images.** Agree on a capture list, then capture and optimize. *Needs: B1.*
   Accept: Wayne approves every image. Section 9 rules are met.
@@ -520,3 +558,6 @@ Checked before launch:
 | 2026-12-13 | A2, tokens and type | Tailwind 4, both palettes, two self-hosted fonts, base styles. `App.jsx` holds a temporary sample until A4. Checked at 360, 768, 1280 and 1600px: no sideways scrolling, no external requests. No favicon yet, so the browser logs one 404. It belongs to G2 |
 | 2026-12-13 | A3, theme | Inline script, provider, rocker switch, wipe and fallback fade. Until a choice is made the site also follows live system changes, and open tabs stay in step. Tested in Chrome: 32 checks pass, including blocked storage, keyboard, quick repeated presses and reduced motion |
 | 2026-12-13 | A4, shell | React Router 7, four routes, sticky header, mobile menu, footer, skip link and the finished 404 page. Home and project pages are placeholders. Tested in Chrome: 43 new checks pass, and the 32 theme checks still pass. First-load JavaScript is 102 kB compressed of a 150 kB limit, before Framer Motion and React Tooltip. Load the project pages separately in Phase F, and measure again in C1 and E3 |
+| 2026-12-13 | B1, data and copy | Written and checked against section 3 and the source code of each project. All links respond. Copy approved by Wayne |
+| 2026-12-13 | B2, images, part 1 | Checked how each app starts and which settings it needs. Capture list of 23 screens proposed and approved |
+| 2026-12-13 | B2, images, part 2 | 23 screens captured from temporary copies with invented data, saved as 92 files, 2.6 MB in total. The largest 1600px AVIF is 65 kB. Connected in `projects.js` with alt text. Waiting for Wayne to approve the images |
