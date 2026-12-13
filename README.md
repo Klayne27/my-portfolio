@@ -19,11 +19,12 @@ The personal website of Wayne Austria, a self-taught developer who mostly makes 
 - Short tooltips, and a quick fade between pages
 - Dark and light themes. The first visit follows the system setting, and a choice is remembered
 - Works by keyboard, touch and mouse, and respects the reduced motion and high contrast settings
+- Every page has its own title, description and share image for search engines and link previews
 - Page navigation with a mobile menu, a skip link and a "not found" page
 
 ## Planned features
 
-- An icon, page descriptions and a share image
+- The live site
 
 ## Technologies
 
@@ -51,6 +52,12 @@ The site opens at `http://localhost:5173`.
 | `npm run preview` | Serves the built site locally |
 | `npm run lint` | Checks the code with ESLint |
 
+## Before publishing
+
+Set `siteUrl` in `src/data/pages.js` to the live address. Link previews and the sitemap need it. If Netlify builds the site from GitHub, it can stay `null`.
+
+The build writes one HTML file per page and a `404.html`, so the host needs no redirect rules.
+
 ## Project structure
 
 ```text
@@ -65,7 +72,8 @@ src/data/          all project content, section copy and links
 src/hooks/         shared React hooks
 src/lib/           shared animation values
 src/styles/        colours, type and base styles
-public/            files served as they are, including project screenshots
+build/             writes one HTML file per page when the site is built
+public/            files served as they are, including screenshots, icons and share images
 vite.config.js     Vite settings
 eslint.config.js   lint rules
 BLUEPRINT.md       design, architecture, tasks and progress

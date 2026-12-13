@@ -1,8 +1,9 @@
 import TextLink from '../components/ui/TextLink.jsx'
+import { pages } from '../data/pages.js'
 import { usePageMeta } from '../hooks/usePageMeta.js'
 
 export default function NotFoundPage() {
-  usePageMeta({ title: 'Page not found' })
+  usePageMeta(pages.notFound)
 
   return (
     <div className="page-container grid gap-6 py-section">

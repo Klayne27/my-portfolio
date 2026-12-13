@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phases A to F are done and approved. G1 is built and verified, waiting for Wayne's review. Next task: G2, not started.
+**Current stage:** Phases A to F and G1 are done and approved. G2 is built and verified, waiting for Wayne's review. Next task: G3, not started.
 
 **Status words used here**
 - **Proposed:** recommended, waiting for Wayne's approval.
@@ -65,14 +65,16 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D31 | On phones the explorer also crops desktop screenshots to a square, using a `focus` point in `projects.js`. The booking grid and the bar exam countdown stay whole | Same reason as D28. Those two lose meaning when cropped | Approved |
 | D32 | The Klayne story follows the order it happened: why, the four areas, coming back after the break, the hardest part, what Wayne would change. Phones crop its screens to a square (as in D28), and the Wordle screen is always cropped to its middle column | Wayne's notes tell it that way: the break is when the hard part happened | Approved |
 | D33 | The B2B story shows each side as a pair on one mat, a wide screen beside a phone, and the owner's side mirrors the visitor's. Wide screens are cropped as in D28. The concept label sits above the page heading | Shows two sides of one booking, and keeps the page different from the Klayne story | Approved |
-| D34 | The page asks for the main font, and the first picture on the home and Klayne pages, before React starts. The picture's sizes are repeated in `index.html` and must match `HeroPreview.jsx` and `KlaynePage.jsx` | The first picture showed up to 2 seconds later without it | Proposed |
-| D35 | In high contrast mode the lime fills stay, and the selected project uses the system's highlight colour | Without them the tools table looked empty and nothing showed what was selected | Proposed |
+| D34 | The page asks for the main font, and the first picture on the home and Klayne pages, before React starts. The picture's sizes are repeated in `index.html` and must match `HeroPreview.jsx` and `KlaynePage.jsx` | The first picture showed up to 2 seconds later without it | Approved |
+| D35 | In high contrast mode the lime fills stay, and the selected project uses the system's highlight colour | Without them the tools table looked empty and nothing showed what was selected | Approved |
+| D36 | A build script, `build/pageFiles.js`, writes one HTML file per page with its own title, description and share image, plus `404.html`, `robots.txt` and `sitemap.xml`. The catch-all `_redirects` rule is gone | Apps that show link previews do not run JavaScript. Unknown addresses now give a real 404 | Approved |
+| D37 | Each page has its own share image, with its project on its mat. The icon is a dark W on a lime square | Uses the same idea as the site, and stays readable in a browser tab | Proposed |
 
 ## 2. Open questions
 
 | # | Question | Blocks |
 |---|---|---|
-| | None | |
+| Q1 | What is the live address? It goes into `siteUrl` in `src/data/pages.js`. It can stay empty if Netlify runs the build, because Netlify tells the build its address. Without either, link previews have no image and there is no sitemap | Launch (G3) |
 
 ## 3. Project facts
 
@@ -382,14 +384,17 @@ A new theme is one more block in `tokens.css`.
 
 ```text
 index.html
+build/
+  pageFiles.js  one HTML file per page, 404, robots and sitemap
 public/
-  _redirects    lets Netlify open every route directly
+  icon.svg, icon-96.png, apple-touch-icon.png
+  share/        link preview images, 1200 x 630
   projects/<slug>/
 src/
   main.jsx
   App.jsx
   styles/       index.css, tokens.css, base.css, transitions.css
-  data/         projects.js, tools.js, links.js, site.js (section copy)
+  data/         projects.js, tools.js, links.js, site.js (section copy), pages.js (titles, descriptions, live address)
   context/      ThemeProvider.jsx, themeContext.js
   hooks/        useTheme.js, useExplorerParams.js, useMediaQuery.js, usePageMeta.js
   lib/          motion.js
@@ -550,7 +555,7 @@ One task at a time. Every task needs approval before it starts and ends with a r
 ### Phase G: Launch
 
 - [x] **G1. Accessibility and performance.** *Needs: A to F.* Accept: section 11 targets met.
-- [ ] **G2. SEO basics.** Titles, descriptions, favicon, share image, sitemap, robots. *Needs: F.* Accept: the share preview looks right.
+- [x] **G2. SEO basics.** Titles, descriptions, favicon, share image, sitemap, robots. *Needs: F.* Accept: the share preview looks right.
 - [ ] **G3. Deploy.** *Needs: G1, G2, and a separate approval.* Accept: every route works on the live site.
 
 ### Phase H: Optional
@@ -602,3 +607,4 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-13 | F1, Klayne story | Written from Wayne's own notes, with all six approved screens. The page is its own 3.0 kB file, so first-load JavaScript stays at 143.9 kB compressed of 150 kB. While testing, reloading halfway down lost the reader's place, because the saved position was used before the page had loaded. Fixed in `App.jsx`: a separately loaded page that is opened directly now appears all at once. Use the same setup for F2. Tested in Chrome: 153 new checks pass at 360, 768, 1280 and 1600px in both themes, by mouse, touch and keyboard, with reduced motion, on a slow connection and with a failed load. All earlier checks still pass. Story approved by Wayne |
 | 2026-12-13 | F2, B2B Billiards story | Four booking steps, the owner's side, and how double bookings are refused, using all four approved screens. Every claim was checked in the project's source. The page is its own 2.2 kB file, and first-load JavaScript is 144.0 kB compressed of 150 kB. The closing links moved into a shared `NextStory`. Tested in Chrome: 159 new checks pass at 360, 768, 1280 and 1600px in both themes, by mouse, touch and keyboard, with reduced motion, on a slow connection and with a failed load. All earlier checks still pass. Story approved by Wayne |
 | 2026-12-13 | G1, accessibility and performance | **Performance:** the home page scored 84 and Klayne 88 at first, because the font and the first picture were requested late. Lighthouse mobile, median of five: home 96, Klayne 97, B2B 95, not found 95. Single runs went as low as 83, because this computer is about half as fast as Lighthouse expects. With the slowdown set to match, the medians are 99, 99, 99 and 100. **Accessibility:** 100 on every page. axe found no real faults on any page at 320, 360, 768, 1280 and 1600px in both themes, with the menu open and with each project open. **Fixed:** larger phone text pushed the explorer sideways, and high contrast mode hid what was used or selected. **Also met:** layout shift 0, first-load JavaScript 144.0 kB of 150 kB, all links respond. Left for G2: the missing favicon and page descriptions. Not tested: Safari, Firefox, real phones and a real screen reader. All earlier checks still pass |
+| 2026-12-13 | G2, SEO basics | Titles, descriptions, icon, three share images, robots and sitemap. Tested on a local server that works like Netlify: 34 new checks pass, and all earlier checks still pass. Lighthouse now gives 100 for accessibility, best practices and SEO on all three pages. Performance is unchanged: side by side on the same busy computer, the home page scored 93 to 94 both before and after, and 99 with the slowdown set to match. First-load JavaScript is 144.2 kB compressed of 150 kB. The live address is still open (Q1), so real previews in Messenger and Facebook must be checked in G3 |

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import TextLink from '../components/ui/TextLink.jsx'
+import { pages } from '../data/pages.js'
 import { getProject } from '../data/projects.js'
 import { demoNote, selectedWork } from '../data/site.js'
 import NextStory from '../features/story/NextStory.jsx'
@@ -20,7 +21,7 @@ const postChange = [
 ]
 
 export default function KlaynePage() {
-  usePageMeta({ title: project.name })
+  usePageMeta(pages.klayne)
   const [levelIndex, setLevelIndex] = useState(0)
 
   return (

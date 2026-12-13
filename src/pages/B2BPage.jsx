@@ -1,4 +1,5 @@
 import TextLink from '../components/ui/TextLink.jsx'
+import { pages } from '../data/pages.js'
 import { getProject } from '../data/projects.js'
 import { demoNote, selectedWork } from '../data/site.js'
 import NextStory from '../features/story/NextStory.jsx'
@@ -27,7 +28,7 @@ const sameTable = [
 ]
 
 export default function B2BPage() {
-  usePageMeta({ title: project.name })
+  usePageMeta(pages.b2b)
 
   return (
     <article>

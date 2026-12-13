@@ -1,9 +1,10 @@
+import { pages } from '../../data/pages.js'
 import { pageError } from '../../data/site.js'
 import { usePageMeta } from '../../hooks/usePageMeta.js'
 
 /* Shown when a page that loads separately does not arrive, for example when the connection drops. */
 export default function PageError() {
-  usePageMeta({ title: pageError.title })
+  usePageMeta(pages.failed)
 
   return (
     <div className="page-container grid justify-items-start gap-6 py-section">

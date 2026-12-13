@@ -1,10 +1,8 @@
 import { useEffect } from 'react'
 
-const SITE_NAME = 'Wayne Austria'
-
-/* Sets the browser tab title. Call it without a title on the home page. */
-export function usePageMeta({ title } = {}) {
+/* Keeps the browser tab title right when moving between pages. `page` comes from data/pages.js. */
+export function usePageMeta(page) {
   useEffect(() => {
-    document.title = title ? `${title} | ${SITE_NAME}` : SITE_NAME
-  }, [title])
+    document.title = page.title
+  }, [page])
 }

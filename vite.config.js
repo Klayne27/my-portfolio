@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { pageFiles } from './build/pageFiles.js'
 
 /*
  * Asks for the main font right away. Otherwise the browser only finds it once the page has been drawn,
@@ -23,5 +24,5 @@ function preloadMainFont() {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), preloadMainFont()],
+  plugins: [react(), tailwindcss(), preloadMainFont(), pageFiles()],
 })
