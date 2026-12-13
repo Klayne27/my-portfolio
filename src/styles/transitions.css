@@ -1,0 +1,28 @@
+/* ThemeProvider sets data-theme-change on <html> while the theme is changing. */
+
+/* The new theme comes down over the old one like a blind. */
+[data-theme-change='wipe']::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+[data-theme-change='wipe']::view-transition-new(root) {
+  animation: theme-wipe var(--duration-scene) var(--ease-standard) both;
+  mix-blend-mode: normal;
+}
+
+@keyframes theme-wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* For browsers without View Transitions. */
+[data-theme-change='fade'],
+[data-theme-change='fade'] * {
+  transition-property: color, background-color, border-color, fill, stroke;
+  transition-duration: var(--duration-change);
+}

@@ -2,23 +2,25 @@
 
 The personal website of Wayne Austria, a self-taught developer who mostly makes web apps for people he knows.
 
-**Status: early development.** The colours, type and base styles are in place, shown on a temporary sample page. No real sections are built yet.
+**Status: early development.** The page shell, styles and theme switch work. The home page sections and project pages are still placeholders.
+
+## Working features
+
+- Dark and light themes. The first visit follows the system setting, and a choice is remembered
+- Page navigation with a mobile menu, a skip link and a "not found" page
 
 ## Planned features
-
-None of these exist yet.
 
 - An interactive introduction that moves through the projects
 - A project explorer that sorts work by who it was made for
 - Longer stories about Klayne and B2B Billiards
-- Dark and light themes
 - Full keyboard, touch and reduced-motion support
 
 ## Technologies
 
-**In use:** React 19, Vite 8, JavaScript, Tailwind CSS 4, ESLint, and the Schibsted Grotesk and Newsreader fonts.
+**In use:** React 19, Vite 8, JavaScript, Tailwind CSS 4, React Router DOM 7, ESLint, and the Schibsted Grotesk and Newsreader fonts.
 
-**Planned:** React Router DOM, Framer Motion and React Tooltip.
+**Planned:** Framer Motion and React Tooltip.
 
 ## Setup
 
@@ -47,8 +49,14 @@ The site opens at `http://localhost:5173`.
 ```text
 index.html         page shell
 src/main.jsx       starts React
-src/App.jsx        temporary style sample
+src/App.jsx        routes
+src/pages/         one file per page
+src/components/    layout and shared parts
+src/context/       theme state
+src/data/          links, and later all project content
+src/hooks/         shared React hooks
 src/styles/        colours, type and base styles
+public/            files served as they are
 vite.config.js     Vite settings
 eslint.config.js   lint rules
 BLUEPRINT.md       design, architecture, tasks and progress

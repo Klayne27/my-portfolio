@@ -73,6 +73,7 @@
   --duration-change: 240ms;
   --duration-scene: 420ms;
 
+  --header-height: 60px;
   --page-gutter: 20px;
   --section-space: 72px;
 }

@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phase A. A1 and A2 are done. Next task: A3, waiting for approval to start.
+**Current stage:** Phase A is done. Next task: B1, waiting for approval to start and for answers to Q8 and Q9.
 
 **Status words used here**
 - **Proposed:** recommended, waiting for Wayne's approval.
@@ -360,17 +360,18 @@ A new theme is one more block in `tokens.css`.
 ```text
 index.html
 public/
+  _redirects    lets Netlify open every route directly
   projects/<slug>/
 src/
   main.jsx
   App.jsx
   styles/       index.css, tokens.css, base.css, transitions.css
   data/         projects.js, tools.js, links.js
-  context/      ThemeProvider.jsx
+  context/      ThemeProvider.jsx, themeContext.js
   hooks/        useTheme.js, useExplorerParams.js, usePointerType.js, usePageMeta.js
   lib/          motion.js
   components/
-    layout/     Header, ScrollProgress, CursorTag, Footer, PageTransition
+    layout/     Layout, Header, ScrollProgress, CursorTag, Footer, PageTransition
     ui/         ThemeSwitch, TextLink, Button, ProjectMat, Screenshot, CopyButton
   features/
     hero/  selected-work/  explorer/  about/  tools/  contact/
@@ -446,9 +447,9 @@ One task at a time. Every task needs approval before it starts and ends with a r
   Accept: dev server, lint and build all run. README has working commands.
 - [x] **A2. Tokens and type.** `tokens.css`, Tailwind mapping, fonts, base styles. *Needs: A1.*
   Accept: every token in section 5 exists in both themes. Fonts load from the site itself.
-- [ ] **A3. Theme.** Provider, inline script, theme switch, wipe. *Needs: A2.*
+- [x] **A3. Theme.** Provider, inline script, theme switch, wipe. *Needs: A2.*
   Accept: follows the system first, remembers a choice, no flash on reload, works by keyboard.
-- [ ] **A4. Shell.** Routes, header, mobile menu, footer, 404. *Needs: A3.*
+- [x] **A4. Shell.** Routes, header, mobile menu, footer, 404. *Needs: A3.*
   Accept: every route opens directly and on reload. There is a skip link.
 
 ### Phase B: Content
@@ -517,3 +518,5 @@ Checked before launch:
 | 2026-12-13 | Phase 5, review | Blueprint approved. Open questions answered. Oathbreakers and Timeblocker left out |
 | 2026-12-13 | A1, scaffold | React 19, Vite 8, ESLint 10 and a local git repo with the remote set. Lint and build pass, and the dev and production pages render in Chrome. Nothing committed |
 | 2026-12-13 | A2, tokens and type | Tailwind 4, both palettes, two self-hosted fonts, base styles. `App.jsx` holds a temporary sample until A4. Checked at 360, 768, 1280 and 1600px: no sideways scrolling, no external requests. No favicon yet, so the browser logs one 404. It belongs to G2 |
+| 2026-12-13 | A3, theme | Inline script, provider, rocker switch, wipe and fallback fade. Until a choice is made the site also follows live system changes, and open tabs stay in step. Tested in Chrome: 32 checks pass, including blocked storage, keyboard, quick repeated presses and reduced motion |
+| 2026-12-13 | A4, shell | React Router 7, four routes, sticky header, mobile menu, footer, skip link and the finished 404 page. Home and project pages are placeholders. Tested in Chrome: 43 new checks pass, and the 32 theme checks still pass. First-load JavaScript is 102 kB compressed of a 150 kB limit, before Framer Motion and React Tooltip. Load the project pages separately in Phase F, and measure again in C1 and E3 |

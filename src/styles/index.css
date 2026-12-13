@@ -3,6 +3,7 @@
 @import '@fontsource-variable/newsreader/wght.css';
 @import './tokens.css';
 @import './base.css';
+@import './transitions.css';
 
 /* Remove Tailwind's default design choices, so only approved values can be used. */
 @theme {

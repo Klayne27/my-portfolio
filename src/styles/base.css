@@ -7,6 +7,8 @@
   }
 
   html {
+    /* Keeps section headings clear of the sticky header. */
+    scroll-padding-top: var(--header-height);
     background-color: var(--raw-background);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
