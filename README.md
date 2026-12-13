@@ -2,13 +2,13 @@
 
 The personal website of Wayne Austria, a self-taught developer who mostly makes web apps for people he knows.
 
-**Status: early development.** The home page works. The project explorer still needs its tablet and mobile layouts. The project pages are placeholders.
+**Status: early development.** The home page works at every size. The project pages are still placeholders.
 
 ## Working features
 
 - An interactive introduction. Pressing the sentence moves through four projects and their screenshots
 - Selected work: Klayne with three screens to switch between, B2B Billiards and Chassets
-- A project explorer that filters six projects by who they were made for, with previews on hover, arrow keys and shareable addresses
+- A project explorer that filters six projects by who they were made for, with previews on hover, arrow keys, shareable addresses and swipeable screens on phones
 - A short about section
 - A table of which tools each project uses
 - Contact links, with a button that copies the email address
@@ -17,7 +17,6 @@ The personal website of Wayne Austria, a self-taught developer who mostly makes 
 
 ## Planned features
 
-- Tablet and mobile layouts for the project explorer
 - Longer stories about Klayne and B2B Billiards
 - Full keyboard, touch and reduced-motion support
 

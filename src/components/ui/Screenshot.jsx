@@ -19,6 +19,8 @@ export default function Screenshot({ slug, view, sizes, className = '', ...props
         width={width}
         height={height}
         alt={view.alt}
+        // Only matters where the layout crops the image.
+        style={{ objectPosition: view.focus }}
         className={`block h-auto w-full rounded-frame border border-frame ${className}`}
         {...props}
       />

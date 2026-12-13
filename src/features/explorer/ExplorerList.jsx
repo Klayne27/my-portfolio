@@ -38,7 +38,7 @@ export default function ExplorerList({ projects, selected, onPeek, onLeave, onSe
       onKeyDown={onKeyDown}
       onBlur={onBlur}
       onPointerLeave={onLeave}
-      className="-mx-4 mt-4 border-b border-border laptop:-mx-5"
+      className="-mx-5 mt-4 border-b border-border"
     >
       {projects.map((project) => {
         const isSelected = project === selected
@@ -58,7 +58,7 @@ export default function ExplorerList({ projects, selected, onPeek, onLeave, onSe
               onPeek(project)
             }}
             onPointerEnter={(event) => event.pointerType === 'mouse' && onPeek(project)}
-            className={`grid w-full grid-cols-[1fr_auto] items-baseline gap-x-3 border-t border-border px-4 py-3 text-left transition-colors focus-visible:-outline-offset-2 laptop:grid-cols-1 laptop:px-5 ${
+            className={`grid w-full border-t border-border px-5 py-3 text-left transition-colors focus-visible:-outline-offset-2 ${
               isSelected ? 'bg-pressed' : 'text-text-secondary hover:bg-hover hover:text-text-primary'
             }`}
           >

@@ -6,8 +6,8 @@ import { demoNote } from '../../data/site.js'
 
 // Cropped to the part of each screen that has content. At this height the two line up.
 const screens = [
-  { id: 'booking', crop: 'aspect-5/4 object-center' },
-  { id: 'owner-day', crop: 'aspect-square object-[41%]' },
+  { id: 'booking', crop: 'aspect-5/4' },
+  { id: 'owner-day', crop: 'aspect-square' },
 ]
 
 /* Both sides of the same evening: the visitor's screen beside the owner's. */

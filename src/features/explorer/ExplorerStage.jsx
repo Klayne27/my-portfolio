@@ -2,25 +2,26 @@ import { useState } from 'react'
 import ProjectMat from '../../components/ui/ProjectMat.jsx'
 import Screenshot from '../../components/ui/Screenshot.jsx'
 import Swap from '../../components/ui/Swap.jsx'
-import { demoNote, explorer } from '../../data/site.js'
+import ExplorerScreenBar from './ExplorerScreenBar.jsx'
 
 const layouts = {
-  desktop: { box: 'w-full', sizes: '(width >= 90rem) 560px, (width >= 64rem) 42vw, 85vw' },
+  desktop: { box: 'w-full', sizes: '(width >= 90rem) 560px, (width >= 64rem) 42vw, 58vw' },
   phone: { box: 'aspect-390/844 h-full', sizes: '320px' },
 }
 
 export default function ExplorerStage({ project }) {
   // Each project remembers its screen, so peeking at another one does not lose it.
   const [chosen, setChosen] = useState({})
-  const view = chosen[project.slug] ?? project.views[0]
+  const activeIndex = chosen[project.slug] ?? 0
+  const view = project.views[activeIndex]
 
   // Screens stay once they have been shown, so going back to one is instant.
   const [shown, setShown] = useState([{ project, view }])
   if (!shown.some((screen) => screen.view === view)) setShown([...shown, { project, view }])
 
   return (
-    <div className="flex flex-col border-y border-border laptop:border-x laptop:border-y-0">
-      <ProjectMat mat={project.mat} className="aspect-square max-h-[460px] w-full grow rounded-none border-0 laptop:aspect-auto laptop:max-h-none">
+    <div className="flex flex-col border-l border-border laptop:border-r">
+      <ProjectMat mat={project.mat} className="w-full grow rounded-none border-0">
         <Swap activeIndex={shown.findIndex((screen) => screen.view === view)}>
           {shown.map((screen) => {
             const layout = layouts[screen.view.device ?? 'desktop']
@@ -38,36 +39,11 @@ export default function ExplorerStage({ project }) {
           })}
         </Swap>
       </ProjectMat>
-
-      <div className="flex min-h-16 flex-wrap items-center gap-x-4 px-4 py-2">
-        <div role="group" aria-label={explorer.viewsLabel} className="-ml-2 flex">
-          {project.views.map((option, index) => {
-            const isActive = option === view
-
-            return (
-              <button
-                // By position, so a focused button survives when the project changes around it.
-                key={index}
-                type="button"
-                aria-pressed={isActive}
-                aria-label={`${index + 1}, ${option.label}`}
-                onClick={() => setChosen({ ...chosen, [project.slug]: option })}
-                className="group grid size-11 place-items-center rounded-control laptop:w-9"
-              >
-                <span
-                  className={`grid size-7 place-items-center rounded-control text-small transition-colors ${
-                    isActive ? 'bg-accent font-semibold text-on-accent' : 'text-text-secondary group-hover:bg-hover'
-                  }`}
-                >
-                  {index + 1}
-                </span>
-              </button>
-            )
-          })}
-        </div>
-        <p className="text-small text-text-secondary">{view.label}</p>
-        {project.demoData && <p className="ml-auto text-small text-text-muted">{demoNote}</p>}
-      </div>
+      <ExplorerScreenBar
+        project={project}
+        activeIndex={activeIndex}
+        onChoose={(index) => setChosen({ ...chosen, [project.slug]: index })}
+      />
     </div>
   )
 }

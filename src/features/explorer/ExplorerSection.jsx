@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { explorer } from '../../data/site.js'
 
 let hasArrived = false
@@ -19,10 +19,12 @@ function isSharedLink() {
 /*
  * The explorer loads separately, once the visitor gets close to it.
  * The frame keeps its final height from the start, so nothing below it moves when it arrives.
+ * On phones the height depends on the open project, so there the page is corrected instead.
  */
 export default function ExplorerSection() {
   const sectionRef = useRef(null)
   const frameRef = useRef(null)
+  const bottomBefore = useRef(null)
   const [Explorer, setExplorer] = useState(null)
   const [hasFailed, setHasFailed] = useState(false)
 
@@ -32,11 +34,15 @@ export default function ExplorerSection() {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
+      (entries) => {
+        // One call can report several changes, such as "far away" and then "close".
+        if (!entries.some((entry) => entry.isIntersecting)) return
         observer.disconnect()
         import('./Explorer.jsx').then(
-          (module) => setExplorer(() => module.default),
+          (module) => {
+            bottomBefore.current = frameRef.current?.getBoundingClientRect().bottom
+            setExplorer(() => module.default)
+          },
           () => setHasFailed(true),
         )
       },
@@ -45,6 +51,13 @@ export default function ExplorerSection() {
     observer.observe(frameRef.current)
     return () => observer.disconnect()
   }, [])
+
+  // Someone who is already past the explorer keeps their place.
+  useLayoutEffect(() => {
+    if (!Explorer || bottomBefore.current > window.innerHeight) return
+    const change = frameRef.current.getBoundingClientRect().bottom - bottomBefore.current
+    window.scrollBy({ top: change, behavior: 'instant' })
+  }, [Explorer])
 
   return (
     <section ref={sectionRef} id="explorer" tabIndex={-1} aria-labelledby="explorer-title" className="outline-none">
@@ -55,7 +68,9 @@ export default function ExplorerSection() {
           </h2>
           <div
             ref={frameRef}
-            className="mt-8 grid min-h-[1600px] rounded-frame border border-border-strong bg-surface tablet:mt-10 tablet:min-h-[1480px] laptop:min-h-[744px] min-[68rem]:min-h-[680px]"
+            className={`mt-8 grid rounded-frame border border-border-strong bg-surface tablet:mt-10 tablet:min-h-[1016px] laptop:min-h-[744px] min-[68rem]:min-h-[680px] ${
+              Explorer ? '' : 'min-h-[1400px]'
+            }`}
           >
             {Explorer && <Explorer />}
             {hasFailed && (

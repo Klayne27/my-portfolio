@@ -6,9 +6,6 @@ import TextLink from '../../components/ui/TextLink.jsx'
 import { getView } from '../../data/projects.js'
 import { demoNote } from '../../data/site.js'
 
-// Phones show a square crop, large enough to read. This picks the part that matters.
-const phoneCrop = { study: 'object-center', talk: 'object-right', 'level-up': 'object-right' }
-
 /* One wide screen. The three names under it choose what it shows. */
 export default function KlayneFeature({ project, copy }) {
   const [activeIndex, setActiveIndex] = useState(0)
@@ -41,7 +38,8 @@ export default function KlayneFeature({ project, copy }) {
                 view={getView(project, view)}
                 sizes="(width >= 90rem) 1012px, (width >= 64rem) 74vw, (width >= 48rem) 82vw, 130vw"
                 loading="lazy"
-                className={`aspect-square object-cover tablet:aspect-auto ${phoneCrop[id]}`}
+                // Phones show a square crop, large enough to read.
+                className="aspect-square object-cover tablet:aspect-auto"
               />
             </div>
           ))}

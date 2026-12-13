@@ -15,6 +15,7 @@ export const audiences = [
  * mat      flat colour behind screenshots. This file is the only place in JavaScript for hex values.
  * views    screenshots in public/projects/<slug>/<id>-<width>.avif and .webp.
  *          Desktop ones are 800 and 1600px wide (16:10). `device: 'phone'` ones are 390 and 780px (390:844).
+ *          `focus` is where to centre a square crop, from 0% (left) to 100% (right). Without it, show it whole.
  * demoData true when screenshots show invented people and numbers. Pages must say so.
  * links    live site, source code, and the story page on this site.
  */
@@ -52,31 +53,37 @@ export const projects = [
         id: 'focus-timer',
         label: 'Focus timer',
         alt: 'A focus timer with 31 minutes left, and the task “Read chapter 4 and take notes” below it.',
+        focus: '50%',
       },
       {
         id: 'live-sessions',
         label: 'Studying now',
         alt: 'A list of five people studying at the same time, each with their own timer and a decorated nameplate.',
+        focus: '50%',
       },
       {
         id: 'group-chat',
         label: 'Group chat',
         alt: 'A group chat where five friends plan a study session, with replies and reactions.',
+        focus: '100%',
       },
       {
         id: 'wardrobe',
         label: 'Wardrobe',
         alt: 'A wardrobe of colourful nameplates that unlock at higher levels, next to a preview of the profile.',
+        focus: '100%',
       },
       {
         id: 'leaderboard',
         label: 'Leaderboard',
         alt: 'An all-time leaderboard of six people ranked by hours studied.',
+        focus: '50%',
       },
       {
         id: 'wordle',
         label: 'Daily Wordle',
         alt: 'The daily Wordle, solved on the third guess with the word “story”.',
+        focus: '50%',
       },
     ],
     links: {
@@ -121,6 +128,7 @@ export const projects = [
         id: 'owner-day',
         label: 'The owner’s day',
         alt: 'The owner’s schedule for one day, with bookings drawn as blocks on three tables.',
+        focus: '41%',
       },
       {
         id: 'payment',
@@ -285,11 +293,13 @@ export const projects = [
         id: 'syllabus',
         label: 'Syllabus',
         alt: 'The Criminal Law syllabus opened to single topics, with finished ones crossed out and a progress chart.',
+        focus: '19%',
       },
       {
         id: 'flashcard',
         label: 'Flashcards',
         alt: 'A flashcard asking who is bound by Philippine penal laws, next to a list of topics.',
+        focus: '100%',
       },
     ],
     links: { live: null, code: null, story: null },
@@ -315,16 +325,19 @@ export const projects = [
         id: 'market',
         label: 'Market',
         alt: 'A game market listing horses and other items with their prices, styled like an old wooden shop.',
+        focus: '8%',
       },
       {
         id: 'selling',
         label: 'Selling',
         alt: 'A list of owned items, each with a sell button.',
+        focus: '8%',
       },
       {
         id: 'inventory',
         label: 'Inventory',
         alt: 'Potions for sale, next to an inventory holding eight items bought earlier.',
+        focus: '100%',
       },
     ],
     links: {
