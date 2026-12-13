@@ -20,10 +20,10 @@ export default function KlayneFeature({ project, copy }) {
           <p className="mt-2 measure text-text-secondary">{project.summary}</p>
         </div>
         <p className="flex flex-wrap gap-x-6 font-semibold laptop:col-span-5 laptop:justify-end">
-          <TextLink to={project.links.story} className="py-2.5">
+          <TextLink to={project.links.story} data-cursor="open" className="py-2.5">
             {copy.storyLink}
           </TextLink>
-          <TextLink href={project.links.live} className="py-2.5">
+          <TextLink href={project.links.live} data-cursor="open" className="py-2.5">
             {copy.liveLink}
           </TextLink>
         </p>

@@ -40,17 +40,17 @@ export default function ExplorerNotes({ project }) {
 
         <p className="mt-3 flex flex-wrap gap-x-5 font-semibold">
           {links.story && (
-            <TextLink to={links.story} className="py-2.5">
+            <TextLink to={links.story} data-cursor="open" className="py-2.5">
               {explorer.storyLink}
             </TextLink>
           )}
           {links.live && (
-            <TextLink href={links.live} className="py-2.5">
+            <TextLink href={links.live} data-cursor="open" className="py-2.5">
               {explorer.liveLink}
             </TextLink>
           )}
           {links.code && (
-            <TextLink href={links.code} className="py-2.5">
+            <TextLink href={links.code} data-cursor="open" className="py-2.5">
               {explorer.codeLink}
             </TextLink>
           )}

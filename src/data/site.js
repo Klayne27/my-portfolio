@@ -14,6 +14,14 @@ export const hero = {
 // Shown next to screenshots of projects that have demoData.
 export const demoNote = 'Shown with demo data'
 
+// Shown beside the mouse cursor. Each element picks one with data-cursor.
+export const cursorLabels = {
+  next: 'Next',
+  peek: 'Peek',
+  open: 'Open',
+  copy: 'Copy',
+}
+
 export const selectedWork = {
   title: 'Selected work',
   klayne: {

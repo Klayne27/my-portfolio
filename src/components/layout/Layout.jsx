@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
+import { useMediaQuery } from '../../hooks/useMediaQuery.js'
 import Footer from './Footer.jsx'
 import Header from './Header.jsx'
 
@@ -7,7 +8,13 @@ import Header from './Header.jsx'
 // or section from starting at another one's saved scroll position.
 const getScrollKey = ({ key, pathname, search, hash }) => `${pathname}${search}${hash}:${key}`
 
+// Only an extra, so if it cannot load the page carries on without it.
+const CursorTag = lazy(() => import('./CursorTag.jsx').catch(() => ({ default: () => null })))
+
 export default function Layout() {
+  const hasMouse = useMediaQuery(
+    '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+  )
   const location = useLocation()
   const mainRef = useRef(null)
 
@@ -36,6 +43,11 @@ export default function Layout() {
       </main>
       <Footer />
       <ScrollRestoration getKey={getScrollKey} />
+      {hasMouse && (
+        <Suspense fallback={null}>
+          <CursorTag />
+        </Suspense>
+      )}
     </div>
   )
 }

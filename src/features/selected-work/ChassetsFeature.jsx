@@ -18,7 +18,7 @@ export default function ChassetsFeature({ project, copy }) {
           {project.name}
         </h3>
         <p className="mt-2 max-w-[24em] text-text-secondary">{copy.text}</p>
-        <TextLink to={explorerPath(project.slug)} className="mt-3 inline-block py-2.5 font-semibold">
+        <TextLink to={explorerPath(project.slug)} data-cursor="open" className="mt-3 inline-block py-2.5 font-semibold">
           {copy.explorerLink}
         </TextLink>
       </div>

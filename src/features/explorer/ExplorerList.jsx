@@ -50,6 +50,7 @@ export default function ExplorerList({ projects, selected, onPeek, onLeave, onSe
             type="button"
             role="tab"
             aria-selected={isSelected}
+            data-cursor={isSelected ? undefined : 'peek'}
             aria-controls="explorer-panel"
             tabIndex={project === tabStop ? 0 : -1}
             onClick={() => onSelect(project)}

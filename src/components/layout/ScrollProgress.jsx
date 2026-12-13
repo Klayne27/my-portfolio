@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { m, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
+import { spring } from '../../lib/motion.js'
 
 /*
  * The header's bottom line fills with lime as the page scrolls.
@@ -9,7 +10,7 @@ import { m, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 export default function ScrollProgress() {
   const reduced = useReducedMotion()
   const progress = useMotionValue(0)
-  const smooth = useSpring(progress, { stiffness: 700, damping: 53, restDelta: 0.001 })
+  const smooth = useSpring(progress, spring.scroll)
 
   useEffect(() => {
     const page = document.documentElement

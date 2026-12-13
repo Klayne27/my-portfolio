@@ -26,7 +26,7 @@ export default function Contact() {
             <ul className="flex flex-wrap gap-x-6">
               {Object.values(links).map(({ label, url }) => (
                 <li key={label}>
-                  <TextLink href={url} className="inline-block min-w-11 py-2.5">
+                  <TextLink href={url} data-cursor="open" className="inline-block min-w-11 py-2.5">
                     {label}
                   </TextLink>
                 </li>

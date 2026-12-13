@@ -36,7 +36,7 @@ export default function B2BFeature({ project, copy }) {
         </ProjectMat>
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6">
-          <TextLink to={project.links.story} className="py-2.5 font-semibold">
+          <TextLink to={project.links.story} data-cursor="open" className="py-2.5 font-semibold">
             {copy.storyLink}
           </TextLink>
           <p className="text-small text-text-muted">{demoNote}</p>

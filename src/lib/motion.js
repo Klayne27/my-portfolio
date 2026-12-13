@@ -8,3 +8,9 @@ export const duration = {
   scene: 0.42,
   reducedChange: 0.1,
 }
+
+// For things that follow the visitor's hand.
+export const spring = {
+  scroll: { stiffness: 700, damping: 53, restDelta: 0.001 },
+  cursor: { stiffness: 700, damping: 45, mass: 0.6 },
+}

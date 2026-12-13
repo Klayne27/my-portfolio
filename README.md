@@ -13,6 +13,7 @@ The personal website of Wayne Austria, a self-taught developer who mostly makes 
 - A table of which tools each project uses
 - Contact links, with a button that copies the email address
 - A line under the header that shows how far down the page you are
+- A small label beside the mouse cursor that says what a click does. The normal cursor always stays visible
 - Dark and light themes. The first visit follows the system setting, and a choice is remembered
 - Page navigation with a mobile menu, a skip link and a "not found" page
 

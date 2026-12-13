@@ -31,6 +31,7 @@ export default function CopyButton({ text, label, copiedLabel, failedLabel }) {
         type="button"
         onClick={copy}
         aria-label={label}
+        data-cursor="copy"
         className="grid min-h-11 place-items-center rounded-control border border-border-strong px-4 font-semibold transition-colors hover:bg-hover active:bg-pressed"
       >
         {/* All labels share one cell, so the button keeps its width. */}

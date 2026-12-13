@@ -61,6 +61,7 @@ export default function HeroSentence({ projects, activeSlug, onNext }) {
         type="button"
         onClick={onNext}
         aria-describedby="hero-hint"
+        data-cursor="next"
         className="group grid w-full text-left outline-none laptop:text-wrap"
       >
         {projects.map(({ slug, hero: { what, who } }) => {

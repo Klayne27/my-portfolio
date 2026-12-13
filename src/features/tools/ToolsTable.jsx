@@ -69,6 +69,7 @@ export default function ToolsTable() {
                       to={explorerPath(project.slug)}
                       onFocus={() => setMarked({ project })}
                       onBlur={clear}
+                      data-cursor="open"
                       className="inline-block py-3"
                     >
                       {project.name}
