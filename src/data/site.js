@@ -2,6 +2,11 @@
 
 export const hero = {
   greeting: 'I’m Wayne.',
+  // Joined with each project: "I built [what] for [who]."
+  built: 'I built',
+  join: 'for',
+  // Tells screen readers what pressing the sentence does.
+  next: 'Shows the next project',
   intro: 'Self-taught developer. I mostly make web apps for people I know.',
   action: 'See the work',
 }

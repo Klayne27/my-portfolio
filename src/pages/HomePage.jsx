@@ -1,3 +1,4 @@
+import Hero from '../features/hero/Hero.jsx'
 import { usePageMeta } from '../hooks/usePageMeta.js'
 
 // Placeholders. Phases C and D replace each one with the real section.
@@ -14,9 +15,7 @@ export default function HomePage() {
 
   return (
     <>
-      <div className="page-container py-section">
-        <h1 className="text-hero">Wayne Austria</h1>
-      </div>
+      <Hero />
       {sections.map(({ id, title }) => (
         <section key={id} id={id} tabIndex={-1} aria-labelledby={`${id}-title`} className="outline-none">
           <div className="page-container">

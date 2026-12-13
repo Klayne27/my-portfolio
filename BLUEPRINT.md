@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phase B is done. Next task: C1, waiting for approval to start.
+**Current stage:** C1 is built and verified, waiting for Wayne's review. Next task: C2, not started.
 
 **Status words used here**
 - **Proposed:** recommended, waiting for Wayne's approval.
@@ -57,6 +57,8 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D23 | The Facebook link stays, although its address shows a different name | Wayne's choice | Approved |
 | D24 | Klayne's source code link is a marked placeholder in `projects.js` until Wayne replaces its README screenshots | Privacy rules | Approved |
 | D25 | The hero calls B2B Billiards "a booking concept", so the sentence does not suggest the hall hired Wayne | Follows D3 | Approved |
+| D26 | The hero sentence ends with a small arrow, and the project name and demo note sit under the preview | Shows that the sentence can be pressed, also on touch screens. The note is required for demo data | Proposed |
+| D27 | On desktop the preview starts at the third line of the sentence, and the words wrap around it | Gives the overlap without text on a mat, and keeps the preview in view on laptops | Proposed |
 
 ## 2. Open questions
 
@@ -185,6 +187,7 @@ No text is placed on a mat. Dark mats get a `--color-frame` outline so they stay
 
 - **Schibsted Grotesk Variable:** headings, interface, body.
 - **Newsreader Variable:** longer notes and project stories only.
+- Until Schibsted Grotesk has loaded, Arial is shown scaled to the same measurements, so lines break in the same places and nothing jumps.
 
 | Role | Size | Weight | Line height | Tracking |
 |---|---|---|---|---|
@@ -247,7 +250,9 @@ The two marked parts are one button. Pressing it moves to the next project, chan
 - Supporting line: "Self-taught developer. I mostly make web apps for people I know."
 - Link: "See the work"
 - It never changes by itself.
-- Desktop: the sentence spans columns 1 to 8 and the preview overlaps columns 7 to 12. Mobile: the preview sits below the sentence.
+- Desktop: the sentence spans columns 1 to 8 and the preview overlaps columns 7 to 12. Mobile and tablet: the preview sits below the sentence.
+- The preview starts at the third line. The first two lines may use all 8 columns, and the rest wrap before the mat.
+- A small arrow ends the sentence and belongs to the button.
 - Space for the longest sentence is reserved so nothing below moves.
 
 ### Selected work
@@ -499,7 +504,7 @@ One task at a time. Every task needs approval before it starts and ends with a r
 
 ### Phase C: Home
 
-- [ ] **C1. Hero.** *Needs: A4, B1, B2.* Accept: changes by click, tap and keyboard without moving the page below.
+- [x] **C1. Hero.** *Needs: A4, B1, B2.* Accept: changes by click, tap and keyboard without moving the page below.
 - [ ] **C2. Selected work.** *Needs: B2.* Accept: three distinct layouts, and all screens reachable by tap.
 - [ ] **C3. About.** *Needs: B1.* Accept: final text approved.
 - [ ] **C4. Tools.** *Needs: B1.* Accept: matches section 3 and is a real table for screen readers.
@@ -561,3 +566,4 @@ Checked before launch:
 | 2026-12-13 | B1, data and copy | Written and checked against section 3 and the source code of each project. All links respond. Copy approved by Wayne |
 | 2026-12-13 | B2, images, part 1 | Checked how each app starts and which settings it needs. Capture list of 23 screens proposed and approved |
 | 2026-12-13 | B2, images, part 2 | 23 screens captured from temporary copies with invented data, saved as 92 files, 2.6 MB in total. The largest 1600px AVIF is 65 kB. Connected in `projects.js` with alt text. The photo strip was retaken with a neutral template. Images approved by Wayne |
+| 2026-12-13 | C1, hero | Sentence button, project preview, and the shared `ProjectMat`, `Screenshot` and `lib/motion.js`. Framer Motion added with its smallest feature set (`domMin`). Tested in Chrome: 58 new checks pass at 360, 768, 1280 and 1600px in both themes, by mouse, touch and keyboard, and with reduced motion. Nothing below moves on a change. The theme, shell, scroll and data checks still pass. First-load JavaScript is 137 kB compressed of the 150 kB limit, so about 13 kB is left for Phases C to E. Plan to load the explorer and tooltips separately |

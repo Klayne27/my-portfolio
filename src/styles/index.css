@@ -5,6 +5,30 @@
 @import './base.css';
 @import './transitions.css';
 
+/*
+ * Arial, scaled to the measurements of Schibsted Grotesk. It shows until the real font has loaded,
+ * so headings keep the same line breaks and the page does not jump.
+ */
+@font-face {
+  font-family: 'Schibsted Grotesk Fallback';
+  src: local('Arial');
+  font-weight: 100 549;
+  size-adjust: 104.5%;
+  ascent-override: 93.8%;
+  descent-override: 24.9%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Schibsted Grotesk Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 550 900;
+  size-adjust: 99.4%;
+  ascent-override: 98.6%;
+  descent-override: 26.2%;
+  line-gap-override: 0%;
+}
+
 /* Remove Tailwind's default design choices, so only approved values can be used. */
 @theme {
   --color-*: initial;
@@ -20,7 +44,7 @@
   --ease-*: initial;
   --animate-*: initial;
 
-  --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Schibsted Grotesk Variable', 'Schibsted Grotesk Fallback', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Newsreader Variable', ui-serif, Georgia, serif;
 
   --text-hero: clamp(2.5rem, 6vw, 5.5rem);

@@ -1,3 +1,4 @@
+import { domMin, LazyMotion } from 'framer-motion'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import Layout from './components/layout/Layout.jsx'
 import B2BPage from './pages/B2BPage.jsx'
@@ -18,5 +19,10 @@ const router = createBrowserRouter([
 ])
 
 export default function App() {
-  return <RouterProvider router={router} />
+  // `strict` stops the full `motion` component from being used, which would load every feature.
+  return (
+    <LazyMotion features={domMin} strict>
+      <RouterProvider router={router} />
+    </LazyMotion>
+  )
 }
