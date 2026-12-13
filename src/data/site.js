@@ -17,11 +17,11 @@ export const demoNote = 'Shown with demo data'
 export const selectedWork = {
   title: 'Selected work',
   klayne: {
-    // Each one shows a different screen.
+    // `view` is the screen it shows, from projects.js.
     scenes: [
-      { id: 'study', title: 'Study together', text: 'Start a timer and see who else is at it.' },
-      { id: 'talk', title: 'Talk', text: 'Posts, group chats, and a room for everyone.' },
-      { id: 'level-up', title: 'Level up', text: 'Hours turn into levels, badges and new looks.' },
+      { id: 'study', view: 'live-sessions', title: 'Study together', text: 'Start a timer and see who else is at it.' },
+      { id: 'talk', view: 'group-chat', title: 'Talk', text: 'Posts, group chats, and a room for everyone.' },
+      { id: 'level-up', view: 'wardrobe', title: 'Level up', text: 'Hours turn into levels, badges and new looks.' },
     ],
     storyLink: 'Read the story',
     liveLink: 'Visit Klayne',

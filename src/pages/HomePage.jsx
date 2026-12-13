@@ -1,9 +1,9 @@
 import Hero from '../features/hero/Hero.jsx'
+import SelectedWork from '../features/selected-work/SelectedWork.jsx'
 import { usePageMeta } from '../hooks/usePageMeta.js'
 
 // Placeholders. Phases C and D replace each one with the real section.
 const sections = [
-  { id: 'work', title: 'Selected work' },
   { id: 'explorer', title: 'Everything I’ve made, by who it’s for' },
   { id: 'about', title: 'About' },
   { id: 'tools', title: 'What I used, and where' },
@@ -16,6 +16,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <SelectedWork />
       {sections.map(({ id, title }) => (
         <section key={id} id={id} tabIndex={-1} aria-labelledby={`${id}-title`} className="outline-none">
           <div className="page-container">

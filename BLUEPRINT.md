@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** C1 is built and verified, waiting for Wayne's review. Next task: C2, not started.
+**Current stage:** C2 is built and verified, waiting for Wayne's review. Next task: C3, not started.
 
 **Status words used here**
 - **Proposed:** recommended, waiting for Wayne's approval.
@@ -57,8 +57,9 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D23 | The Facebook link stays, although its address shows a different name | Wayne's choice | Approved |
 | D24 | Klayne's source code link is a marked placeholder in `projects.js` until Wayne replaces its README screenshots | Privacy rules | Approved |
 | D25 | The hero calls B2B Billiards "a booking concept", so the sentence does not suggest the hall hired Wayne | Follows D3 | Approved |
-| D26 | The hero sentence ends with a small arrow, and the project name and demo note sit under the preview | Shows that the sentence can be pressed, also on touch screens. The note is required for demo data | Proposed |
-| D27 | On desktop the preview starts at the third line of the sentence, and the words wrap around it | Gives the overlap without text on a mat, and keeps the preview in view on laptops | Proposed |
+| D26 | The hero sentence ends with a small arrow, and the project name and demo note sit under the preview | Shows that the sentence can be pressed, also on touch screens. The note is required for demo data | Approved |
+| D27 | On desktop the preview starts at the third line of the sentence, and the words wrap around it | Gives the overlap without text on a mat, and keeps the preview in view on laptops | Approved |
+| D28 | Selected work may crop screenshots to the part that matters: both B2B screens, and Klayne's on phones | Whole desktop screens are too small to read at those sizes | Proposed |
 
 ## 2. Open questions
 
@@ -260,6 +261,7 @@ The two marked parts are one button. Pressing it moves to the next project, chan
 Three different layouts.
 
 1. **Klayne.** Full width, with one large screen on its mat. Three names change the screen on hover, focus or tap: "Study together", "Talk", "Level up". Links: "Read the story", "Visit Klayne".
+   The names sit under the screen, and both fit in one laptop window. The last one shown stays.
 2. **B2B Billiards.** Columns 4 to 12. The booking grid beside the owner's view. Label: "Concept for a real hall in Caloocan". Link: "Read the story".
 3. **Chassets.** Text in columns 1 to 5, two phone screens in columns 7 to 11. Link: "Open in the explorer".
 
@@ -380,7 +382,7 @@ src/
   lib/          motion.js
   components/
     layout/     Layout, Header, ScrollProgress, CursorTag, Footer, PageTransition
-    ui/         ThemeSwitch, TextLink, Button, ProjectMat, Screenshot, CopyButton
+    ui/         ThemeSwitch, TextLink, Button, ProjectMat, Screenshot, Swap, CopyButton
   features/
     hero/  selected-work/  explorer/  about/  tools/  contact/
   pages/        HomePage, KlaynePage, B2BPage, NotFoundPage
@@ -405,7 +407,7 @@ App
     CursorTag
 ```
 
-`ProjectMat` and `Screenshot` are shared by the hero, selected work, explorer and project pages.
+`ProjectMat`, `Screenshot` and `Swap` (shows one screen at a time) are shared by the hero, selected work, explorer and project pages.
 
 ### Project data shape
 
@@ -505,7 +507,7 @@ One task at a time. Every task needs approval before it starts and ends with a r
 ### Phase C: Home
 
 - [x] **C1. Hero.** *Needs: A4, B1, B2.* Accept: changes by click, tap and keyboard without moving the page below.
-- [ ] **C2. Selected work.** *Needs: B2.* Accept: three distinct layouts, and all screens reachable by tap.
+- [x] **C2. Selected work.** *Needs: B2.* Accept: three distinct layouts, and all screens reachable by tap.
 - [ ] **C3. About.** *Needs: B1.* Accept: final text approved.
 - [ ] **C4. Tools.** *Needs: B1.* Accept: matches section 3 and is a real table for screen readers.
 - [ ] **C5. Contact.** *Needs: B1.* Accept: all links work and copying is announced.
@@ -567,3 +569,4 @@ Checked before launch:
 | 2026-12-13 | B2, images, part 1 | Checked how each app starts and which settings it needs. Capture list of 23 screens proposed and approved |
 | 2026-12-13 | B2, images, part 2 | 23 screens captured from temporary copies with invented data, saved as 92 files, 2.6 MB in total. The largest 1600px AVIF is 65 kB. Connected in `projects.js` with alt text. The photo strip was retaken with a neutral template. Images approved by Wayne |
 | 2026-12-13 | C1, hero | Sentence button, project preview, and the shared `ProjectMat`, `Screenshot` and `lib/motion.js`. Framer Motion added with its smallest feature set (`domMin`). Tested in Chrome: 58 new checks pass at 360, 768, 1280 and 1600px in both themes, by mouse, touch and keyboard, and with reduced motion. Nothing below moves on a change. The theme, shell, scroll and data checks still pass. First-load JavaScript is 137 kB compressed of the 150 kB limit, so about 13 kB is left for Phases C to E. Plan to load the explorer and tooltips separately |
+| 2026-12-13 | C2, selected work | Three layouts. Klayne's screens change by hover, focus and tap, and scrolling past on a phone does not change them. The swap animation moved from the hero into the shared `Swap`. Tested in Chrome: 64 new checks pass at 360, 768, 1280 and 1600px in both themes. The hero, theme, shell, scroll and data checks still pass. First-load JavaScript is 138.5 kB compressed of 150 kB. "Open in the explorer" already carries the project in its address, but the explorer itself arrives in D1 and D2 |
