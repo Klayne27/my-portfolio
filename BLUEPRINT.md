@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** C5 is built and verified, waiting for Wayne's review. It is the last task of Phase C. Next task: D1, not started.
+**Current stage:** Phase C is done. D1 is built and verified, waiting for Wayne's review. Next task: D2, not started.
 
 **Status words used here**
 - **Proposed:** recommended, waiting for Wayne's approval.
@@ -61,6 +61,7 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D27 | On desktop the preview starts at the third line of the sentence, and the words wrap around it | Gives the overlap without text on a mat, and keeps the preview in view on laptops | Approved |
 | D28 | Selected work may crop screenshots to the part that matters: both B2B screens, and Klayne's on phones | Whole desktop screens are too small to read at those sizes | Approved |
 | D29 | In the tools table, rows react to the pointer only. By keyboard, focusing a project name marks its tools instead | Rows do nothing when pressed, so making them focusable would add 13 empty stops for keyboard users. The table holds the same information without any highlight | Approved |
+| D30 | The explorer's code loads separately, when a visitor gets within about 1000px of it. Its frame has a fixed height before and after | Keeps the first load under the limit without moving anything below it | Approved |
 
 ## 2. Open questions
 
@@ -399,7 +400,7 @@ App
       HomePage
         Hero > HeroSentence, HeroPreview
         SelectedWork > KlayneFeature, B2BFeature, ChassetsFeature
-        Explorer > ExplorerFilters, ExplorerList, ExplorerStage, ExplorerNotes, ExplorerAccordion
+        ExplorerSection > Explorer > ExplorerFilters, ExplorerList, ExplorerStage, ExplorerNotes, ExplorerAccordion
         About
         ToolsTable
         Contact > CopyButton
@@ -515,7 +516,7 @@ One task at a time. Every task needs approval before it starts and ends with a r
 
 ### Phase D: Project explorer
 
-- [ ] **D1. Workspace.** List, filters, stage, notes. *Needs: B1, B2.* Accept: all projects show correct content.
+- [x] **D1. Workspace.** List, filters, stage, notes. *Needs: B1, B2.* Accept: all projects show correct content.
 - [ ] **D2. Peek, keys and URL.** *Needs: D1.* Accept: every action in section 6 works, including back and forward.
 - [ ] **D3. Tablet and mobile.** *Needs: D2.* Accept: all information is reachable by touch at 360px.
 
@@ -574,3 +575,4 @@ Checked before launch:
 | 2026-12-13 | C3, about | The two approved paragraphs in Newsreader, with the margin note. Tested in Chrome: 35 new checks pass at 360, 768, 1280 and 1600px in both themes. All earlier checks still pass. First-load JavaScript is 138.8 kB compressed of 150 kB |
 | 2026-12-13 | C4, tools | A real table from tablet up and a list on phones. In the light theme the squares have a dark green edge, because lime alone is too pale there. Tested in Chrome: 49 new checks pass, including all 78 cells against section 3, at 360, 768, 1280 and 1600px in both themes. All earlier checks still pass. First-load JavaScript is 139.6 kB compressed of 150 kB |
 | 2026-12-13 | C5, contact | Email in the largest type size, copy button and five links. Tested in Chrome with a stand-in clipboard: 67 new checks pass at 360, 768, 1280 and 1600px in both themes, by mouse, touch and keyboard. All earlier checks still pass. The links are the ones checked in B1. First-load JavaScript is 140.1 kB compressed of 150 kB, so load the explorer separately in D1 |
+| 2026-12-13 | D1, explorer workspace | List, filters, stage with numbered screens, and notes, for all six projects. Below 1024px the parts are stacked until D3, so D3 must set the reserved heights in `ExplorerSection.jsx` again. The contact heading now matches the other headings. Tested in Chrome: 80 new checks pass at 360, 768, 1280 and 1600px in both themes, including all 23 screens, slow connections and a failed load. All earlier checks still pass. First-load JavaScript is 141.2 kB compressed of 150 kB, and the explorer adds 1.7 kB later. Found an older fault in `Layout.jsx`: opening the site twice in one tab, at two different sections, lands at the first one's scroll position. Fix proposed for D2 |

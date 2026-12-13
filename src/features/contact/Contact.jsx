@@ -8,7 +8,7 @@ export default function Contact() {
     <section id="contact" tabIndex={-1} aria-labelledby="contact-title" className="outline-none">
       <div className="page-container">
         <div className="border-t border-border py-section">
-          <h2 id="contact-title" className="text-title text-text-secondary">
+          <h2 id="contact-title" className="text-heading">
             {contact.title}
           </h2>
           <p className="mt-6 text-title tablet:text-hero">

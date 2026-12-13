@@ -40,6 +40,14 @@ export const selectedWork = {
 export const explorer = {
   title: 'Everything I’ve made, by who it’s for',
   filterLabel: 'Made for',
+  viewsLabel: 'Screens',
+  stateLabel: 'State',
+  toolsLabel: 'Tools',
+  storyLink: 'Read the story',
+  liveLink: 'Visit the site',
+  codeLink: 'See the code',
+  failed: 'This part didn’t load.',
+  reload: 'Reload the page',
 }
 
 export const about = {
