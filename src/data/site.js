@@ -54,10 +54,15 @@ export const about = {
 export const toolsSection = {
   title: 'What I used, and where',
   intro: 'All of it sits on plain HTML and CSS.',
+  // Read by screen readers in place of the squares.
+  toolLabel: 'Tool',
+  usedLabel: 'Used',
+  unusedLabel: 'Not used',
 }
 
 export const contact = {
   title: 'Have something in mind? Write to me.',
   copy: 'Copy email',
   copied: 'Copied',
+  failed: 'Couldn’t copy',
 }

@@ -1,14 +1,25 @@
+import About from '../features/about/About.jsx'
+import Contact from '../features/contact/Contact.jsx'
 import Hero from '../features/hero/Hero.jsx'
 import SelectedWork from '../features/selected-work/SelectedWork.jsx'
+import ToolsTable from '../features/tools/ToolsTable.jsx'
 import { usePageMeta } from '../hooks/usePageMeta.js'
 
-// Placeholders. Phases C and D replace each one with the real section.
-const sections = [
-  { id: 'explorer', title: 'Everything I’ve made, by who it’s for' },
-  { id: 'about', title: 'About' },
-  { id: 'tools', title: 'What I used, and where' },
-  { id: 'contact', title: 'Contact' },
-]
+// Phase D replaces this with the project explorer.
+function Placeholder({ id, title }) {
+  return (
+    <section id={id} tabIndex={-1} aria-labelledby={`${id}-title`} className="outline-none">
+      <div className="page-container">
+        <div className="border-t border-border py-section">
+          <h2 id={`${id}-title`} className="text-heading">
+            {title}
+          </h2>
+          <p className="mt-4 text-text-muted">This section is not built yet.</p>
+        </div>
+      </div>
+    </section>
+  )
+}
 
 export default function HomePage() {
   usePageMeta()
@@ -17,18 +28,10 @@ export default function HomePage() {
     <>
       <Hero />
       <SelectedWork />
-      {sections.map(({ id, title }) => (
-        <section key={id} id={id} tabIndex={-1} aria-labelledby={`${id}-title`} className="outline-none">
-          <div className="page-container">
-            <div className="border-t border-border py-section">
-              <h2 id={`${id}-title`} className="text-heading">
-                {title}
-              </h2>
-              <p className="mt-4 text-text-muted">This section is not built yet.</p>
-            </div>
-          </div>
-        </section>
-      ))}
+      <Placeholder id="explorer" title="Everything I’ve made, by who it’s for" />
+      <About />
+      <ToolsTable />
+      <Contact />
     </>
   )
 }

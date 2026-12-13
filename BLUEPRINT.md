@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** C2 is built and verified, waiting for Wayne's review. Next task: C3, not started.
+**Current stage:** C5 is built and verified, waiting for Wayne's review. It is the last task of Phase C. Next task: D1, not started.
 
 **Status words used here**
 - **Proposed:** recommended, waiting for Wayne's approval.
@@ -59,7 +59,8 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D25 | The hero calls B2B Billiards "a booking concept", so the sentence does not suggest the hall hired Wayne | Follows D3 | Approved |
 | D26 | The hero sentence ends with a small arrow, and the project name and demo note sit under the preview | Shows that the sentence can be pressed, also on touch screens. The note is required for demo data | Approved |
 | D27 | On desktop the preview starts at the third line of the sentence, and the words wrap around it | Gives the overlap without text on a mat, and keeps the preview in view on laptops | Approved |
-| D28 | Selected work may crop screenshots to the part that matters: both B2B screens, and Klayne's on phones | Whole desktop screens are too small to read at those sizes | Proposed |
+| D28 | Selected work may crop screenshots to the part that matters: both B2B screens, and Klayne's on phones | Whole desktop screens are too small to read at those sizes | Approved |
+| D29 | In the tools table, rows react to the pointer only. By keyboard, focusing a project name marks its tools instead | Rows do nothing when pressed, so making them focusable would add 13 empty stops for keyboard users. The table holds the same information without any highlight | Approved |
 
 ## 2. Open questions
 
@@ -292,7 +293,7 @@ One framed workspace with three parts.
 
 ### About
 
-Text in columns 5 to 10, with a margin note on the left.
+Text in columns 5 to 10, with a margin note on the left. On mobile and tablet the note follows the text.
 
 > I taught myself to code by building things I wanted to use. In June 2025 I started Klayne, a place to study with friends online. I worked on it every day, stopped for six months, then came back and saw how much I had learned.
 >
@@ -302,13 +303,13 @@ Margin note: "590 hours of focus time logged in my own app."
 
 ### Tools
 
-Heading: "What I used, and where". The table from section 3, with lime squares for the marks. Hovering or focusing a row highlights its projects. Project names open that project in the explorer. HTML and CSS are mentioned in one line above the table. On mobile each tool lists its project names as text.
+Heading: "What I used, and where". The table from section 3, with lime squares for the marks. Hovering a row highlights its projects. Hovering or focusing a project name highlights its tools (D29). Project names open that project in the explorer. HTML and CSS are mentioned in one line above the table. On mobile each tool lists its project names as text.
 
 ### Contact
 
 > Have something in mind? Write to me.
 
-The email address in large type with a copy button that changes to "Copied" and announces it to screen readers. Below it, a text list: GitHub, YouTube, Facebook, Instagram, X. There is no form.
+The email address in large type with a copy button that changes to "Copied" for two seconds and announces it to screen readers. If the browser refuses, it says "Couldn't copy". Below it, a text list: GitHub, YouTube, Facebook, Instagram, X. There is no form.
 
 ### Project pages
 
@@ -508,9 +509,9 @@ One task at a time. Every task needs approval before it starts and ends with a r
 
 - [x] **C1. Hero.** *Needs: A4, B1, B2.* Accept: changes by click, tap and keyboard without moving the page below.
 - [x] **C2. Selected work.** *Needs: B2.* Accept: three distinct layouts, and all screens reachable by tap.
-- [ ] **C3. About.** *Needs: B1.* Accept: final text approved.
-- [ ] **C4. Tools.** *Needs: B1.* Accept: matches section 3 and is a real table for screen readers.
-- [ ] **C5. Contact.** *Needs: B1.* Accept: all links work and copying is announced.
+- [x] **C3. About.** *Needs: B1.* Accept: final text approved.
+- [x] **C4. Tools.** *Needs: B1.* Accept: matches section 3 and is a real table for screen readers.
+- [x] **C5. Contact.** *Needs: B1.* Accept: all links work and copying is announced.
 
 ### Phase D: Project explorer
 
@@ -570,3 +571,6 @@ Checked before launch:
 | 2026-12-13 | B2, images, part 2 | 23 screens captured from temporary copies with invented data, saved as 92 files, 2.6 MB in total. The largest 1600px AVIF is 65 kB. Connected in `projects.js` with alt text. The photo strip was retaken with a neutral template. Images approved by Wayne |
 | 2026-12-13 | C1, hero | Sentence button, project preview, and the shared `ProjectMat`, `Screenshot` and `lib/motion.js`. Framer Motion added with its smallest feature set (`domMin`). Tested in Chrome: 58 new checks pass at 360, 768, 1280 and 1600px in both themes, by mouse, touch and keyboard, and with reduced motion. Nothing below moves on a change. The theme, shell, scroll and data checks still pass. First-load JavaScript is 137 kB compressed of the 150 kB limit, so about 13 kB is left for Phases C to E. Plan to load the explorer and tooltips separately |
 | 2026-12-13 | C2, selected work | Three layouts. Klayne's screens change by hover, focus and tap, and scrolling past on a phone does not change them. The swap animation moved from the hero into the shared `Swap`. Tested in Chrome: 64 new checks pass at 360, 768, 1280 and 1600px in both themes. The hero, theme, shell, scroll and data checks still pass. First-load JavaScript is 138.5 kB compressed of 150 kB. "Open in the explorer" already carries the project in its address, but the explorer itself arrives in D1 and D2 |
+| 2026-12-13 | C3, about | The two approved paragraphs in Newsreader, with the margin note. Tested in Chrome: 35 new checks pass at 360, 768, 1280 and 1600px in both themes. All earlier checks still pass. First-load JavaScript is 138.8 kB compressed of 150 kB |
+| 2026-12-13 | C4, tools | A real table from tablet up and a list on phones. In the light theme the squares have a dark green edge, because lime alone is too pale there. Tested in Chrome: 49 new checks pass, including all 78 cells against section 3, at 360, 768, 1280 and 1600px in both themes. All earlier checks still pass. First-load JavaScript is 139.6 kB compressed of 150 kB |
+| 2026-12-13 | C5, contact | Email in the largest type size, copy button and five links. Tested in Chrome with a stand-in clipboard: 67 new checks pass at 360, 768, 1280 and 1600px in both themes, by mouse, touch and keyboard. All earlier checks still pass. The links are the ones checked in B1. First-load JavaScript is 140.1 kB compressed of 150 kB, so load the explorer separately in D1 |

@@ -1,0 +1,40 @@
+import CopyButton from '../../components/ui/CopyButton.jsx'
+import TextLink from '../../components/ui/TextLink.jsx'
+import { email, links } from '../../data/links.js'
+import { contact } from '../../data/site.js'
+
+export default function Contact() {
+  return (
+    <section id="contact" tabIndex={-1} aria-labelledby="contact-title" className="outline-none">
+      <div className="page-container">
+        <div className="border-t border-border py-section">
+          <h2 id="contact-title" className="text-title text-text-secondary">
+            {contact.title}
+          </h2>
+          <p className="mt-6 text-title tablet:text-hero">
+            <TextLink href={`mailto:${email}`} variant="large" className="inline-block py-1 wrap-anywhere">
+              {email}
+            </TextLink>
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-6">
+            <CopyButton
+              text={email}
+              label={contact.copy}
+              copiedLabel={contact.copied}
+              failedLabel={contact.failed}
+            />
+            <ul className="flex flex-wrap gap-x-6">
+              {Object.values(links).map(({ label, url }) => (
+                <li key={label}>
+                  <TextLink href={url} className="inline-block min-w-11 py-2.5">
+                    {label}
+                  </TextLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

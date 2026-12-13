@@ -1,7 +1,7 @@
 import ProjectMat from '../../components/ui/ProjectMat.jsx'
 import Screenshot from '../../components/ui/Screenshot.jsx'
 import TextLink from '../../components/ui/TextLink.jsx'
-import { getView } from '../../data/projects.js'
+import { explorerPath, getView } from '../../data/projects.js'
 import { demoNote } from '../../data/site.js'
 
 const screens = [
@@ -18,7 +18,7 @@ export default function ChassetsFeature({ project, copy }) {
           {project.name}
         </h3>
         <p className="mt-2 max-w-[24em] text-text-secondary">{copy.text}</p>
-        <TextLink to={`/?project=${project.slug}#explorer`} className="mt-3 inline-block py-2.5 font-semibold">
+        <TextLink to={explorerPath(project.slug)} className="mt-3 inline-block py-2.5 font-semibold">
           {copy.explorerLink}
         </TextLink>
       </div>

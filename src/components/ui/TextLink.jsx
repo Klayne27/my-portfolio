@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom'
 const styles = {
   default:
     'underline decoration-accent-text decoration-1 underline-offset-4 hover:decoration-2',
+  // The line grows with the text, for links in heading sizes.
+  large:
+    'underline decoration-accent-text decoration-[0.05em] underline-offset-[0.14em] hover:decoration-[0.09em]',
   quiet: 'decoration-accent-text decoration-2 underline-offset-4 hover:underline',
 }
 

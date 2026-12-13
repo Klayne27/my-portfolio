@@ -2,12 +2,15 @@
 
 The personal website of Wayne Austria, a self-taught developer who mostly makes web apps for people he knows.
 
-**Status: early development.** The page shell, theme switch, and the introduction and selected work on the home page work. The other home page sections and the project pages are still placeholders.
+**Status: early development.** The home page works except for the project explorer. The explorer and the project pages are still placeholders.
 
 ## Working features
 
 - An interactive introduction. Pressing the sentence moves through four projects and their screenshots
 - Selected work: Klayne with three screens to switch between, B2B Billiards and Chassets
+- A short about section
+- A table of which tools each project uses
+- Contact links, with a button that copies the email address
 - Dark and light themes. The first visit follows the system setting, and a choice is remembered
 - Page navigation with a mobile menu, a skip link and a "not found" page
 
