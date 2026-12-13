@@ -2,7 +2,7 @@
 
 The personal website of Wayne Austria, a self-taught developer who mostly makes web apps for people he knows.
 
-**Status: early development.** The home page and the Klayne story work at every size. The B2B Billiards page is still a placeholder.
+**Status: early development.** The home page and both project stories work at every size. The site is not launched yet.
 
 ## Working features
 
@@ -12,6 +12,7 @@ The personal website of Wayne Austria, a self-taught developer who mostly makes 
 - A short about section
 - A table of which tools each project uses
 - The story of Klayne: why it exists, what you can do there, the hardest part, and what I would change
+- The story of B2B Billiards: booking a table step by step, the owner's side, and how double bookings are stopped
 - Contact links, with a button that copies the email address
 - A line under the header that shows how far down the page you are
 - A small label beside the mouse cursor that says what a click does. The normal cursor always stays visible
@@ -21,7 +22,6 @@ The personal website of Wayne Austria, a self-taught developer who mostly makes 
 
 ## Planned features
 
-- A longer story about B2B Billiards
 - Full keyboard, touch and reduced-motion support
 
 ## Technologies

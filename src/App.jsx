@@ -2,9 +2,16 @@ import { domMin, LazyMotion } from 'framer-motion'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import Layout from './components/layout/Layout.jsx'
 import PageError from './components/layout/PageError.jsx'
-import B2BPage from './pages/B2BPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
+
+// Stories load separately. The router waits for one before it leaves the old page,
+// so the fade and the focus move still work.
+const loadPage = (load) => () =>
+  load().then(
+    (page) => ({ Component: page.default }),
+    () => ({ Component: PageError }),
+  )
 
 const router = createBrowserRouter([
   {
@@ -14,16 +21,8 @@ const router = createBrowserRouter([
     hydrateFallbackElement: <></>,
     children: [
       { path: '/', element: <HomePage /> },
-      {
-        path: '/work/klayne',
-        // The router waits for the page before it leaves the old one, so the fade and the focus move still work.
-        lazy: () =>
-          import('./pages/KlaynePage.jsx').then(
-            (page) => ({ Component: page.default }),
-            () => ({ Component: PageError }),
-          ),
-      },
-      { path: '/work/b2b-billiards', element: <B2BPage /> },
+      { path: '/work/klayne', lazy: loadPage(() => import('./pages/KlaynePage.jsx')) },
+      { path: '/work/b2b-billiards', lazy: loadPage(() => import('./pages/B2BPage.jsx')) },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

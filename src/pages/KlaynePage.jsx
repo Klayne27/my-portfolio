@@ -2,12 +2,12 @@ import { useState } from 'react'
 import TextLink from '../components/ui/TextLink.jsx'
 import { getProject } from '../data/projects.js'
 import { demoNote, selectedWork } from '../data/site.js'
+import NextStory from '../features/story/NextStory.jsx'
 import StoryScreen from '../features/story/StoryScreen.jsx'
 import StorySection from '../features/story/StorySection.jsx'
 import { usePageMeta } from '../hooks/usePageMeta.js'
 
 const project = getProject('klayne')
-const next = getProject('b2b-billiards')
 
 const levelScreens = [
   { view: 'wardrobe', label: 'The wardrobe' },
@@ -221,19 +221,7 @@ export default function KlaynePage() {
         </div>
       </section>
 
-      <nav aria-label="More work" className="page-container">
-        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-6 border-t border-border py-12 tablet:py-18">
-          <div>
-            <p className="text-text-muted">{selectedWork.b2b.label}</p>
-            <TextLink to={next.links.story} variant="large" data-cursor="open" className="mt-2 inline-block text-heading">
-              {next.name}
-            </TextLink>
-          </div>
-          <TextLink to="/#work" className="py-2.5">
-            Back to my work
-          </TextLink>
-        </div>
-      </nav>
+      <NextStory project={getProject('b2b-billiards')} label={selectedWork.b2b.label} />
     </article>
   )
 }
