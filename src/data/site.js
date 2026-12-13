@@ -86,3 +86,8 @@ export const contact = {
   copied: 'Copied',
   failed: 'Couldn’t copy',
 }
+
+export const pageError = {
+  title: 'This page didn’t load.',
+  reload: 'Try again',
+}

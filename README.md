@@ -2,7 +2,7 @@
 
 The personal website of Wayne Austria, a self-taught developer who mostly makes web apps for people he knows.
 
-**Status: early development.** The home page works at every size. The project pages are still placeholders.
+**Status: early development.** The home page and the Klayne story work at every size. The B2B Billiards page is still a placeholder.
 
 ## Working features
 
@@ -11,6 +11,7 @@ The personal website of Wayne Austria, a self-taught developer who mostly makes 
 - A project explorer that filters six projects by who they were made for, with previews on hover, arrow keys, shareable addresses and swipeable screens on phones
 - A short about section
 - A table of which tools each project uses
+- The story of Klayne: why it exists, what you can do there, the hardest part, and what I would change
 - Contact links, with a button that copies the email address
 - A line under the header that shows how far down the page you are
 - A small label beside the mouse cursor that says what a click does. The normal cursor always stays visible
@@ -20,7 +21,7 @@ The personal website of Wayne Austria, a self-taught developer who mostly makes 
 
 ## Planned features
 
-- Longer stories about Klayne and B2B Billiards
+- A longer story about B2B Billiards
 - Full keyboard, touch and reduced-motion support
 
 ## Technologies
@@ -57,7 +58,7 @@ src/main.jsx       starts React
 src/App.jsx        routes
 src/pages/         one file per page
 src/components/    layout and shared parts
-src/features/      sections of the home page
+src/features/      sections of the home page, and shared parts of the project stories
 src/context/       theme state
 src/data/          all project content, section copy and links
 src/hooks/         shared React hooks

@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phases C and D are done. E3 is built and verified, waiting for Wayne's review. It is the last task of Phase E. Next task: F1, not started.
+**Current stage:** Phases C, D and E are done. E3 is approved. F1 is built and verified, waiting for Wayne to approve the story. Next task: F2, not started.
 
 **Status words used here**
 - **Proposed:** recommended, waiting for Wayne's approval.
@@ -63,6 +63,7 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D29 | In the tools table, rows react to the pointer only. By keyboard, focusing a project name marks its tools instead | Rows do nothing when pressed, so making them focusable would add 13 empty stops for keyboard users. The table holds the same information without any highlight | Approved |
 | D30 | The explorer's code loads separately, when a visitor gets within about 1000px of it. Its frame has a fixed height before and after | Keeps the first load under the limit without moving anything below it | Approved |
 | D31 | On phones the explorer also crops desktop screenshots to a square, using a `focus` point in `projects.js`. The booking grid and the bar exam countdown stay whole | Same reason as D28. Those two lose meaning when cropped | Approved |
+| D32 | The Klayne story follows the order it happened: why, the four areas, coming back after the break, the hardest part, what Wayne would change. Phones crop its screens to a square (as in D28), and the Wordle screen is always cropped to its middle column | Wayne's notes tell it that way: the break is when the hard part happened | Proposed |
 
 ## 2. Open questions
 
@@ -86,6 +87,7 @@ Checked on 2026-12-13 against docs, dependencies, routes, data models and key sc
 ### Verified features
 
 - **Klayne:** posts with images, video, polls and scheduling. Direct, group and public chat with voice messages. Focus timer, live study sessions, streaks, levels, badges and leaderboards. Wardrobe of unlockable rings, fonts and nameplates. Todo lists, community board, daily Wordle, notifications, installable. Started June 2, 2025, paused about six months, then resumed.
+  Confirmed by Wayne for the story: it began as a simple Twitter clone and grew over about six months of work, alone, ten hours a day. It once had 15 daily users. Posts and comments had separate schemas, and were rebuilt after the break so that a comment is a post with its own page. He worked it out in another project first, and AI helped. It can be slow at times. He would change its look, which is still close to Twitter.
 - **B2B Billiards:** live open or closed status and free tables. Booking without an account. GCash payment with screenshot upload and a countdown. Status page with a booking code. Owner panel for payments, today's schedule, walk-ins, refunds and settings. The database refuses a second booking for the same table and hour.
 - **Chassets:** accounts, income, expenses and transfers. Budgets with alerts, repeating bills, loans, calendar, receipt photos, charts, PIN lock, up to ten profiles, ten colour themes, installable.
 - **Ourverse:** memories, timeline, sealed letters, voice notes, shared playlist, calendar, and a bucket list where both people must agree. A photo booth two people can use from different places, with a photo strip editor. Installable.
@@ -319,7 +321,9 @@ The email address in large type with a copy button that changes to "Copied" for 
 
 - **Klayne:** what it is, why it exists, four areas (study, talk, level up, play), one hard part explained in plain words, what Wayne would change.
 - **B2B Billiards:** booking a table step by step, the owner's side, how two people are stopped from booking the same table.
-- Wayne supplies or confirms the personal parts. Each page ends with a link to the other.
+- Wayne supplies or confirms the personal parts. Each page ends with a link to the other, and one back to the work section.
+- In "Level up", two names switch between the wardrobe and the leaderboard, by hover, focus or tap, as in selected work.
+- Story pages load separately. The old page stays until the new one is ready. If it cannot load, a short message offers to try again.
 
 ## 7. Interactions
 
@@ -386,10 +390,11 @@ src/
   hooks/        useTheme.js, useExplorerParams.js, useMediaQuery.js, usePageMeta.js
   lib/          motion.js
   components/
-    layout/     Layout, Header, ScrollProgress, CursorTag, Tooltips, Footer
+    layout/     Layout, Header, ScrollProgress, CursorTag, Tooltips, Footer, PageError
     ui/         ThemeSwitch, TextLink, Button, ProjectMat, Screenshot, Swap, CopyButton
   features/
     hero/  selected-work/  explorer/  about/  tools/  contact/
+    story/      StorySection, StoryScreen (shared by the project pages)
   pages/        HomePage, KlaynePage, B2BPage, NotFoundPage
 ```
 
@@ -409,7 +414,8 @@ App
         About
         ToolsTable
         Contact > CopyButton
-      KlaynePage, B2BPage, NotFoundPage
+      KlaynePage (loaded separately) > StorySection, StoryScreen
+      B2BPage, NotFoundPage
     Footer
     CursorTag, Tooltips
 ```
@@ -533,7 +539,7 @@ One task at a time. Every task needs approval before it starts and ends with a r
 
 ### Phase F: Project pages
 
-- [ ] **F1. Klayne.** *Needs: B2.* Accept: Wayne approves the story.
+- [x] **F1. Klayne.** *Needs: B2.* Accept: Wayne approves the story.
 - [ ] **F2. B2B Billiards.** *Needs: B2.* Accept: Wayne approves the story. The concept label is visible.
 
 ### Phase G: Launch
@@ -586,3 +592,4 @@ Checked before launch:
 | 2026-12-13 | E1, scroll progress | A 3px lime line on the header divider, with a thin dark line under it, drawn over the page so nothing shifts. It also follows changes in page height. Tested in Chrome: 47 new checks pass at 360, 768, 1280 and 1600px in both themes, and with reduced motion. All earlier checks still pass. First-load JavaScript is 143.1 kB compressed of 150 kB, so about 7 kB is left. Load the cursor tag (E2) and the tooltips (E3) separately |
 | 2026-12-13 | E2, cursor tag | Next on the hero sentence, Peek on explorer names, Open on project, tools and contact links, Copy on the copy button. Klayne's three names keep the plain square, because hovering already shows their screen. `useMediaQuery` does the job planned for `usePointerType`, so that hook is dropped. Tested in Chrome: 71 new checks pass at 768, 1280 and 1600px in both themes, and it never loads on phones or with reduced motion. All earlier checks still pass. First-load JavaScript is 143.3 kB compressed of 150 kB, plus 0.9 kB on devices with a mouse |
 | 2026-12-13 | E3, tooltips and page transitions | A 240ms crossfade using View Transitions through React Router, so no `PageTransition` component is needed. Browsers without it change page at once. Focus moves to the new heading, or to the section in the link. React Tooltip loads on the first mouse move or key press, only on devices with a mouse. Story pages loaded separately in Phase F must keep the focus move working. Tested in Chrome: 83 new checks pass at 360, 768, 1280 and 1600px in both themes, and with reduced motion. All earlier checks still pass. First-load JavaScript is 143.8 kB compressed of 150 kB. React Tooltip adds 15.1 kB later |
+| 2026-12-13 | F1, Klayne story | Written from Wayne's own notes, with all six approved screens. The page is its own 3.0 kB file, so first-load JavaScript stays at 143.9 kB compressed of 150 kB. While testing, reloading halfway down lost the reader's place, because the saved position was used before the page had loaded. Fixed in `App.jsx`: a separately loaded page that is opened directly now appears all at once. Use the same setup for F2. Tested in Chrome: 153 new checks pass at 360, 768, 1280 and 1600px in both themes, by mouse, touch and keyboard, with reduced motion, on a slow connection and with a failed load. All earlier checks still pass. Waiting for Wayne to approve the words |
