@@ -4,7 +4,7 @@ import { demoNote, explorer } from '../../data/site.js'
 export default function ExplorerScreenBar({ project, activeIndex, onChoose }) {
   return (
     <div className="flex min-h-16 flex-wrap items-center gap-x-4 px-4 py-2">
-      <div role="group" aria-label={explorer.viewsLabel} className="-ml-2 flex">
+      <div role="group" aria-label={explorer.viewsLabel} className="-ml-2 flex flex-wrap">
         {project.views.map(({ label }, index) => {
           const isActive = index === activeIndex
 

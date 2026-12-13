@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phases C, D and E are done. F1 is approved. F2 is built and verified, waiting for Wayne to approve the story. It is the last task of Phase F. Next task: G1, not started.
+**Current stage:** Phases A to F are done and approved. G1 is built and verified, waiting for Wayne's review. Next task: G2, not started.
 
 **Status words used here**
 - **Proposed:** recommended, waiting for Wayne's approval.
@@ -64,7 +64,9 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D30 | The explorer's code loads separately, when a visitor gets within about 1000px of it. Its frame has a fixed height before and after | Keeps the first load under the limit without moving anything below it | Approved |
 | D31 | On phones the explorer also crops desktop screenshots to a square, using a `focus` point in `projects.js`. The booking grid and the bar exam countdown stay whole | Same reason as D28. Those two lose meaning when cropped | Approved |
 | D32 | The Klayne story follows the order it happened: why, the four areas, coming back after the break, the hardest part, what Wayne would change. Phones crop its screens to a square (as in D28), and the Wordle screen is always cropped to its middle column | Wayne's notes tell it that way: the break is when the hard part happened | Approved |
-| D33 | The B2B story shows each side as a pair on one mat, a wide screen beside a phone, and the owner's side mirrors the visitor's. Wide screens are cropped as in D28. The concept label sits above the page heading | Shows two sides of one booking, and keeps the page different from the Klayne story | Proposed |
+| D33 | The B2B story shows each side as a pair on one mat, a wide screen beside a phone, and the owner's side mirrors the visitor's. Wide screens are cropped as in D28. The concept label sits above the page heading | Shows two sides of one booking, and keeps the page different from the Klayne story | Approved |
+| D34 | The page asks for the main font, and the first picture on the home and Klayne pages, before React starts. The picture's sizes are repeated in `index.html` and must match `HeroPreview.jsx` and `KlaynePage.jsx` | The first picture showed up to 2 seconds later without it | Proposed |
+| D35 | In high contrast mode the lime fills stay, and the selected project uses the system's highlight colour | Without them the tools table looked empty and nothing showed what was selected | Proposed |
 
 ## 2. Open questions
 
@@ -547,7 +549,7 @@ One task at a time. Every task needs approval before it starts and ends with a r
 
 ### Phase G: Launch
 
-- [ ] **G1. Accessibility and performance.** *Needs: A to F.* Accept: section 11 targets met.
+- [x] **G1. Accessibility and performance.** *Needs: A to F.* Accept: section 11 targets met.
 - [ ] **G2. SEO basics.** Titles, descriptions, favicon, share image, sitemap, robots. *Needs: F.* Accept: the share preview looks right.
 - [ ] **G3. Deploy.** *Needs: G1, G2, and a separate approval.* Accept: every route works on the live site.
 
@@ -568,6 +570,8 @@ Checked before launch:
 - Under 150 kB of compressed JavaScript on first load.
 - Layout shift under 0.05.
 - No broken links.
+
+Lighthouse scores change from run to run, so use the median of five, on a compressed build. Check the speed benchmark it reports too: on a slow computer the simulated phone is slower than intended. Measure again on the live site in G3.
 
 ## 12. Progress log
 
@@ -596,4 +600,5 @@ Checked before launch:
 | 2026-12-13 | E2, cursor tag | Next on the hero sentence, Peek on explorer names, Open on project, tools and contact links, Copy on the copy button. Klayne's three names keep the plain square, because hovering already shows their screen. `useMediaQuery` does the job planned for `usePointerType`, so that hook is dropped. Tested in Chrome: 71 new checks pass at 768, 1280 and 1600px in both themes, and it never loads on phones or with reduced motion. All earlier checks still pass. First-load JavaScript is 143.3 kB compressed of 150 kB, plus 0.9 kB on devices with a mouse |
 | 2026-12-13 | E3, tooltips and page transitions | A 240ms crossfade using View Transitions through React Router, so no `PageTransition` component is needed. Browsers without it change page at once. Focus moves to the new heading, or to the section in the link. React Tooltip loads on the first mouse move or key press, only on devices with a mouse. Story pages loaded separately in Phase F must keep the focus move working. Tested in Chrome: 83 new checks pass at 360, 768, 1280 and 1600px in both themes, and with reduced motion. All earlier checks still pass. First-load JavaScript is 143.8 kB compressed of 150 kB. React Tooltip adds 15.1 kB later |
 | 2026-12-13 | F1, Klayne story | Written from Wayne's own notes, with all six approved screens. The page is its own 3.0 kB file, so first-load JavaScript stays at 143.9 kB compressed of 150 kB. While testing, reloading halfway down lost the reader's place, because the saved position was used before the page had loaded. Fixed in `App.jsx`: a separately loaded page that is opened directly now appears all at once. Use the same setup for F2. Tested in Chrome: 153 new checks pass at 360, 768, 1280 and 1600px in both themes, by mouse, touch and keyboard, with reduced motion, on a slow connection and with a failed load. All earlier checks still pass. Story approved by Wayne |
-| 2026-12-13 | F2, B2B Billiards story | Four booking steps, the owner's side, and how double bookings are refused, using all four approved screens. Every claim was checked in the project's source. The page is its own 2.2 kB file, and first-load JavaScript is 144.0 kB compressed of 150 kB. The closing links moved into a shared `NextStory`. Tested in Chrome: 159 new checks pass at 360, 768, 1280 and 1600px in both themes, by mouse, touch and keyboard, with reduced motion, on a slow connection and with a failed load. All earlier checks still pass. Waiting for Wayne to approve the words |
+| 2026-12-13 | F2, B2B Billiards story | Four booking steps, the owner's side, and how double bookings are refused, using all four approved screens. Every claim was checked in the project's source. The page is its own 2.2 kB file, and first-load JavaScript is 144.0 kB compressed of 150 kB. The closing links moved into a shared `NextStory`. Tested in Chrome: 159 new checks pass at 360, 768, 1280 and 1600px in both themes, by mouse, touch and keyboard, with reduced motion, on a slow connection and with a failed load. All earlier checks still pass. Story approved by Wayne |
+| 2026-12-13 | G1, accessibility and performance | **Performance:** the home page scored 84 and Klayne 88 at first, because the font and the first picture were requested late. Lighthouse mobile, median of five: home 96, Klayne 97, B2B 95, not found 95. Single runs went as low as 83, because this computer is about half as fast as Lighthouse expects. With the slowdown set to match, the medians are 99, 99, 99 and 100. **Accessibility:** 100 on every page. axe found no real faults on any page at 320, 360, 768, 1280 and 1600px in both themes, with the menu open and with each project open. **Fixed:** larger phone text pushed the explorer sideways, and high contrast mode hid what was used or selected. **Also met:** layout shift 0, first-load JavaScript 144.0 kB of 150 kB, all links respond. Left for G2: the missing favicon and page descriptions. Not tested: Safari, Firefox, real phones and a real screen reader. All earlier checks still pass |

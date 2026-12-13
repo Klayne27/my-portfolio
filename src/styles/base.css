@@ -49,3 +49,24 @@
     color: var(--raw-on-accent);
   }
 }
+
+/*
+ * High contrast mode removes background colours, and with them the lime that says "on" or "used".
+ * Outside the layer above, so it wins over the utilities.
+ */
+@media (forced-colors: active) {
+  .bg-accent {
+    forced-color-adjust: none;
+  }
+
+  [aria-selected='true'],
+  [aria-selected='true'] * {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  [aria-pressed='true'] {
+    border-color: Highlight;
+  }
+}

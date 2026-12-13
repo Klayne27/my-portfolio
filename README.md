@@ -18,11 +18,12 @@ The personal website of Wayne Austria, a self-taught developer who mostly makes 
 - A small label beside the mouse cursor that says what a click does. The normal cursor always stays visible
 - Short tooltips, and a quick fade between pages
 - Dark and light themes. The first visit follows the system setting, and a choice is remembered
+- Works by keyboard, touch and mouse, and respects the reduced motion and high contrast settings
 - Page navigation with a mobile menu, a skip link and a "not found" page
 
 ## Planned features
 
-- Full keyboard, touch and reduced-motion support
+- An icon, page descriptions and a share image
 
 ## Technologies
 
