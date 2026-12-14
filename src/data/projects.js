@@ -272,7 +272,13 @@ export const projects = [
     state: 'Private, shown here with demo content',
     mat: { background: '#0a1628', line: '#c9a84c' },
     demoData: true,
+    cover: 'countdown',
     views: [
+      {
+        id: 'subjects',
+        label: 'All subjects',
+        alt: 'Six law subjects shown as folders, each with a ring for its progress. Criminal Law is at 50.6 percent, and Remedial Law at 8.8.',
+      },
       {
         id: 'countdown',
         label: 'Countdown and pace',

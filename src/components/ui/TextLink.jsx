@@ -1,4 +1,5 @@
 import { Link, useLocation, useResolvedPath } from 'react-router-dom'
+import { glideOnce } from '../../lib/glide.js'
 
 const styles = {
   default: 'underline decoration-accent-text decoration-1 underline-offset-4',
@@ -12,12 +13,12 @@ const styles = {
 // The line that moves, in styles/effects.css.
 const lines = { default: 'link-line', quiet: 'link-line', large: 'link-line-large' }
 
-/* Fades to another page. Links within the same page just scroll. */
+/* Fades to another page. Links within the same page glide there. */
 function PageLink({ to, ...props }) {
   const { pathname } = useLocation()
   const isOtherPage = useResolvedPath(to).pathname !== pathname
 
-  return <Link to={to} viewTransition={isOtherPage} {...props} />
+  return <Link to={to} viewTransition={isOtherPage} onClick={isOtherPage ? undefined : glideOnce} {...props} />
 }
 
 /* Use `to` for pages on this site and `href` for everything else. */

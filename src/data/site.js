@@ -109,6 +109,8 @@ export const contact = {
   copy: 'Copy email',
   copied: 'Copied',
   failed: 'Couldn’t copy',
+  code: 'Scan to open this site on a phone.',
+  codeTitle: 'QR code for this site',
 }
 
 export const pageError = {

@@ -15,8 +15,8 @@ The personal website of Wayne Austria, a self-taught developer who mostly makes 
 - A section for Klayne, the biggest project, with three screens to switch between
 - A table of which tools each project uses. On phones, pick a project to see its tools
 - A page for each of the six projects. Scrolling down moves a row of full-height screens sideways, and the story follows below it. On phones, and with reduced motion, the screens are stacked
-- Contact links, with a button that copies the email address
-- Smooth scrolling with a mouse wheel, and small scroll effects in the tools table and the contact section
+- Contact links, with a button that copies the email address, and a QR code that opens the site on a phone
+- Smooth scrolling with a mouse wheel and with the links in the header, and small scroll effects in the tools table and the contact section
 - A line under the header that shows how far down the page you are
 - A small label beside the mouse cursor that says what a click does. The normal cursor always stays visible
 - Short tooltips, and a quick fade between pages
@@ -28,7 +28,7 @@ The personal website of Wayne Austria, a self-taught developer who mostly makes 
 
 ## Technologies
 
-**In use:** React 19, Vite 8, JavaScript, Tailwind CSS 4, React Router DOM 7, Framer Motion 15, React Tooltip 6, Lenis 1.3, ESLint, and the Schibsted Grotesk and Newsreader fonts.
+**In use:** React 19, Vite 8, JavaScript, Tailwind CSS 4, React Router DOM 7, Framer Motion 15, React Tooltip 6, Lenis 1.3, qrcode.react 4, ESLint, and the Schibsted Grotesk and Newsreader fonts.
 
 ## Setup
 

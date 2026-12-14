@@ -1,7 +1,11 @@
+import { lazy, Suspense } from 'react'
 import CopyButton from '../../components/ui/CopyButton.jsx'
 import TextLink from '../../components/ui/TextLink.jsx'
 import { email, links } from '../../data/links.js'
 import { contact } from '../../data/site.js'
+
+// Loaded separately. Its box has a fixed size, so nothing moves when it arrives.
+const SiteCode = lazy(() => import('./SiteCode.jsx').catch(() => ({ default: () => null })))
 
 export default function Contact() {
   return (
@@ -16,22 +20,32 @@ export default function Contact() {
               {email}
             </TextLink>
           </p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-6">
-            <CopyButton
-              text={email}
-              label={contact.copy}
-              copiedLabel={contact.copied}
-              failedLabel={contact.failed}
-            />
-            <ul className="flex flex-wrap gap-x-6">
-              {Object.values(links).map(({ label, url }) => (
-                <li key={label}>
-                  <TextLink href={url} data-cursor="open" className="inline-block min-w-11 py-2.5">
-                    {label}
-                  </TextLink>
-                </li>
-              ))}
-            </ul>
+          <div className="mt-6 flex flex-wrap items-start justify-between gap-x-8 gap-y-10">
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-6">
+              <CopyButton
+                text={email}
+                label={contact.copy}
+                copiedLabel={contact.copied}
+                failedLabel={contact.failed}
+              />
+              <ul className="flex flex-wrap gap-x-6">
+                {Object.values(links).map(({ label, url }) => (
+                  <li key={label}>
+                    <TextLink href={url} data-cursor="open" className="inline-block min-w-11 py-2.5">
+                      {label}
+                    </TextLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <figure className="flex items-end gap-4 laptop:flex-row-reverse">
+              <div className="size-32 shrink-0 overflow-hidden rounded-control border border-border-strong">
+                <Suspense fallback={null}>
+                  <SiteCode />
+                </Suspense>
+              </div>
+              <figcaption className="max-w-[10em] text-small text-text-muted laptop:text-right">{contact.code}</figcaption>
+            </figure>
           </div>
         </div>
       </div>
