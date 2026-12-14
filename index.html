@@ -24,6 +24,13 @@
         }
         document.documentElement.dataset.theme = theme
 
+        // The chosen colour. One that does not exist changes nothing, so it needs no check.
+        try {
+          document.documentElement.dataset.palette = localStorage.getItem('palette') || 'lime'
+        } catch {
+          // Lime it is.
+        }
+
         // The loading screen shows once per visit. Without storage it would show every time, so then it never does.
         try {
           if (!sessionStorage.getItem('loaded')) document.documentElement.dataset.loading = ''

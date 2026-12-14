@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phases A to G2 and R are done. The site is live on Vercel. L1 (new hero, logo strip, tools on phones) is built and verified, waiting for Wayne's review. G3 is done and checked on the live site. L2 (loading screen, code background, photo card) is built and verified, also waiting for his review.
+**Current stage:** Phases A to G and R, and tasks L1 and L2, are done and approved. The site is live on Vercel. L3 (name in the header, colours to choose from) is built and verified, waiting for Wayne's review.
 
 Sections 4 to 9 describe the current site.
 
@@ -89,14 +89,16 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D52 | A photo of Wayne, made into a card, starts beside an intro line and travels down to its place beside the About text. It crosses the page, turns over once and straightens | Wayne's idea and photo. It replaces the margin note effect planned in D42 | Approved |
 | D53 | Chassets comes before B2B Billiards everywhere | Wayne changed the order in `projects.js` and `pages.js` | Approved |
 | D54 | The hero, Tools and Contact effects are CSS animations tied to the scroll, not JavaScript | Adds nothing to the first load and nothing for the processor. Browsers without this feature show the finished state, so nothing is lost | Approved |
-| D55 | The hero shows Wayne's name as five keyboard keys, with no projects in it. It replaces the project sentence (D9, D25 to D27), which is commented out in `HomePage.jsx` and keeps its files | Wayne found the projects repetitive in every section, and left the idea to Claude. It leads into "away from the keyboard" | Built, waiting for Wayne's review |
+| D55 | The hero shows Wayne's name as five keyboard keys, with no projects in it. It replaces the project sentence (D9, D25 to D27), which is commented out in `HomePage.jsx` and keeps its files | Wayne found the projects repetitive in every section, and left the idea to Claude. It leads into "away from the keyboard" | Approved |
 | D56 | A slow strip of single-colour logos sits under the hero, and can be held or dragged. This is the one exception to the rules against logo walls and content that moves by itself | Asked for by Wayne. It has a pause button, because anything that keeps moving must be possible to stop | Approved |
-| D57 | On phones the tools section shows one project at a time, as a checklist of all 13 tools | Wayne found the long text list hard to read. The table stays on larger screens | Built, waiting for Wayne's review |
-| D58 | The logo shapes come from simpleicons.org (CC0), copied into `public/logos.svg`. No package is added | One small file, and nothing added to the JavaScript | Built, waiting for Wayne's review |
+| D57 | On phones the tools section shows one project at a time, as a checklist of all 13 tools | Wayne found the long text list hard to read. The table stays on larger screens | Approved |
+| D58 | The logo shapes come from simpleicons.org (CC0), copied into `public/logos.svg`. No package is added | One small file, and nothing added to the JavaScript | Approved |
 | D59 | Vercel hosts the site, using the settings in `vercel.json`. `cleanUrls` lets `/work/klayne` open `work/klayne.html`. `netlify.toml` is deleted | Wayne deployed it there | Approved |
-| D60 | A loading screen shows once per visit: the name typed on five small keys. It ends when the name is typed and the page and its fonts are ready, and after 6 seconds at the latest. An exception to the rule against loading screens | Asked for by Wayne | Approved. The look waits for his review |
-| D61 | Faint skeleton lines of code lie behind the home page, and the ones near the mouse light up. Only the lines change colour, so there is no glow. The soft edge of the lit area is the one gradient | Wayne's idea | Approved. The look waits for his review |
-| D62 | On phones the photo card flips all the way round once while it scrolls into view. On wide windows "{ still learning }" stands in the half the card leaves empty | Wayne found the phone version weak and the wide one empty, and left both to Claude | Built, waiting for Wayne's review |
+| D60 | A loading screen shows once per visit: the name typed on five small keys. It ends when the name is typed and the page and its fonts are ready, and after 6 seconds at the latest. An exception to the rule against loading screens | Asked for by Wayne | Approved |
+| D61 | Faint skeleton lines of code lie behind the home page, and the ones near the mouse light up. Only the lines change colour, so there is no glow. The soft edge of the lit area is the one gradient | Wayne's idea | Approved |
+| D62 | On phones the photo card flips all the way round once while it scrolls into view. On wide windows "{ still learning }" stands in the half the card leaves empty | Wayne found the phone version weak and the wide one empty, and left both to Claude | Approved |
+| D63 | Visitors can switch between six colours: lime, crimson, ember orange, signal yellow, antique gold and navy. Each has a dark and a light version. Lime is the start, and the other five are Wayne's. This widens the rule that the site itself is only charcoal, off-white and lime | Wayne's idea, values and button words. "Start over", the label on the last colour, is Claude's | Approved. "Start over" waits for his review |
+| D64 | The header shows "W." and the full name rises beside it on hover or keyboard focus | Wayne's idea. The link is always read out with the full name, and the footer shows it on phones | Approved |
 
 ## 2. Open questions
 
@@ -170,7 +172,7 @@ Next.js, Supabase and PostgreSQL are tools Wayne says he uses. None of the six p
 
 Wayne mostly builds for specific people: study friends, a local hall, someone close to him, himself. The site is organized around that.
 
-The site itself is charcoal, off-white and lime. **Other colour only enters through the projects.** Each screenshot sits on a flat mat in that project's own colour, like a print on coloured card. The mats change as visitors explore.
+The site itself is charcoal, off-white and lime, until a visitor picks another colour (D63). **Other colour only enters through the projects.** Each screenshot sits on a flat mat in that project's own colour, like a print on coloured card. The mats change as visitors explore.
 
 ### Reference
 
@@ -289,7 +291,7 @@ Copy was approved in B1. The final words live in `src/data/`, so if this file di
 
 ### Header and footer
 
-"Wayne Austria" on the left. Work, About, Contact and the theme switch on the right. The header stays at the top and its bottom divider is the scroll progress bar. On project pages the header also shows the project name and a "Close" link, which returns to that project on the ring. On mobile the name and switch stay visible and a menu button opens the three links at full width. The footer is one line: name, year, GitHub.
+"W." on the left, with a button beside it that changes the colours of the site. With a mouse or keyboard, "Wayne Austria" rises into view next to "W.", and stays open on the way to the button so the button does not move away. The button says "Try me", "Try again?", "Another one?", "How about this?", "OK, Last one" and "Start over", one for each colour. On phones it is left out of project pages, where there is no room. Work, About, Contact and the theme switch on the right. The header stays at the top and its bottom divider is the scroll progress bar. On project pages the header also shows the project name and a "Close" link, which returns to that project on the ring. On mobile "W.", the button and the switch stay visible and a menu button opens the three links at full width. The footer is one line: name, year, GitHub.
 
 ### Loading screen
 
@@ -413,6 +415,8 @@ The same four parts for every project:
 | Feature | Behaviour | Touch | Reduced motion |
 |---|---|---|---|
 | Theme switch | Flat rocker switch that tips when pressed. The new theme wipes down the page in 420ms using View Transitions, with a short crossfade where that is unsupported | Same | Instant |
+| Colour button | The next colour comes down the page the same way as a theme change, and the words on the button change. Dark or light stays as it was | Tap | Instant |
+| Name in the header | Opens beside "W." in 240ms while the letters rise in 420ms | Not shown. The footer has it | Appears at once |
 | Project previews (featured project) | Swap the mat and screen in 240ms with a small horizontal shift | Tap | 100ms fade |
 | Scroll progress | 3px lime line filling the header divider. In light it rests on a dark rule | Same | No spring |
 | Cursor tag | A 7px lime square trails below the native cursor and opens into a label: View project, Open, Press, Drag, Copy | Off | Off |
@@ -443,7 +447,7 @@ The same four parts for every project:
 
 **Cursor tag rules:** the native cursor always stays visible. The tag ignores pointer events, hides over plain text, and only runs on devices with hover and a precise pointer. Labels come from a `data-cursor` attribute, and the words are in `site.js`. Other links and buttons show the plain square. A thin edge in the background colour separates the tag from lime text. Its code loads only where it can run.
 
-**Theme rules:** the first visit follows the system setting. A choice is saved in `localStorage` under `theme`. An inline script in `index.html` sets the theme before the first paint and still works if storage is blocked. The switch is a button with `role="switch"` and a clear label.
+**Theme rules:** the first visit follows the system setting. A choice is saved in `localStorage` under `theme`. An inline script in `index.html` sets the theme before the first paint and still works if storage is blocked. The switch is a button with `role="switch"` and a clear label. The colour works the same way, under `palette` and in `data-palette`.
 
 ## 8. Architecture
 
@@ -465,7 +469,7 @@ The same four parts for every project:
 
 | State | Where it lives |
 |---|---|
-| Theme | `ThemeProvider` context and the `data-theme` attribute |
+| Theme and colour | `ThemeProvider` context, and the `data-theme` and `data-palette` attributes |
 | Front project on the ring | The scroll position, so the scroll bar, buttons, links and Back always agree |
 | Pressed key in the hero, chosen project in Tools, mobile menu | Local component state |
 | Cursor and scroll position | Motion values, so React does not re-render |
@@ -474,14 +478,14 @@ Add Zustand or Immer only if this table stops being enough, and ask first.
 
 ### Theme system
 
-1. `tokens.css` holds raw values. Dark is on `:root`, light on `[data-theme="light"]`.
+1. `tokens.css` holds raw values, for the lime colours and for sizes. Dark is on `:root`, light on `[data-theme="light"]`. `palettes.css` holds the other five colours, with the same names.
 2. `index.css` maps them to Tailwind with `@theme inline`, giving utilities such as `bg-background` and `text-accent-text`. The Tailwind names must not refer to themselves, so raw values use a `--raw-` prefix and the names in section 5 are the public ones.
    `cramped` is for phones with very large text: the header shows only its controls there.
 3. Components use only those utilities. No hex values and no `dark:` classes. Tailwind's own colours, text sizes, shadows and radii are removed, so classes such as `text-lg` or `bg-red-500` do nothing.
    Breakpoints are named `tablet`, `laptop` and `desktop`.
 4. A mat is set with a `--project-mat` variable that comes from project data.
 
-A new theme is one more block in `tokens.css`.
+A new colour is a pair of blocks in `palettes.css` and a line in `data/palettes.js`.
 
 ### Folder structure
 
@@ -499,14 +503,14 @@ public/
 src/
   main.jsx
   App.jsx
-  styles/       index.css, tokens.css, base.css, transitions.css, gallery.css, carousel.css, meet.css, effects.css, keys.css, loader.css
+  styles/       index.css, tokens.css, palettes.css, base.css, transitions.css, gallery.css, carousel.css, meet.css, effects.css, keys.css, loader.css
   data/         projects.js, tools.js, links.js, site.js (section copy), pages.js (titles, descriptions, live address), stories.js (drafts)
   context/      ThemeProvider.jsx, themeContext.js
   hooks/        useTheme.js, useMediaQuery.js, usePageMeta.js
   lib/          motion.js, gallery.js, carousel.js, heroSizes.js
   components/
-    layout/     Layout, Header, ScrollProgress, CursorTag, SmoothScroll (loaded separately), Tooltips, Footer, PageError
-    ui/         ThemeSwitch, TextLink, Button, ProjectMat, Screenshot, Swap, CopyButton
+    layout/     Layout, Header, HomeLink, ScrollProgress, CursorTag, SmoothScroll (these three loaded separately), Tooltips, Footer, PageError
+    ui/         ThemeSwitch, PaletteButton, TextLink, Button, ProjectMat, Screenshot, Swap, CopyButton
   features/
     hero/       NameKeys. Hero, HeroSentence and HeroPreview are switched off
     backdrop/   CodeLines (loaded separately)
@@ -536,7 +540,7 @@ Addresses such as `/?project=chassets` stop working. Nothing is published yet, s
 ```text
 App
   ThemeProvider
-    Header (ThemeSwitch, ScrollProgress)
+    Header (HomeLink, PaletteButton, ThemeSwitch, ScrollProgress)
     Pages, with the crossfade from the browser's View Transitions
       HomePage
         CodeLines
@@ -702,6 +706,7 @@ Asked for by Wayne before launch. Built after G2 and before G3. The order keeps 
 
 - [x] **L1. New hero, logo strip and tools on phones.** Asked for by Wayne. *Needs: the live site.* Accept: Wayne approves the new words and the strip.
 - [x] **L2. Loading screen, code background and photo card.** Asked for by Wayne. *Needs: L1.* Accept: Wayne approves the look of all three.
+- [x] **L3. Name in the header, and colours to choose from.** Asked for by Wayne. *Needs: L2.* Accept: every colour works in dark and light, and is remembered.
 
 ### Phase H: Optional
 
@@ -772,3 +777,5 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-14 | L2, adjustments | Asked for by Wayne. The loading screen types slower and pauses on the full name: about two seconds in all, up from a little over one. On phones the photo card now starts with the photo and turns all the way round. The 89 L2 checks were run again: 88 pass, and the other one was the old 2.5 second limit for the loading screen, on the test browser's first page. Lighthouse still has to be measured on the live site |
 | 2026-12-14 | L2, adjustments 2 | Asked for by Wayne. The loading screen now fades into the site. On wide windows the card's path, timing and space are back to what they were before L2, and the note in braces is the only addition, in heading size so it fits. On phones the card holds still for 25% of a window height instead of 80%, and flips as soon as it scrolls into view. 94 checks for L2 and 327 for L1 pass. With slow scrolling the card covers no text. With fast wheel scrolling it can pass over the note for a moment, because it glides after the scroll. Lighthouse still has to be measured on the live site |
 | 2026-12-14 | L2, adjustments 3 | Asked for by Wayne: a shorter photo card section. On a 1280 x 720 window it went from 2.9 to 2.1 windows tall, and on a 390 x 780 phone from 2.4 to 1.6. The card follows the scroll more closely. Wayne's own size and height for the note in braces are kept. The 94 checks for L2 pass, and the 327 for L1 passed just before the last change to the height. With fast wheel scrolling the card can still pass over the note for about a third of a second. Lighthouse still has to be measured on the live site |
+| 2026-12-14 | L2, live check | Lighthouse mobile on `https://wayneaustria.vercel.app`, median of five: home 99, the six project pages 100. Accessibility, best practices and SEO are 100 on all seven, and layout shift is 0. Three of the 35 runs were lower (84, 91 and 96), each on a different page. All seven pages open directly, and an unknown address gives a 404. Lighthouse counts the page as shown while the loading screen is still over it, so these scores do not include that wait |
+| 2026-12-14 | L3, name in the header and colours | Wayne approved everything in L1 and L2. `tokens.css` held six full copies of the file, so the last one always won. It is now split into `tokens.css` and `palettes.css`, with all 264 values unchanged. Text contrast is high enough in all twelve versions. 172 new checks pass: every label and colour in both themes with axe, quick presses, reload, keyboard, reduced motion, and the header at five widths from 320px. The 327 checks for L1 pass. Of the 94 for L2, 4 fail: the card passes over the note in braces, because of the timing Wayne set himself. First-load JavaScript is 149.97 kB compressed of 150 kB, after loading the scroll line and the not found page separately. The next addition needs a bigger saving first |

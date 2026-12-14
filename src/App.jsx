@@ -3,9 +3,8 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import Layout from './components/layout/Layout.jsx'
 import PageError from './components/layout/PageError.jsx'
 import HomePage from './pages/HomePage.jsx'
-import NotFoundPage from './pages/NotFoundPage.jsx'
 
-// Project pages load separately. The router waits for one before it leaves the old page,
+// Every page but the home page loads separately. The router waits for one before it leaves the old page,
 // so the fade and the focus move still work.
 const loadPage = (load) => () =>
   load().then(
@@ -22,7 +21,7 @@ const router = createBrowserRouter([
     children: [
       { path: '/', element: <HomePage /> },
       { path: '/work/:slug', lazy: loadPage(() => import('./pages/ProjectPage.jsx')) },
-      { path: '*', element: <NotFoundPage /> },
+      { path: '*', lazy: loadPage(() => import('./pages/NotFoundPage.jsx')) },
     ],
   },
 ])

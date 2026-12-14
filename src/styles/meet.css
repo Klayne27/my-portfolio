@@ -1,4 +1,4 @@
-/*
+ /*
  * The intro and the About section share one photo card. It lies beside the About text. On wide windows --travel and
  * --across are how far above and to the right of that place it starts. On phones the card stays in its place and
  * only turns over. All from CSS, so nothing jumps while the page loads.

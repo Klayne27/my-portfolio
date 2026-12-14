@@ -24,7 +24,7 @@ export default function ToolsTable() {
           <h2 id="tools-title" className="text-heading">
             {toolsSection.title}
           </h2>
-          <p className="mt-3 text-text-secondary">{toolsSection.intro}</p>
+          {/* <p className="mt-3 text-text-secondary">{toolsSection.intro}</p> */}
 
           <ToolsPicker />
 

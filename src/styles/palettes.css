@@ -1,0 +1,355 @@
+/*
+ * The other colours a visitor can choose with the button in the header. Each has a dark and a light version,
+ * with the same names as in tokens.css. ThemeProvider sets data-palette on <html>.
+ * To add one: copy a pair of blocks, change the values, and add the id to data/palettes.js.
+ */
+
+/* Crimson */
+
+[data-palette='crimson'] {
+  color-scheme: dark;
+
+  --raw-background: #170f10;
+  --raw-surface: #201517;
+  --raw-surface-raised: #2b1c1f;
+
+  --raw-text-primary: #f4ecea;
+  --raw-text-secondary: #c9bcba;
+  --raw-text-muted: #9c8d8b;
+
+  --raw-border: #3a2a2c;
+  --raw-border-strong: #76615f;
+
+  --raw-accent: #ff5a52;
+  --raw-accent-hover: #ff7a70;
+  --raw-accent-text: #ff6b62;
+  --raw-on-accent: #170f10;
+
+  --raw-mark: transparent;
+  --raw-on-mark: #ff6b62;
+
+  --raw-hover: #251a1c;
+  --raw-pressed: #2f2124;
+  --raw-focus: #ff6b62;
+
+  --raw-tooltip: #f4ecea;
+  --raw-on-tooltip: #170f10;
+  --raw-frame: #42302f;
+
+  --raw-line: #1d1415;
+  --raw-line-lit: #5c2226;
+}
+
+[data-palette='crimson'][data-theme='light'] {
+  color-scheme: light;
+
+  --raw-background: #f6f0ee;
+  --raw-surface: #ede4e1;
+  --raw-surface-raised: #fffbfa;
+
+  --raw-text-primary: #1c1213;
+  --raw-text-secondary: #4a3b3c;
+  --raw-text-muted: #6a5a5b;
+
+  --raw-border: #dccfcb;
+  --raw-border-strong: #8c7a77;
+
+  --raw-accent: #d42a24;
+  --raw-accent-hover: #b8211c;
+  --raw-accent-text: #a81d18;
+  --raw-on-accent: #ffffff;
+
+  --raw-mark: #ffc9c4;
+  --raw-on-mark: #1c1213;
+
+  --raw-hover: #ebe1dd;
+  --raw-pressed: #e0d3cf;
+  --raw-focus: #1c1213;
+
+  --raw-tooltip: #1c1213;
+  --raw-on-tooltip: #f6f0ee;
+  --raw-frame: #1c1213;
+
+  --raw-line: #eee6e3;
+  --raw-line-lit: #f3a6a0;
+}
+
+/* Ember orange */
+
+[data-palette='ember'] {
+  color-scheme: dark;
+
+  --raw-background: #16110d;
+  --raw-surface: #1f1814;
+  --raw-surface-raised: #2a211b;
+
+  --raw-text-primary: #f4ede6;
+  --raw-text-secondary: #c8bcb0;
+  --raw-text-muted: #9a8d81;
+
+  --raw-border: #372c24;
+  --raw-border-strong: #74675b;
+
+  --raw-accent: #ff8a2b;
+  --raw-accent-hover: #ffa255;
+  --raw-accent-text: #ff9440;
+  --raw-on-accent: #16110d;
+
+  --raw-mark: transparent;
+  --raw-on-mark: #ff9440;
+
+  --raw-hover: #251d17;
+  --raw-pressed: #2f251e;
+  --raw-focus: #ff9440;
+
+  --raw-tooltip: #f4ede6;
+  --raw-on-tooltip: #16110d;
+  --raw-frame: #403329;
+
+  --raw-line: #1c1611;
+  --raw-line-lit: #5a3416;
+}
+
+[data-palette='ember'][data-theme='light'] {
+  color-scheme: light;
+
+  --raw-background: #f7f1ea;
+  --raw-surface: #eee5da;
+  --raw-surface-raised: #fffbf6;
+
+  --raw-text-primary: #1c140d;
+  --raw-text-secondary: #4a3d32;
+  --raw-text-muted: #685a4d;
+
+  --raw-border: #ddd0c1;
+  --raw-border-strong: #8c7d6d;
+
+  --raw-accent: #f2761d;
+  --raw-accent-hover: #e0650e;
+  --raw-accent-text: #a84a00;
+  --raw-on-accent: #1c140d;
+
+  --raw-mark: #ffc58f;
+  --raw-on-mark: #1c140d;
+
+  --raw-hover: #e9dfd2;
+  --raw-pressed: #dfd2c3;
+  --raw-focus: #1c140d;
+
+  --raw-tooltip: #1c140d;
+  --raw-on-tooltip: #f7f1ea;
+  --raw-frame: #1c140d;
+
+  --raw-line: #efe8df;
+  --raw-line-lit: #ffb170;
+}
+
+/* Signal yellow */
+
+[data-palette='yellow'] {
+  color-scheme: dark;
+
+  --raw-background: #15140f;
+  --raw-surface: #1d1c16;
+  --raw-surface-raised: #27261e;
+
+  --raw-text-primary: #f1efe6;
+  --raw-text-secondary: #c0bdb0;
+  --raw-text-muted: #959284;
+
+  --raw-border: #33312a;
+  --raw-border-strong: #6e6a5c;
+
+  --raw-accent: #ffd60a;
+  --raw-accent-hover: #ffe14d;
+  --raw-accent-text: #ffd60a;
+  --raw-on-accent: #15140f;
+
+  --raw-mark: transparent;
+  --raw-on-mark: #ffd60a;
+
+  --raw-hover: #24231c;
+  --raw-pressed: #2e2c24;
+  --raw-focus: #ffd60a;
+
+  --raw-tooltip: #f1efe6;
+  --raw-on-tooltip: #15140f;
+  --raw-frame: #3c3a31;
+
+  --raw-line: #1b1a15;
+  --raw-line-lit: #4f4515;
+}
+
+[data-palette='yellow'][data-theme='light'] {
+  color-scheme: light;
+
+  --raw-background: #f4f2ea;
+  --raw-surface: #ebe8dc;
+  --raw-surface-raised: #fdfcf8;
+
+  --raw-text-primary: #18170f;
+  --raw-text-secondary: #46443a;
+  --raw-text-muted: #626055;
+
+  --raw-border: #d4d0c2;
+  --raw-border-strong: #858071;
+
+  --raw-accent: #ffd60a;
+  --raw-accent-hover: #f0c400;
+  --raw-accent-text: #7a6200;
+  --raw-on-accent: #18170f;
+
+  --raw-mark: #ffd60a;
+  --raw-on-mark: #18170f;
+
+  --raw-hover: #e2dfd2;
+  --raw-pressed: #d7d3c4;
+  --raw-focus: #18170f;
+
+  --raw-tooltip: #18170f;
+  --raw-on-tooltip: #f4f2ea;
+  --raw-frame: #18170f;
+
+  --raw-line: #ebe9df;
+  --raw-line-lit: #ffd60a;
+}
+
+/* Antique gold */
+
+[data-palette='gold'] {
+  color-scheme: dark;
+
+  --raw-background: #12110e;
+  --raw-surface: #1b1915;
+  --raw-surface-raised: #25221c;
+
+  --raw-text-primary: #f2ece0;
+  --raw-text-secondary: #c4bba9;
+  --raw-text-muted: #978e7d;
+
+  --raw-border: #322e26;
+  --raw-border-strong: #6f6656;
+
+  --raw-accent: #d4a64a;
+  --raw-accent-hover: #e3bb67;
+  --raw-accent-text: #ddb05a;
+  --raw-on-accent: #12110e;
+
+  --raw-mark: transparent;
+  --raw-on-mark: #e3bb67;
+
+  --raw-hover: #221f19;
+  --raw-pressed: #2c2820;
+  --raw-focus: #ddb05a;
+
+  --raw-tooltip: #f2ece0;
+  --raw-on-tooltip: #12110e;
+  --raw-frame: #3b362c;
+
+  --raw-line: #181612;
+  --raw-line-lit: #4a3c1e;
+}
+
+[data-palette='gold'][data-theme='light'] {
+  color-scheme: light;
+
+  --raw-background: #f5f1e8;
+  --raw-surface: #ece6d8;
+  --raw-surface-raised: #fffcf5;
+
+  --raw-text-primary: #1a160e;
+  --raw-text-secondary: #4a4233;
+  --raw-text-muted: #675e4d;
+
+  --raw-border: #d9d0bd;
+  --raw-border-strong: #8a7f69;
+
+  --raw-accent: #c9962e;
+  --raw-accent-hover: #b5841f;
+  --raw-accent-text: #7d5a12;
+  --raw-on-accent: #1a160e;
+
+  --raw-mark: #f0d58f;
+  --raw-on-mark: #1a160e;
+
+  --raw-hover: #e7e0cf;
+  --raw-pressed: #ddd4bf;
+  --raw-focus: #1a160e;
+
+  --raw-tooltip: #1a160e;
+  --raw-on-tooltip: #f5f1e8;
+  --raw-frame: #1a160e;
+
+  --raw-line: #ede7da;
+  --raw-line-lit: #e2c27a;
+}
+
+/* Navy */
+
+[data-palette='navy'] {
+  color-scheme: dark;
+
+  --raw-background: #0a1022;
+  --raw-surface: #101831;
+  --raw-surface-raised: #18223f;
+
+  --raw-text-primary: #eef1f8;
+  --raw-text-secondary: #bac2d6;
+  --raw-text-muted: #8892ab;
+
+  --raw-border: #222d4a;
+  --raw-border-strong: #56628a;
+
+  --raw-accent: #8fb3ff;
+  --raw-accent-hover: #adc8ff;
+  --raw-accent-text: #8fb3ff;
+  --raw-on-accent: #0a1022;
+
+  --raw-mark: transparent;
+  --raw-on-mark: #adc8ff;
+
+  --raw-hover: #141d38;
+  --raw-pressed: #1c2746;
+  --raw-focus: #8fb3ff;
+
+  --raw-tooltip: #eef1f8;
+  --raw-on-tooltip: #0a1022;
+  --raw-frame: #2a365a;
+
+  --raw-line: #0e1530;
+  --raw-line-lit: #253a78;
+}
+
+[data-palette='navy'][data-theme='light'] {
+  color-scheme: light;
+
+  --raw-background: #f1f3f8;
+  --raw-surface: #e5e9f2;
+  --raw-surface-raised: #fcfdff;
+
+  --raw-text-primary: #0b1530;
+  --raw-text-secondary: #36405c;
+  --raw-text-muted: #576079;
+
+  --raw-border: #cfd5e3;
+  --raw-border-strong: #7b849c;
+
+  --raw-accent: #1b2f6b;
+  --raw-accent-hover: #142456;
+  --raw-accent-text: #1b2f6b;
+  --raw-on-accent: #ffffff;
+
+  --raw-mark: #1b2f6b;
+  --raw-on-mark: #ffffff;
+
+  --raw-hover: #e0e5ef;
+  --raw-pressed: #d3d9e7;
+  --raw-focus: #0b1530;
+
+  --raw-tooltip: #0b1530;
+  --raw-on-tooltip: #f1f3f8;
+  --raw-frame: #0b1530;
+
+  --raw-line: #e6e9f1;
+  --raw-line-lit: #9fb0dc;
+}

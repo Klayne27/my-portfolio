@@ -1,7 +1,7 @@
 /*
  * Raw design values. BLUEPRINT.md section 5 explains each one.
  * index.css turns these into Tailwind utilities, so components never read them directly.
- * To add a theme, copy the light block and change its values.
+ * These are the lime colours, which every visitor starts with. The other colours are in palettes.css.
  */
 
 :root,

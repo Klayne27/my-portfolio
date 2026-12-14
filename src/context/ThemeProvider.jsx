@@ -1,13 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
+import { palettes } from '../data/palettes.js'
 import { ThemeContext } from './themeContext.js'
 
-const STORAGE_KEY = 'theme' // also read by the inline script in index.html
+// Both are also read by the inline script in index.html.
+const STORAGE_KEY = 'theme'
+const PALETTE_KEY = 'palette'
 const root = document.documentElement
 const prefersLight = window.matchMedia('(prefers-color-scheme: light)')
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
 const isTheme = (value) => value === 'light' || value === 'dark'
+const findPalette = (id) => palettes.find((palette) => palette.id === id) ?? palettes[0]
 const systemTheme = () => (prefersLight.matches ? 'light' : 'dark')
 
 function readSavedTheme() {
@@ -19,9 +23,9 @@ function readSavedTheme() {
   }
 }
 
-function saveTheme(theme) {
+function save(key, value) {
   try {
-    localStorage.setItem(STORAGE_KEY, theme)
+    localStorage.setItem(key, value)
   } catch {
     // Storage can be blocked. The choice then lasts until the page closes.
   }
@@ -29,6 +33,7 @@ function saveTheme(theme) {
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => (isTheme(root.dataset.theme) ? root.dataset.theme : systemTheme()))
+  const [palette, setPalette] = useState(() => findPalette(root.dataset.palette))
   const hasChosen = useRef(readSavedTheme() !== null)
   const latestChange = useRef(0)
 
@@ -37,13 +42,15 @@ export function ThemeProvider({ children }) {
     setTheme(next)
   }, [])
 
-  const toggleTheme = useCallback(() => {
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
-    hasChosen.current = true
-    saveTheme(next)
+  const applyPalette = useCallback((next) => {
+    root.dataset.palette = next.id
+    setPalette(next)
+  }, [])
 
+  // Both changes come down the page the same way.
+  const animate = useCallback((apply) => {
     if (prefersReducedMotion.matches) {
-      applyTheme(next)
+      apply()
       return
     }
 
@@ -55,16 +62,29 @@ export function ThemeProvider({ children }) {
 
     if (!document.startViewTransition) {
       root.dataset.themeChange = 'fade'
-      applyTheme(next)
+      apply()
       setTimeout(finish, 300)
       return
     }
 
     root.dataset.themeChange = 'wipe'
-    const transition = document.startViewTransition(() => flushSync(() => applyTheme(next)))
+    const transition = document.startViewTransition(() => flushSync(apply))
     transition.ready.catch(() => {}) // a quick second press skips the first wipe
     transition.finished.finally(finish)
-  }, [applyTheme])
+  }, [])
+
+  const toggleTheme = useCallback(() => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
+    hasChosen.current = true
+    save(STORAGE_KEY, next)
+    animate(() => applyTheme(next))
+  }, [animate, applyTheme])
+
+  const nextPalette = useCallback(() => {
+    const next = palettes[(palettes.indexOf(findPalette(root.dataset.palette)) + 1) % palettes.length]
+    save(PALETTE_KEY, next.id)
+    animate(() => applyPalette(next))
+  }, [animate, applyPalette])
 
   // Keep following the system until the visitor picks a theme.
   useEffect(() => {
@@ -78,21 +98,25 @@ export function ThemeProvider({ children }) {
   // Keep other open tabs in step.
   useEffect(() => {
     const onStorage = (event) => {
+      if (event.key === PALETTE_KEY) applyPalette(findPalette(event.newValue))
       if (event.key !== STORAGE_KEY || !isTheme(event.newValue)) return
       hasChosen.current = true
       applyTheme(event.newValue)
     }
     window.addEventListener('storage', onStorage)
     return () => window.removeEventListener('storage', onStorage)
-  }, [applyTheme])
+  }, [applyTheme, applyPalette])
 
   // Match the mobile browser bar to the page.
   useEffect(() => {
     const background = getComputedStyle(root).getPropertyValue('--raw-background').trim()
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background)
-  }, [theme])
+  }, [theme, palette])
 
-  const value = useMemo(() => ({ theme, toggleTheme }), [theme, toggleTheme])
+  const value = useMemo(
+    () => ({ theme, toggleTheme, palette, nextPalette }),
+    [theme, toggleTheme, palette, nextPalette],
+  )
 
   return <ThemeContext value={value}>{children}</ThemeContext>
 }

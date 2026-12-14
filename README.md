@@ -21,6 +21,7 @@ The personal website of Wayne Austria, a self-taught developer who mostly makes 
 - A small label beside the mouse cursor that says what a click does. The normal cursor always stays visible
 - Short tooltips, and a quick fade between pages
 - Dark and light themes. The first visit follows the system setting, and a choice is remembered
+- Six colours to choose from with a button in the header, each with a dark and a light version
 - Works by keyboard, touch and mouse, and respects the reduced motion and high contrast settings
 - Every page has its own title, description and share image for search engines and link previews
 - Page navigation with a mobile menu, a skip link and a "not found" page
@@ -68,7 +69,7 @@ src/App.jsx        routes
 src/pages/         one file per page
 src/components/    layout and shared parts
 src/features/      sections of the home page, and shared parts of the project stories
-src/context/       theme state
+src/context/       theme and colour state
 src/data/          all project content, section copy and links
 src/hooks/         shared React hooks
 src/lib/           shared animation values
