@@ -1,0 +1,95 @@
+/*
+ * The first thing a visitor sees, once per visit: his name typed on five small keys while the site loads.
+ * The markup and the script that ends it are in index.html, so it shows before React has arrived.
+ */
+.loader {
+  display: none;
+}
+
+[data-loading] .loader {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-content: center;
+  grid-auto-flow: column;
+  gap: 0.375rem;
+  background-color: var(--raw-background);
+}
+
+/* Lifts like a blind, the way a new theme comes down. */
+[data-loading='done'] .loader {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path var(--duration-scene) var(--ease-standard);
+}
+
+.loader-key {
+  --travel: 5px;
+  width: clamp(2.75rem, 12vw, 4.25rem);
+  height: calc(clamp(2.75rem, 12vw, 4.25rem) + var(--travel));
+  border: 1px solid var(--raw-border-strong);
+  border-radius: var(--radius-control);
+  background-color: var(--raw-pressed);
+}
+
+.loader-cap,
+.loader-cap::after {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--raw-border-strong);
+  border-radius: var(--radius-control);
+}
+
+.loader-cap {
+  position: relative;
+  height: calc(100% - var(--travel) + 2px);
+  margin: -1px;
+  background-color: var(--raw-surface-raised);
+  color: var(--raw-text-primary);
+  font: 600 1.5rem / 1 var(--font-sans);
+}
+
+/* The lime side of the key. It fades in over the plain one, which is lighter work than changing a colour. */
+.loader-cap::after {
+  content: attr(data-letter);
+  position: absolute;
+  inset: -1px;
+  border-color: var(--raw-accent-text);
+  background-color: var(--raw-accent);
+  color: var(--raw-on-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Typed once, letter by letter. If loading takes longer, the keys keep dipping until it is done. */
+  .loader-cap {
+    animation:
+      loader-press var(--duration-feedback) var(--ease-standard) calc(100ms + var(--order) * 90ms),
+      loader-wait 1.6s var(--ease-standard) calc(1s + var(--order) * 90ms) infinite;
+  }
+
+  .loader-cap::after {
+    animation: loader-light var(--duration-feedback) var(--ease-standard) calc(100ms + var(--order) * 90ms) backwards;
+  }
+}
+
+@keyframes loader-press {
+  50% {
+    transform: translateY(var(--travel));
+  }
+}
+
+@keyframes loader-light {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes loader-wait {
+  10% {
+    transform: translateY(var(--travel));
+  }
+  20%,
+  100% {
+    transform: none;
+  }
+}

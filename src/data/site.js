@@ -72,6 +72,8 @@ export const about = {
   // The large line above the section. The second part is marked in lime.
   intro: 'This is me, away from',
   introMark: 'the keyboard.',
+  // Stands in curly braces beside the photo card, on wide windows.
+  braces: 'still learning',
   photoName: 'Wayne Austria',
   photoAlt: 'A black and white photo of Wayne at a table, looking off to the right.',
   title: 'About',

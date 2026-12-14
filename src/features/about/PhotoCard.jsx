@@ -17,8 +17,9 @@ const sources = (type) => [360, 627].map((width) => `${file(width, type)} ${widt
 const SIZES = '(width >= 48rem) 352px, 72vw'
 
 /*
- * A photo print that travels with the visitor from the intro to its place beside the About text.
- * On the way it crosses the page, turns over once and straightens. It scrolls back the same way.
+ * A photo print that moves with the scroll, and back the same way.
+ * Wide windows: it travels from the intro to its place beside the About text, crosses the page and turns over once.
+ * Phones: it waits in the middle of the window with its lime side up, and is flipped over like a playing card.
  */
 export default function PhotoCard() {
   const pathRef = useRef(null)
@@ -27,15 +28,15 @@ export default function PhotoCard() {
   // On wide windows the card keeps its height in the window while the page moves past it.
   const { scrollYProgress } = useScroll({
     target: pathRef,
-    offset: isWide ? ['start 54%', 'end 64%'] : ['start 62%', 'end 44%'],
+    offset: isWide ? ['start 54%', 'end 64%'] : ['start 72%', 'end 54%'],
   })
 
   // The mouse wheel moves in steps. Everything but the height glides after it, so the turn stays even.
   const glide = useSpring(scrollYProgress, spring.card)
 
   const above = useTransform(scrollYProgress, (value) => 1 - value)
-  // It crosses while neither text is beside it.
-  const aside = useTransform(glide, (value) => 1 - between(value, 0.24, 0.6))
+  // It crosses while nothing is beside it: after the intro has left, and before the note in braces arrives.
+  const aside = useTransform(glide, (value) => 1 - between(value, 0.16, 0.4))
   const turn = useTransform(glide, (value) => between(value, 0.04, 0.97) * -360)
   const tilt = useTransform(glide, (value) => (1 - between(value, 0.2, 1)) * 5)
   const size = useTransform(glide, (value) => 1.12 - between(value, 0.2, 1) * 0.12)
@@ -43,12 +44,24 @@ export default function PhotoCard() {
   const place = useMotionTemplate`translate(calc(var(--across) * ${aside}), calc(var(--travel) * -1 * ${above})) rotate(${tilt}deg) scale(${size})`
   const turned = useMotionTemplate`perspective(1400px) rotateY(${turn}deg)`
 
+  // The flip on phones. It lifts towards the visitor, tips back halfway, and lands straight.
+  const lift = useTransform(glide, (value) => Math.sin(between(value, 0.1, 0.9) * Math.PI))
+  const flipTilt = useTransform(glide, (value) => (1 - between(value, 0.1, 0.95)) * -9)
+  const flipSize = useTransform([glide, lift], ([value, up]) => 0.84 + between(value, 0.1, 0.9) * 0.16 + up * 0.1)
+  const flipTurn = useTransform(glide, (value) => (1 - between(value, 0.1, 0.9)) * 180)
+  const flipLean = useTransform(lift, (value) => value * 24)
+  const flipPlace = useMotionTemplate`rotate(${flipTilt}deg) scale(${flipSize})`
+  const flipped = useMotionTemplate`perspective(900px) rotateX(${flipLean}deg) rotateY(${flipTurn}deg)`
+
   return (
-    <div className="relative h-(--card-height) w-(--card-width)">
+    <>
       {/* The path of the card's middle, from where it starts to where it stops. */}
-      <span ref={pathRef} aria-hidden="true" className="absolute bottom-1/2 left-0 h-(--travel) w-px" />
-      <m.div style={moves ? { transform: place } : undefined} className="photo-card relative z-1 size-full">
-        <m.div style={moves ? { transform: turned } : undefined} className="photo-card-turn relative size-full">
+      <span ref={pathRef} aria-hidden="true" className="photo-path absolute left-0 w-px" />
+      <m.div
+        style={moves ? { transform: isWide ? place : flipPlace } : undefined}
+        className="photo-card relative z-1 h-(--card-height) w-full"
+      >
+        <m.div style={moves ? { transform: isWide ? turned : flipped } : undefined} className="photo-card-turn relative size-full">
           <div className="photo-card-side flex h-full flex-col rounded-frame border border-border-strong bg-surface-raised p-2.5">
             <picture>
               <source type="image/avif" srcSet={sources('avif')} sizes={SIZES} />
@@ -74,6 +87,6 @@ export default function PhotoCard() {
           </div>
         </m.div>
       </m.div>
-    </div>
+    </>
   )
 }

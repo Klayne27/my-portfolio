@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phases A to G2 and R are done. The site is live on Vercel. L1 (new hero, logo strip, tools on phones) is built and verified, waiting for Wayne's review. G3 is done and checked on the live site.
+**Current stage:** Phases A to G2 and R are done. The site is live on Vercel. L1 (new hero, logo strip, tools on phones) is built and verified, waiting for Wayne's review. G3 is done and checked on the live site. L2 (loading screen, code background, photo card) is built and verified, also waiting for his review.
 
 Sections 4 to 9 describe the current site.
 
@@ -94,6 +94,9 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D57 | On phones the tools section shows one project at a time, as a checklist of all 13 tools | Wayne found the long text list hard to read. The table stays on larger screens | Built, waiting for Wayne's review |
 | D58 | The logo shapes come from simpleicons.org (CC0), copied into `public/logos.svg`. No package is added | One small file, and nothing added to the JavaScript | Built, waiting for Wayne's review |
 | D59 | Vercel hosts the site, using the settings in `vercel.json`. `cleanUrls` lets `/work/klayne` open `work/klayne.html`. `netlify.toml` is deleted | Wayne deployed it there | Approved |
+| D60 | A loading screen shows once per visit: the name typed on five small keys. It ends when the name is typed and the page and its fonts are ready, and after 6 seconds at the latest. An exception to the rule against loading screens | Asked for by Wayne | Approved. The look waits for his review |
+| D61 | Faint skeleton lines of code lie behind the home page, and the ones near the mouse light up. Only the lines change colour, so there is no glow. The soft edge of the lit area is the one gradient | Wayne's idea | Approved. The look waits for his review |
+| D62 | On phones the photo card stays in the middle of the window, lime side up, and is flipped over once to show the photo. On wide windows "{ still learning }" stands in the half the card leaves empty | Wayne found the phone version weak and the wide one empty, and left both to Claude | Built, waiting for Wayne's review |
 
 ## 2. Open questions
 
@@ -288,6 +291,14 @@ Copy was approved in B1. The final words live in `src/data/`, so if this file di
 
 "Wayne Austria" on the left. Work, About, Contact and the theme switch on the right. The header stays at the top and its bottom divider is the scroll progress bar. On project pages the header also shows the project name and a "Close" link, which returns to that project on the ring. On mobile the name and switch stay visible and a menu button opens the three links at full width. The footer is one line: name, year, GitHub.
 
+### Loading screen
+
+Five small keys in the middle of the window, typed from W to E as they turn lime. Then the screen lifts like a blind. It shows on the first page of a visit, whichever page that is. On a fast connection that takes about a second. If loading takes longer, the keys keep dipping. With reduced motion the keys stand still, and it ends as soon as the page is ready. The markup and script are in `index.html`, the styles in `loader.css`.
+
+### Code background
+
+Only on the home page. Rows of flat bars, like code seen from far away, that scroll with the page. With a mouse, the bars within about 230px of the pointer light up, dimmer over muted text so it stays readable. Phones see the faint bars only. Colours: `--raw-line` and `--raw-line-lit`.
+
 ### Hero
 
 "Hi, I'm", then five large keys: W, A, Y, N, E. One key is always down, in lime, and chooses the line under the keys. Each line starts with its own letter. The words are in `nameKeys` in `site.js`.
@@ -348,8 +359,10 @@ Heading: "All projects". Six curved screens stand on a ring in the middle of the
 
 Both share one photo card, and sit right under the hero.
 
-- **Intro:** "This is me, away from **the keyboard.**" in hero size, with the card beside it, tilted 5 degrees. It fills the window from tablet up. On phones the card is under the line.
-- **On the way:** the card keeps its height in the window while the page moves past. It crosses to the left, turns over once (its back is lime with the W from the icon) and straightens. The turn takes almost the whole trip, and everything but the height glides after the scroll, so wheel steps never show (`spring.card`). It never covers any text.
+- **Intro:** "This is me, away from **the keyboard.**" in hero size, with the card beside it, tilted 5 degrees. It fills the window from tablet up. On phones the card is under the line, lime side up.
+- **On the way, from tablet up:** the card keeps its height in the window while the page moves past. It crosses to the left, turns over once (its back is lime with the W from the icon) and straightens. The turn takes almost the whole trip, and everything but the height glides after the scroll, so wheel steps never show (`spring.card`). It never covers any text.
+- **The note in braces:** "{ still learning }" passes on the right while the card is on the left. The braces close around the words while scrolling. It is left out on phones and with reduced motion.
+- **On phones:** the card stays in the middle of the window for 80% of a window height. It lifts, tips back, turns over once to show the photo, and lands straight.
 - **About:** the card stops in columns 1 to 4, with the text in columns 6 to 11. Wayne looks to the right, so he faces the words. On phones the card stops above the text.
 - Reduced motion: the card simply lies beside the text.
 - The card is a photo print: a 10px edge, a thin line, and his name under the photo. No shadow.
@@ -406,7 +419,10 @@ The same four parts for every project:
 | Tooltips | Theme switch and the squares in the tools table | Not needed to understand anything | No movement |
 | Project ring | Turns as the page scrolls. Leans up to 5 degrees towards the pointer, and the front screen grows by 2.5% | Same, and it can be swiped. No lean | A plain list |
 | Project name | Lights up from left to right as its screen arrives | Same | Always lit |
-| Photo card | Travels from the intro to the About text while scrolling, and turns over once | Same, over a shorter distance | Lies still beside the text |
+| Photo card | Travels from the intro to the About text while scrolling, and turns over once | Stays in the middle and is flipped over once, from its lime side to the photo | Lies still beside the text |
+| Note in braces | The braces close around the words while scrolling | Left out on phones | Left out |
+| Loading screen | The name is typed once, then the screen lifts in 420ms | Same | Still keys, no lift |
+| Code background | Bars near the pointer light up and trail it a little | Faint bars only | Lights up without trailing |
 | Featured screen | Rises into place while scrolling. Its three names choose the screen | Tap a name | No rise |
 | Name keys | The pressed key drops and turns lime, and its line fades in over 240ms. The keys dip once when the page opens | Tap | No dip, 100ms fade |
 | Logo strip | Moves slowly. Hold, drag or pause it | Drag sideways | A list that lies still |
@@ -483,7 +499,7 @@ public/
 src/
   main.jsx
   App.jsx
-  styles/       index.css, tokens.css, base.css, transitions.css, gallery.css, carousel.css, meet.css, effects.css, keys.css
+  styles/       index.css, tokens.css, base.css, transitions.css, gallery.css, carousel.css, meet.css, effects.css, keys.css, loader.css
   data/         projects.js, tools.js, links.js, site.js (section copy), pages.js (titles, descriptions, live address), stories.js (drafts)
   context/      ThemeProvider.jsx, themeContext.js
   hooks/        useTheme.js, useMediaQuery.js, usePageMeta.js
@@ -493,10 +509,11 @@ src/
     ui/         ThemeSwitch, TextLink, Button, ProjectMat, Screenshot, Swap, CopyButton
   features/
     hero/       NameKeys. Hero, HeroSentence and HeroPreview are switched off
+    backdrop/   CodeLines (loaded separately)
     logos/      LogoStrip, MovingLogos (loaded separately), Logos
     tools/      ToolsTable, ToolsPicker (phones)
     contact/
-    about/      About, PhotoCard
+    about/      About, PhotoCard (loaded separately)
     featured/   FeaturedProject
     projects/   Projects, ProjectRing, RingScreens (loaded separately), ProjectText, ProjectList
     project/    ProjectGallery, ProjectIntro, ProjectFacts, NextProject
@@ -522,6 +539,7 @@ App
     Header (ThemeSwitch, ScrollProgress)
     Pages, with the crossfade from the browser's View Transitions
       HomePage
+        CodeLines
         NameKeys
         LogoStrip > MovingLogos > Logos
         About > PhotoCard
@@ -683,6 +701,7 @@ Asked for by Wayne before launch. Built after G2 and before G3. The order keeps 
 ### Phase L: After launch
 
 - [x] **L1. New hero, logo strip and tools on phones.** Asked for by Wayne. *Needs: the live site.* Accept: Wayne approves the new words and the strip.
+- [x] **L2. Loading screen, code background and photo card.** Asked for by Wayne. *Needs: L1.* Accept: Wayne approves the look of all three.
 
 ### Phase H: Optional
 
@@ -749,3 +768,4 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-14 | G3, deploy, part 2 | The site is on Vercel, where project pages opened directly gave a 404, and there was no sitemap or preview image. Added `vercel.json` and the live address. In the build, all seven pages have full canonical and share image addresses, every image exists, and the sitemap lists all seven. On a local server with clean addresses, all seven open directly and an unknown address gives a 404. Not deployed yet, so the live site still has the faults, and the headers are untested |
 | 2026-12-14 | G3, deploy, part 3 | `netlify.toml` and the Netlify part of `build/pageFiles.js` are gone. The home page has a new share image with the name keys, and matching alt text. Lint and build pass, and the built home page points to the new image |
 | 2026-12-14 | G3, deploy, part 4 | Checked on `https://wayneaustria.vercel.app`. All seven pages open directly, on reload and by clicking. Unknown addresses give a 404. The sitemap, preview images, cache and security headers are right. No broken pictures, no script errors, and axe finds nothing at 360 and 1280px in the light theme. All 11 links to other sites respond. Lighthouse mobile, median of five: home 99, Klayne 99, Chassets 99, B2B Billiards 99, Ourverse 100, bar exam planner 100, Albion 99. Accessibility, best practices and SEO are 100 on all seven, and layout shift is 0 |
+| 2026-12-14 | L2, loading screen, code background and photo card | Tested in Chrome: 89 new checks and the 327 from L1 pass. They cover nine window sizes from 320 to 1920px, slow and failed loading, reduced motion and both themes. The card covers no text on its way, links to About land in the right place, the lit bars lie exactly on the faint ones, and axe finds nothing. Lighthouse mobile on this computer, which was running slowly: 89 for the home page, against 92 for the version before. The difference is the loading screen; the background and the card cost nothing. Measure again on the live site. First-load JavaScript is 149.5 kB compressed of 150 kB, because the photo card now loads separately |

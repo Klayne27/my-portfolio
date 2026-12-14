@@ -35,6 +35,10 @@
   --raw-tooltip: #efefe8;
   --raw-on-tooltip: #141513;
   --raw-frame: #3a3d35;
+
+  /* Lines of code behind the home page, and the ones near the pointer. */
+  --raw-line: #1b1c19;
+  --raw-line-lit: #42511f;
 }
 
 [data-theme='light'] {
@@ -66,6 +70,9 @@
   --raw-tooltip: #171814;
   --raw-on-tooltip: #f0f1ec;
   --raw-frame: #171814;
+
+  --raw-line: #e7e9e1;
+  --raw-line-lit: #b8f135;
 }
 
 :root {

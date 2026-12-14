@@ -9,6 +9,7 @@
 @import './meet.css';
 @import './effects.css';
 @import './keys.css';
+@import './loader.css';
 
 /* Where project galleries move sideways. The same conditions are in gallery.css and lib/gallery.js. */
 @custom-variant sideways (@media (width >= 64rem) and (height >= 40rem) and (prefers-reduced-motion: no-preference));
@@ -119,6 +120,8 @@
   --color-tooltip: var(--raw-tooltip);
   --color-on-tooltip: var(--raw-on-tooltip);
   --color-frame: var(--raw-frame);
+  --color-line: var(--raw-line);
+  --color-line-lit: var(--raw-line-lit);
 
   --spacing-gutter: var(--page-gutter);
   --spacing-section: var(--section-space);

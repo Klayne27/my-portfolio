@@ -23,11 +23,66 @@
           theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
         }
         document.documentElement.dataset.theme = theme
+
+        // The loading screen shows once per visit. Without storage it would show every time, so then it never does.
+        try {
+          if (!sessionStorage.getItem('loaded')) document.documentElement.dataset.loading = ''
+          sessionStorage.setItem('loaded', 'yes')
+        } catch {
+          // Nothing to do.
+        }
       })()
     </script>
   </head>
   <body>
+    <!-- The loading screen. Its styles are in src/styles/loader.css. -->
+    <div class="loader" aria-hidden="true">
+      <span class="loader-key"><span class="loader-cap" data-letter="W" style="--order: 0">W</span></span>
+      <span class="loader-key"><span class="loader-cap" data-letter="A" style="--order: 1">A</span></span>
+      <span class="loader-key"><span class="loader-cap" data-letter="Y" style="--order: 2">Y</span></span>
+      <span class="loader-key"><span class="loader-cap" data-letter="N" style="--order: 3">N</span></span>
+      <span class="loader-key"><span class="loader-cap" data-letter="E" style="--order: 4">E</span></span>
+    </div>
     <div id="root"></div>
+    <script>
+      // Ends the loading screen when the name is typed, the page is drawn and its fonts are there.
+      ;(function () {
+        var page = document.documentElement
+        var loader = document.querySelector('.loader')
+        if (!('loading' in page.dataset)) return loader.remove()
+
+        var root = document.getElementById('root')
+        var isStill = matchMedia('(prefers-reduced-motion: reduce)').matches
+        var typed = new Promise(function (resolve) {
+          if (isStill) return resolve()
+          loader.addEventListener('animationend', function (event) {
+            if (event.target.textContent === 'E') resolve()
+          })
+        })
+        var drawn = new Promise(function (resolve) {
+          new MutationObserver(function (_, observer) {
+            if (!root.querySelector('h1')) return
+            observer.disconnect()
+            resolve(document.fonts.ready)
+          }).observe(root, { childList: true, subtree: true })
+        })
+        // Never in the way for long, even if something does not load.
+        var tooLong = new Promise(function (resolve) {
+          setTimeout(resolve, 6000)
+        })
+
+        Promise.race([Promise.all([typed, drawn]), tooLong]).then(function () {
+          page.dataset.loading = 'done'
+          setTimeout(
+            function () {
+              delete page.dataset.loading
+              loader.remove()
+            },
+            isStill ? 0 : 450,
+          )
+        })
+      })()
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
