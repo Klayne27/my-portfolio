@@ -11,7 +11,7 @@ The personal website of Wayne Austria, a self-taught developer who mostly makes 
 - An introduction with my name as five keyboard keys. Each letter shows a short line about me
 - A slow strip of logos of the tools I work with. It can be held, dragged or paused
 - A ring of six curved project screens that turns as you scroll. It also works with buttons, the keyboard and swipes, and becomes a plain list with reduced motion
-- An intro with a photo card. On larger screens it travels down the page as you scroll, turns over, and stops beside the about text. On phones it stays in the middle and flips all the way round
+- An intro with a photo card. On larger screens it travels down the page as you scroll, turns over, and stops beside the about text. On phones it flips all the way round as it scrolls into view
 - A section for Klayne, the biggest project, with three screens to switch between
 - A table of which tools each project uses. On phones, pick a project to see its tools
 - A page for each of the six projects. Scrolling down moves a row of full-height screens sideways, and the story follows below it. On phones, and with reduced motion, the screens are stacked

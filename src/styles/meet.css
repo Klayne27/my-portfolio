@@ -1,7 +1,7 @@
 /*
  * The intro and the About section share one photo card. It lies beside the About text. On wide windows --travel and
- * --across are how far above and to the right of that place it starts. On phones the card stays in the middle of the
- * window for the length of --flip while it turns over. All from CSS, so nothing jumps while the page loads.
+ * --across are how far above and to the right of that place it starts. On phones the card stays in its place and
+ * only turns over. All from CSS, so nothing jumps while the page loads.
  */
 .meet {
   --card-width: min(19rem, 72vw, 52svh);
@@ -29,31 +29,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @media (width < 48rem) {
-    .meet {
-      --flip: 25svh;
-    }
-
-    .photo-place {
-      height: calc(var(--card-height) + var(--flip));
-      margin-inline: auto;
-    }
-
-    .photo-card {
-      position: sticky;
-      top: max(var(--header-height), calc((100svh + var(--header-height) - var(--card-height)) / 2));
-    }
-
-    /* Links to About land where the card has been turned over. */
-    #about {
-      scroll-margin-top: calc(var(--flip) * -1);
-    }
-  }
-
   @media (width >= 48rem) {
     .meet {
-      --intro-height: max(calc(100svh - var(--header-height)), calc(var(--card-height) * 1.2));
-      --intro-gap: 72svh;
+      --intro-height: max(74svh, calc(var(--card-height) * 1.2));
+      --intro-gap: 53svh;
       --travel: calc(var(--intro-height) / 2 + var(--intro-gap) + var(--card-height) / 2);
       --across: calc(min(100vw, var(--container-page)) - 2 * var(--page-gutter) - var(--card-width) - 5vw);
     }
@@ -71,13 +50,19 @@
       display: block;
     }
 
-    /* The braces close around the words while scrolling. The words are always there. */
+    /* The words slide in as the card leaves, so the two never meet. Then the braces close around them. */
     @supports (animation-timeline: view()) {
+      .code-note {
+        animation: enter-note linear both;
+        animation-timeline: view();
+        animation-range: cover 5% cover 70%;
+      }
+
       .code-brace {
         display: inline-block;
         animation: close-brace var(--ease-standard) both;
         animation-timeline: view();
-        animation-range: cover 10% cover 48%;
+        animation-range: cover 36% cover 90%;
       }
     }
   }
@@ -96,6 +81,12 @@
   position: absolute;
   inset: 0;
   transform: rotateY(180deg);
+}
+
+@keyframes enter-note {
+  from {
+    transform: translateX(calc(100% + var(--page-gutter) + 5vw));
+  }
 }
 
 @keyframes close-brace {

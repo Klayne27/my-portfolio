@@ -33,7 +33,7 @@ export default function About() {
           className="mt-12 grid gap-x-6 pb-section outline-none tablet:mt-(--intro-gap,0px) tablet:scroll-mt-12 tablet:grid-cols-12 motion-reduce:pt-10"
         >
           <div className="tablet:col-span-4">
-            <div className="photo-place relative w-(--card-width)">
+            <div className="photo-place relative mx-auto w-(--card-width) tablet:mx-0">
               <Suspense fallback={null}>
                 <PhotoCard />
               </Suspense>

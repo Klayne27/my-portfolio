@@ -54,7 +54,7 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D17 | Oathbreakers is left out of the portfolio | It is not deployed anywhere | Approved |
 | D18 | Timeblocker is left out of the portfolio | Wayne's choice | Approved |
 | D19 | Chassets appears under both "One person" and "Myself", so a project can have more than one `madeFor` value | It was made for Wayne and someone else | Approved |
-| D20 | The "590 hours" note may be shown | Confirmed by Wayne | Approved |
+| D20 | The "950 hours" note may be shown | Confirmed by Wayne | Approved |
 | D21 | Wayne handles all commits, pushes and deployments. Remote: `https://github.com/Klayne27/my-portfolio.git` | Wayne's choice | Approved |
 | D22 | The site links to the live Chassets app and shows demo screenshots | Wayne's choice | Approved |
 | D23 | The Facebook link stays, although its address shows a different name | Wayne's choice | Approved |
@@ -96,7 +96,7 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D59 | Vercel hosts the site, using the settings in `vercel.json`. `cleanUrls` lets `/work/klayne` open `work/klayne.html`. `netlify.toml` is deleted | Wayne deployed it there | Approved |
 | D60 | A loading screen shows once per visit: the name typed on five small keys. It ends when the name is typed and the page and its fonts are ready, and after 6 seconds at the latest. An exception to the rule against loading screens | Asked for by Wayne | Approved. The look waits for his review |
 | D61 | Faint skeleton lines of code lie behind the home page, and the ones near the mouse light up. Only the lines change colour, so there is no glow. The soft edge of the lit area is the one gradient | Wayne's idea | Approved. The look waits for his review |
-| D62 | On phones the photo card stays in the middle of the window and is flipped all the way round, from the photo, past the lime side, and back. On wide windows "{ still learning }" stands in the half the card leaves empty | Wayne found the phone version weak and the wide one empty, and left both to Claude | Built, waiting for Wayne's review |
+| D62 | On phones the photo card flips all the way round once while it scrolls into view. On wide windows "{ still learning }" stands in the half the card leaves empty | Wayne found the phone version weak and the wide one empty, and left both to Claude | Built, waiting for Wayne's review |
 
 ## 2. Open questions
 
@@ -359,10 +359,10 @@ Heading: "All projects". Six curved screens stand on a ring in the middle of the
 
 Both share one photo card, and sit right under the hero.
 
-- **Intro:** "This is me, away from **the keyboard.**" in hero size, with the card beside it, tilted 5 degrees. It fills the window from tablet up. On phones the card is under the line.
+- **Intro:** "This is me, away from **the keyboard.**" in hero size, with the card beside it, tilted 5 degrees. It is about three quarters of a window tall from tablet up. On phones the card is under the line.
 - **On the way, from tablet up:** the card keeps its height in the window while the page moves past. It crosses to the left, turns over once (its back is lime with the W from the icon) and straightens. The turn takes almost the whole trip, and everything but the height glides after the scroll, so wheel steps never show (`spring.card`). It never covers any text.
-- **The note in braces:** "{ still learning }", in heading size, passes on the right while the card is on the left. The braces close around the words while scrolling. It is left out on phones and with reduced motion.
-- **On phones:** the card stays in the middle of the window for a quarter of a window height. The flip starts as soon as the card scrolls into view. It starts with the photo, lifts, tips back, turns all the way round past its lime side, and lands straight.
+- **The note in braces:** "{ still learning }", in hero size, slides in from the right as the card leaves to the left, then the braces close around it. It is left out on phones and with reduced motion.
+- **On phones:** the card keeps its place under the line and flips all the way round once while it scrolls into view. It lands straight when it reaches the middle of the window.
 - **About:** the card stops in columns 1 to 4, with the text in columns 6 to 11. Wayne looks to the right, so he faces the words. On phones the card stops above the text.
 - Reduced motion: the card simply lies beside the text.
 - The card is a photo print: a 10px edge, a thin line, and his name under the photo. No shadow.
@@ -371,7 +371,7 @@ Both share one photo card, and sit right under the hero.
 >
 > Since then I've kept making things for people around me. I like the part where someone actually uses it.
 
-Under the card: "590 hours of focus time logged in my own app."
+Under the card: "950 hours of focus time logged in my own app."
 
 ### Featured project
 
@@ -419,8 +419,8 @@ The same four parts for every project:
 | Tooltips | Theme switch and the squares in the tools table | Not needed to understand anything | No movement |
 | Project ring | Turns as the page scrolls. Leans up to 5 degrees towards the pointer, and the front screen grows by 2.5% | Same, and it can be swiped. No lean | A plain list |
 | Project name | Lights up from left to right as its screen arrives | Same | Always lit |
-| Photo card | Travels from the intro to the About text while scrolling, and turns over once | Stays in the middle and is flipped all the way round once | Lies still beside the text |
-| Note in braces | The braces close around the words while scrolling | Left out on phones | Left out |
+| Photo card | Travels from the intro to the About text while scrolling, and turns over once | Flips all the way round once while it scrolls into view | Lies still beside the text |
+| Note in braces | The words slide in as the card leaves, then the braces close around them | Left out on phones | Left out |
 | Loading screen | The name is typed once, then the keys fade and the site fades in over 850ms | Same | Still keys, no fade |
 | Code background | Bars near the pointer light up and trail it a little | Faint bars only | Lights up without trailing |
 | Featured screen | Rises into place while scrolling. Its three names choose the screen | Tap a name | No rise |
@@ -771,3 +771,4 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-14 | L2, loading screen, code background and photo card | Tested in Chrome: 89 new checks and the 327 from L1 pass. They cover nine window sizes from 320 to 1920px, slow and failed loading, reduced motion and both themes. The card covers no text on its way, links to About land in the right place, the lit bars lie exactly on the faint ones, and axe finds nothing. Lighthouse mobile on this computer, which was running slowly: 89 for the home page, against 92 for the version before. The difference is the loading screen; the background and the card cost nothing. Measure again on the live site. First-load JavaScript is 149.5 kB compressed of 150 kB, because the photo card now loads separately |
 | 2026-12-14 | L2, adjustments | Asked for by Wayne. The loading screen types slower and pauses on the full name: about two seconds in all, up from a little over one. On phones the photo card now starts with the photo and turns all the way round. The 89 L2 checks were run again: 88 pass, and the other one was the old 2.5 second limit for the loading screen, on the test browser's first page. Lighthouse still has to be measured on the live site |
 | 2026-12-14 | L2, adjustments 2 | Asked for by Wayne. The loading screen now fades into the site. On wide windows the card's path, timing and space are back to what they were before L2, and the note in braces is the only addition, in heading size so it fits. On phones the card holds still for 25% of a window height instead of 80%, and flips as soon as it scrolls into view. 94 checks for L2 and 327 for L1 pass. With slow scrolling the card covers no text. With fast wheel scrolling it can pass over the note for a moment, because it glides after the scroll. Lighthouse still has to be measured on the live site |
+| 2026-12-14 | L2, adjustments 3 | Asked for by Wayne: a shorter photo card section. On a 1280 x 720 window it went from 2.9 to 2.1 windows tall, and on a 390 x 780 phone from 2.4 to 1.6. The card follows the scroll more closely. Wayne's own size and height for the note in braces are kept. The 94 checks for L2 pass, and the 327 for L1 passed just before the last change to the height. With fast wheel scrolling the card can still pass over the note for about a third of a second. Lighthouse still has to be measured on the live site |

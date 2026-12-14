@@ -19,7 +19,7 @@ const SIZES = '(width >= 48rem) 352px, 72vw'
 /*
  * A photo print that moves with the scroll, and back the same way.
  * Wide windows: it travels from the intro to its place beside the About text, crosses the page and turns over once.
- * Phones: it stays in the middle of the window, photo first, and is flipped all the way round like a playing card.
+ * Phones: it is flipped all the way round, like a playing card, while it scrolls into view.
  */
 export default function PhotoCard() {
   const pathRef = useRef(null)
@@ -28,7 +28,7 @@ export default function PhotoCard() {
   // On wide windows the card keeps its height in the window while the page moves past it.
   const { scrollYProgress } = useScroll({
     target: pathRef,
-    offset: isWide ? ['start 54%', 'end 64%'] : ['start 92%', 'end 54%'],
+    offset: isWide ? ['start 54%', 'end 64%'] : ['start 96%', 'end 48%'],
   })
 
   // The mouse wheel moves in steps. Everything but the height glides after it, so the turn stays even.
@@ -36,10 +36,10 @@ export default function PhotoCard() {
 
   const above = useTransform(scrollYProgress, (value) => 1 - value)
   // It crosses while neither text is beside it.
-  const aside = useTransform(glide, (value) => 1 - between(value, 0.24, 0.6))
-  const turn = useTransform(glide, (value) => between(value, 0.04, 0.97) * -360)
-  const tilt = useTransform(glide, (value) => (1 - between(value, 0.2, 1)) * 5)
-  const size = useTransform(glide, (value) => 1.12 - between(value, 0.2, 1) * 0.12)
+  const aside = useTransform(glide, (value) => 1 - between(value, 0.32, 0.54))
+  const turn = useTransform(glide, (value) => between(value, 0.1, 0.74) * -360)
+  const tilt = useTransform(glide, (value) => (1 - between(value, 0.2, 0.8)) * 5)
+  const size = useTransform(glide, (value) => 1.12 - between(value, 0.2, 0.8) * 0.12)
 
   const place = useMotionTemplate`translate(calc(var(--across) * ${aside}), calc(var(--travel) * -1 * ${above})) rotate(${tilt}deg) scale(${size})`
   const turned = useMotionTemplate`perspective(1400px) rotateY(${turn}deg)`

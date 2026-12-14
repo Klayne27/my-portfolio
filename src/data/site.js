@@ -81,7 +81,7 @@ export const about = {
     'I taught myself to code by building things I wanted to use. In June 2025 I started Klayne, a place to study with friends online. I worked on it every day, stopped for five months, then came back and saw how much I had learned.',
     'Since then I’ve kept making things for people around me. I like the part where someone actually uses it.',
   ],
-  note: '590 hours of focus time logged in my own app.',
+  note: '950 hours of focus time logged in my own app.',
 }
 
 export const toolsSection = {
