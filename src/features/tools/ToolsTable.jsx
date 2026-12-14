@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import TextLink from '../../components/ui/TextLink.jsx'
-import { explorerPath, projects } from '../../data/projects.js'
+import { projects } from '../../data/projects.js'
 import { toolsSection } from '../../data/site.js'
 import { tools } from '../../data/tools.js'
 
@@ -66,7 +66,7 @@ export default function ToolsTable() {
                     )}`}
                   >
                     <TextLink
-                      to={explorerPath(project.slug)}
+                      to={project.links.story}
                       onFocus={() => setMarked({ project })}
                       onBlur={clear}
                       data-cursor="open"

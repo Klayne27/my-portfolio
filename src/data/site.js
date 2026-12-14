@@ -17,48 +17,22 @@ export const demoNote = 'Shown with demo data'
 // Shown beside the mouse cursor. Each element picks one with data-cursor.
 export const cursorLabels = {
   next: 'Next',
-  peek: 'Peek',
+  view: 'View project',
   open: 'Open',
   copy: 'Copy',
 }
 
 export const themeTips = { dark: 'Switch to light', light: 'Switch to dark' }
 
-export const selectedWork = {
-  title: 'Selected work',
-  klayne: {
-    // `view` is the screen it shows, from projects.js.
-    scenes: [
-      { id: 'study', view: 'live-sessions', title: 'Study together', text: 'Start a timer and see who else is at it.' },
-      { id: 'talk', view: 'group-chat', title: 'Talk', text: 'Posts, group chats, and a room for everyone.' },
-      { id: 'level-up', view: 'wardrobe', title: 'Level up', text: 'Hours turn into levels, badges and new looks.' },
-    ],
-    storyLink: 'Read the story',
-    liveLink: 'Visit Klayne',
-  },
-  b2b: {
-    label: 'Concept for a real hall in Caloocan',
-    text: 'Book a table in a few taps. On the other side, the owner sees the whole day on one screen.',
-    storyLink: 'Read the story',
-  },
-  chassets: {
-    text: 'Every peso in, every peso out, and a warning before the budget runs out.',
-    explorerLink: 'Open in the explorer',
-  },
+export const projectsSection = {
+  title: 'Projects',
+  link: 'See the project',
+  previous: 'Previous',
+  next: 'Next',
 }
 
-export const explorer = {
-  title: 'Everything I’ve made, by who it’s for',
-  filterLabel: 'Made for',
-  viewsLabel: 'Screens',
-  stateLabel: 'State',
-  toolsLabel: 'Tools',
-  storyLink: 'Read the story',
-  liveLink: 'Visit the site',
-  codeLink: 'See the code',
-  failed: 'This part didn’t load.',
-  reload: 'Reload the page',
-}
+// Shown next to the name, so nobody takes these for finished work for a client.
+export const conceptLabels = { 'b2b-billiards': 'Concept for a real hall in Caloocan' }
 
 export const about = {
   title: 'About',
@@ -103,7 +77,7 @@ export const projectPage = {
   toolsLabel: 'Tools',
   galleryLabel: 'Screens',
   next: 'Next project',
-  // Shown under the name in the opening panel. Projects without one show only the summary.
+  // Shown under the name, on the home page and in the opening panel.
   leads: {
     klayne: 'It started as a Twitter clone. It became a place to study together.',
     'b2b-billiards': 'Book a table from your phone, and find it free when you get there.',

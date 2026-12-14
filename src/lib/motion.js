@@ -12,5 +12,6 @@ export const duration = {
 // For things that follow the visitor's hand.
 export const spring = {
   scroll: { stiffness: 700, damping: 53, restDelta: 0.001 },
+  lean: { stiffness: 120, damping: 22 },
   cursor: { stiffness: 700, damping: 45, mass: 0.6 },
 }

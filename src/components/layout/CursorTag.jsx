@@ -6,7 +6,7 @@ import { spring } from '../../lib/motion.js'
 // Below and to the right of the pointer, so the real cursor stays clear.
 const OFFSET = { x: 14, y: 18 }
 // Room for the longest label at the edges of the window.
-const LABEL = { width: 64, height: 28 }
+const LABEL = { width: 112, height: 28 }
 
 const PLAIN_TEXT = 'p, h1, h2, h3, li, dt, dd, th, figcaption'
 

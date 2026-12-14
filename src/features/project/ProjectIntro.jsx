@@ -1,13 +1,10 @@
 import TextLink from '../../components/ui/TextLink.jsx'
-import { projectPage, selectedWork } from '../../data/site.js'
-
-// Shown above the name, so nobody takes these for finished work for a client.
-const labels = { 'b2b-billiards': selectedWork.b2b.label }
+import { conceptLabels, projectPage } from '../../data/site.js'
 
 /* The opening panel: the first thing in the row. */
 export default function ProjectIntro({ project }) {
   const { slug, name, year, summary, links } = project
-  const label = labels[slug]
+  const label = conceptLabels[slug]
 
   return (
     <header>

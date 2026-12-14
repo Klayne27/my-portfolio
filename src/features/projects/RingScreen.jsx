@@ -1,0 +1,75 @@
+import { memo } from 'react'
+import { Link } from 'react-router-dom'
+import { STRIP_ANGLE, STRIPS } from '../../lib/carousel.js'
+
+const strips = Array.from({ length: STRIPS }, (_, index) => index)
+
+// Where pictures go on a screen, as parts of its width. Screens are 16 wide and 10 high.
+const PHONE = { width: 0.256, gap: 0.052, top: 0.036 }
+const DESKTOP = { width: 0.93, left: 0.035, top: 0.0219 }
+
+const imageSet = (path, sizes) =>
+  `image-set(${sizes
+    .flatMap(([size, density]) => ['avif', 'webp'].map((type) => `url("${path}-${size}.${type}") type("image/${type}") ${density}x`))
+    .join(', ')})`
+
+/* Desktop projects show their first picture, and phone projects show three side by side. */
+function getPictures({ slug, views }) {
+  const isPhone = views[0].device === 'phone'
+  const shown = isPhone ? views.slice(0, 3) : views.slice(0, 1)
+  const left = (index) =>
+    isPhone ? 0.5 - (PHONE.width * shown.length + PHONE.gap * (shown.length - 1)) / 2 + index * (PHONE.width + PHONE.gap) : DESKTOP.left
+
+  return shown.map(({ id }, index) => ({
+    image: imageSet(`/projects/${slug}/${id}`, isPhone ? [[390, 1], [780, 3]] : [[800, 1], [1600, 2]]),
+    left: left(index),
+    ...(isPhone ? { width: PHONE.width, top: PHONE.top } : { width: DESKTOP.width, top: DESKTOP.top }),
+  }))
+}
+
+/* Kept apart and remembered, so turning the ring never redraws the strips. */
+const Strips = memo(function Strips({ project, hasPictures }) {
+  const pictures = hasPictures ? getPictures(project) : []
+  const each = (write) => pictures.map(write).join(', ')
+
+  return strips.map((index) => (
+    <span
+      key={index}
+      className="carousel-strip"
+      style={{
+        '--strip-turn': `${(index - (STRIPS - 1) / 2) * STRIP_ANGLE}deg`,
+        backgroundImage: each(({ image }) => image),
+        backgroundSize: each(({ width }) => `calc(var(--screen-width) * ${width}) auto`),
+        backgroundPosition: each(
+          ({ left, top }) => `calc(var(--screen-width) * ${left} - var(--strip) * ${index}) calc(var(--screen-width) * ${top})`,
+        ),
+      }}
+    />
+  ))
+})
+
+/*
+ * One project on the ring. It repeats the link beside the project's name for people who use a mouse or touch,
+ * so keyboards and screen readers skip it.
+ */
+export default function RingScreen({ project, angle, isFront, hasPictures, onClick }) {
+  return (
+    <Link
+      to={project.links.story}
+      viewTransition
+      tabIndex={-1}
+      draggable={false}
+      onClick={onClick}
+      data-front={isFront}
+      data-cursor={isFront ? 'view' : undefined}
+      className="carousel-screen"
+      style={{
+        '--angle': `${angle}deg`,
+        '--project-mat': project.mat.background,
+        '--project-line': project.mat.line ?? 'var(--raw-frame)',
+      }}
+    >
+      <Strips project={project} hasPictures={hasPictures} />
+    </Link>
+  )
+}

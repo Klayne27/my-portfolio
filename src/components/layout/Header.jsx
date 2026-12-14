@@ -60,7 +60,7 @@ export default function Header() {
 
         <div className="flex items-center gap-2 tablet:gap-8">
           {slug && (
-            <TextLink to="/#work" aria-label={projectPage.closeLabel} className="py-2.5">
+            <TextLink to={`/#project-${slug}`} aria-label={projectPage.closeLabel} className="py-2.5">
               {projectPage.close}
             </TextLink>
           )}

@@ -28,18 +28,18 @@ export const projectPages = {
       'It started as a Twitter clone and became a place to study together. Why I built it, the hardest part, and what I’d change.',
     image: { src: '/share/klayne.jpg', alt: 'Klayne, with a list of five people studying at the same time.' },
   },
-  'b2b-billiards': {
-    path: '/work/b2b-billiards',
-    title: `B2B Billiards | ${siteName}`,
-    description:
-      'An unfinished demo for a real hall in Caloocan. Book a table from your phone, and see how two people are stopped from booking the same one.',
-    image: { src: '/share/b2b-billiards.jpg', alt: 'B2B Billiards, with a grid of free and taken hours for each table.' },
-  },
   chassets: {
     path: '/work/chassets',
     title: `Chassets | ${siteName}`,
     description: 'A budget app in Philippine pesos, made for two people. Accounts, budgets, bills and loans in one place.',
     image: { src: '/share/chassets.jpg', alt: 'Chassets, with a dashboard and a list of monthly budgets.' },
+  },
+    'b2b-billiards': {
+    path: '/work/b2b-billiards',
+    title: `B2B Billiards | ${siteName}`,
+    description:
+      'An unfinished demo for a real hall in Caloocan. Book a table from your phone, and see how two people are stopped from booking the same one.',
+    image: { src: '/share/b2b-billiards.jpg', alt: 'B2B Billiards, with a grid of free and taken hours for each table.' },
   },
   ourverse: {
     path: '/work/ourverse',

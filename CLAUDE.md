@@ -36,14 +36,14 @@ Never use:
 - Skill bars, percentages or invented numbers.
 - Loading screens, auto-rotating content, or text that stays hidden until an animation runs.
 - Scroll effects outside the motion rules in BLUEPRINT.md section 7. One effect per section.
-- Code, pictures, wording or signature details from the reference site (D44). Follow its layout and behaviour only.
+- Code, pictures, wording or signature details from the reference sites (D44, D48). Follow its layout and behaviour only.
 - Uppercase labels above every heading, or monospace as decoration.
 
 Always:
 - Give each section its own composition. Use type, spacing and borders first.
 - Give every animation a purpose, using the shared durations and easing.
 - Design light mode on purpose. Lime is never text or a thin line on a light background.
-- Keep information available without hover. A project tile may show its name on hover only if keyboard focus and touch screens show it too.
+- Keep information available without hover. Anything the project ring shows by scrolling or hovering must also work by keyboard and touch.
 - Keep the native cursor visible.
 
 ## Writing rules

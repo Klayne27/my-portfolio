@@ -1,9 +1,8 @@
 // Every claim here must be supported by BLUEPRINT.md section 3.
 // Ourverse and the bar exam planner stay anonymous: no names, photos, or links to the real thing.
 
-// Filters for the project explorer, in display order. A project can match more than one.
+// Who a project was made for. A project can match more than one.
 export const audiences = [
-  { id: 'everyone', label: 'Everyone' },
   { id: 'community', label: 'A community' },
   { id: 'person', label: 'One person' },
   { id: 'business', label: 'A business' },
@@ -27,11 +26,6 @@ export const projects = [
     madeFor: ['community'],
     hero: { what: 'a study app', who: 'friends who study online' },
     summary: 'A social app for people who study. Post, chat, and keep each other company while you work.',
-    highlights: [
-      'A focus timer that shows who else is studying right now.',
-      'Posts, group chats, voice messages and a public room.',
-      'Study time earns levels, and levels unlock new looks for your profile.',
-    ],
     tools: [
       'javascript',
       'react',
@@ -94,74 +88,12 @@ export const projects = [
     },
   },
   {
-    slug: 'b2b-billiards',
-    name: 'B2B Billiards',
-    year: '2026',
-    madeFor: ['business'],
-    hero: { what: 'a booking concept', who: 'a real billiards hall' },
-    summary: 'A booking demo for a three-table hall in Caloocan. It isn’t finished, and the hall didn’t hire me or use it.',
-    highlights: [
-      'Pick a table and a time, pay by GCash, and send the receipt. No account needed.',
-      'The owner approves payments and runs the day from a phone.',
-      'Two people can never book the same table for the same hour.',
-    ],
-    tools: [
-      'javascript',
-      'react',
-      'tailwind',
-      'tanstack-query',
-      'node-express',
-      'mongodb',
-      'cloudinary',
-      'framer-motion',
-    ],
-    state: 'Unfinished demo',
-    mat: { background: '#0a0a0c', line: '#449bff' },
-    demoData: true,
-    views: [
-      {
-        id: 'booking',
-        label: 'Booking a table',
-        alt: 'A booking page with a row of dates and a grid of hours for three tables. Some hours are marked as taken.',
-      },
-      {
-        id: 'owner-day',
-        label: 'The owner’s day',
-        alt: 'The owner’s schedule for one day, with bookings drawn as blocks on three tables.',
-        focus: '41%',
-      },
-      {
-        id: 'payment',
-        label: 'Paying',
-        alt: 'A payment step on a phone, with a countdown and the amount to send by GCash.',
-        device: 'phone',
-      },
-      {
-        id: 'approval',
-        label: 'Approving a payment',
-        alt: 'The owner’s payment screen on a phone, showing a demo receipt to check.',
-        device: 'phone',
-      },
-    ],
-    links: {
-      // Online at https://b2bbilliards.netlify.app, but not linked, because it is unfinished.
-      live: null,
-      code: 'https://github.com/Klayne27/b2bbilliards',
-      story: '/work/b2b-billiards',
-    },
-  },
-  {
     slug: 'chassets',
     name: 'Chassets',
     year: '2026',
     madeFor: ['person', 'myself'],
     hero: { what: 'a budget app', who: 'me and someone I know' },
     summary: 'A budget app in Philippine pesos, made for two people. Each has their own profile and PIN.',
-    highlights: [
-      'Cash, debit and credit in one place, with receipts attached.',
-      'It warns you at 80% of a budget, and before a bill is due.',
-      'Loans, repeating bills and a calendar of where the money went.',
-    ],
     tools: [
       'javascript',
       'react',
@@ -209,6 +141,58 @@ export const projects = [
       story: '/work/chassets',
     },
   },
+   {
+    slug: 'b2b-billiards',
+    name: 'B2B Billiards',
+    year: '2026',
+    madeFor: ['business'],
+    hero: { what: 'a booking concept', who: 'a real billiards hall' },
+    summary: 'A booking demo for a three-table hall in Caloocan. It isn’t finished, and the hall didn’t hire me or use it.',
+    tools: [
+      'javascript',
+      'react',
+      'tailwind',
+      'tanstack-query',
+      'node-express',
+      'mongodb',
+      'cloudinary',
+      'framer-motion',
+    ],
+    state: 'Unfinished demo',
+    mat: { background: '#0a0a0c', line: '#449bff' },
+    demoData: true,
+    views: [
+      {
+        id: 'booking',
+        label: 'Booking a table',
+        alt: 'A booking page with a row of dates and a grid of hours for three tables. Some hours are marked as taken.',
+      },
+      {
+        id: 'owner-day',
+        label: 'The owner’s day',
+        alt: 'The owner’s schedule for one day, with bookings drawn as blocks on three tables.',
+        focus: '41%',
+      },
+      {
+        id: 'payment',
+        label: 'Paying',
+        alt: 'A payment step on a phone, with a countdown and the amount to send by GCash.',
+        device: 'phone',
+      },
+      {
+        id: 'approval',
+        label: 'Approving a payment',
+        alt: 'The owner’s payment screen on a phone, showing a demo receipt to check.',
+        device: 'phone',
+      },
+    ],
+    links: {
+      // Online at https://b2bbilliards.netlify.app, but not linked, because it is unfinished.
+      live: null,
+      code: 'https://github.com/Klayne27/b2bbilliards',
+      story: '/work/b2b-billiards',
+    },
+  },
   {
     slug: 'ourverse',
     name: 'Ourverse',
@@ -216,11 +200,6 @@ export const projects = [
     madeFor: ['person'],
     hero: null,
     summary: 'A private app for two people to keep their memories, letters and plans.',
-    highlights: [
-      'A photo booth you can share from two different places.',
-      'Letters arrive sealed, and you can only send one a day.',
-      'An idea joins the bucket list once you both like it.',
-    ],
     tools: [
       'javascript',
       'react',
@@ -265,11 +244,6 @@ export const projects = [
     madeFor: ['person'],
     hero: null,
     summary: 'The Philippine bar exam syllabus as a checklist, made for someone preparing to take it.',
-    highlights: [
-      'Six subjects that open level by level, down to single topics.',
-      'It counts down to the exam and works out how many topics a day it takes to finish.',
-      'Make flashcards for a topic, then review a whole section at once.',
-    ],
     tools: [
       'javascript',
       'react',
@@ -312,11 +286,6 @@ export const projects = [
     madeFor: ['myself'],
     hero: { what: 'a market simulator', who: 'a game I play' },
     summary: 'Real market prices from Albion Online, and a pretend wallet to trade with.',
-    highlights: [
-      'Search thousands of items by city, tier, quality and type.',
-      'Buy and sell without risking anything. You start with ten billion pretend silver.',
-      'Everything you buy lands in an inventory, ready to sell again.',
-    ],
     tools: ['javascript', 'react', 'tailwind', 'tanstack-query', 'redux-toolkit'],
     state: 'Live',
     mat: { background: '#212a55' },
@@ -350,7 +319,3 @@ export const projects = [
 ]
 
 export const getProject = (slug) => projects.find((project) => project.slug === slug)
-
-export const getView = (project, id) => project.views.find((view) => view.id === id)
-
-export const explorerPath = (slug) => `/?project=${slug}#explorer`

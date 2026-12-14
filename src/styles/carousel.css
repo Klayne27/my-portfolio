@@ -1,0 +1,74 @@
+/*
+ * The ring of projects on the home page. A sticky stage stays in view while the ring turns.
+ * Every size comes from --radius, and the section has its full height before any script or picture has loaded.
+ */
+
+/* The same conditions as TURNING in lib/carousel.js. */
+@media (height >= 34rem) and (prefers-reduced-motion: no-preference) {
+  .carousel {
+    --stage-height: calc(100svh - var(--header-height));
+    /* How far to scroll from one project to the next. */
+    --step: 70svh;
+    --radius: min(91vw, calc(var(--stage-height) * 0.88));
+
+    height: calc(var(--stage-height) + var(--step) * (var(--count) - 1));
+  }
+
+  @media (width >= 64rem) {
+    .carousel {
+      --radius: min(52.5vw, calc(var(--stage-height) * 0.88));
+    }
+  }
+}
+
+.carousel-scene {
+  /* Flat, each strip would be this wide. */
+  --strip: calc(2 * var(--radius) * tan(var(--strip-angle) / 2));
+  --screen-width: calc(var(--strip) * var(--strips));
+  --screen-height: calc(var(--screen-width) / 1.6);
+
+  height: var(--screen-height);
+  perspective: calc(var(--radius) * 2.78);
+  /* Sideways swipes turn the ring. Up and down still scrolls the page. */
+  touch-action: pan-y pinch-zoom;
+}
+
+.carousel-ring,
+.carousel-screen {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.carousel-screen {
+  transform: rotateY(var(--angle)) scale(var(--grow, 1));
+  transition: transform var(--duration-change) var(--ease-standard);
+}
+
+.carousel-screen[data-front='true']:hover {
+  --grow: 1.025;
+}
+
+.carousel-strip {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  /* 1px more than needed, so the strips overlap and no seam shows. */
+  width: calc(var(--strip) + 1px);
+  height: 100%;
+  margin-left: calc(var(--strip) / -2);
+  transform: rotateY(var(--strip-turn)) translateZ(var(--radius));
+  background-color: var(--project-mat);
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  border-block: 1px solid var(--project-line);
+}
+
+.carousel-strip:first-child {
+  border-left: 1px solid var(--project-line);
+}
+
+.carousel-strip:last-child {
+  border-right: 1px solid var(--project-line);
+  width: var(--strip);
+}
