@@ -17,10 +17,16 @@
   background-color: var(--raw-background);
 }
 
-/* Lifts like a blind, the way a new theme comes down. */
+/* The keys fade first, then the site fades in behind them. Even at both ends, because the standard curve starts too abruptly for a slow fade. */
 [data-loading='done'] .loader {
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path var(--duration-scene) var(--ease-standard);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 700ms ease-in-out 150ms;
+}
+
+[data-loading='done'] .loader-key {
+  opacity: 0;
+  transition: opacity var(--duration-scene) ease-in-out;
 }
 
 .loader-key {
@@ -63,12 +69,12 @@
   /* Typed once, letter by letter. If loading takes longer, the keys keep dipping until it is done. */
   .loader-cap {
     animation:
-      loader-press var(--duration-feedback) var(--ease-standard) calc(100ms + var(--order) * 90ms),
-      loader-wait 1.6s var(--ease-standard) calc(1s + var(--order) * 90ms) infinite;
+      loader-press var(--duration-change) var(--ease-standard) calc(150ms + var(--order) * 180ms),
+      loader-wait 1.6s var(--ease-standard) calc(1.6s + var(--order) * 180ms) infinite;
   }
 
   .loader-cap::after {
-    animation: loader-light var(--duration-feedback) var(--ease-standard) calc(100ms + var(--order) * 90ms) backwards;
+    animation: loader-light var(--duration-change) var(--ease-standard) calc(150ms + var(--order) * 180ms) backwards;
   }
 }
 

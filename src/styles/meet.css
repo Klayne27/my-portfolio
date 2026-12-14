@@ -31,7 +31,7 @@
 @media (prefers-reduced-motion: no-preference) {
   @media (width < 48rem) {
     .meet {
-      --flip: 80svh;
+      --flip: 25svh;
     }
 
     .photo-place {
@@ -53,8 +53,7 @@
   @media (width >= 48rem) {
     .meet {
       --intro-height: max(calc(100svh - var(--header-height)), calc(var(--card-height) * 1.2));
-      /* Room for the card to cross between the two texts, and for the note in braces. */
-      --intro-gap: 110svh;
+      --intro-gap: 72svh;
       --travel: calc(var(--intro-height) / 2 + var(--intro-gap) + var(--card-height) / 2);
       --across: calc(min(100vw, var(--container-page)) - 2 * var(--page-gutter) - var(--card-width) - 5vw);
     }
@@ -67,7 +66,7 @@
     /* In the half the card has just left. */
     .code-note {
       position: absolute;
-      top: calc(var(--intro-height) + 62svh);
+      top: calc(var(--intro-height) + 18svh);
       right: var(--page-gutter);
       display: block;
     }

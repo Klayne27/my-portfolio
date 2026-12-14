@@ -19,7 +19,7 @@ const SIZES = '(width >= 48rem) 352px, 72vw'
 /*
  * A photo print that moves with the scroll, and back the same way.
  * Wide windows: it travels from the intro to its place beside the About text, crosses the page and turns over once.
- * Phones: it waits in the middle of the window with its lime side up, and is flipped over like a playing card.
+ * Phones: it stays in the middle of the window, photo first, and is flipped all the way round like a playing card.
  */
 export default function PhotoCard() {
   const pathRef = useRef(null)
@@ -28,15 +28,15 @@ export default function PhotoCard() {
   // On wide windows the card keeps its height in the window while the page moves past it.
   const { scrollYProgress } = useScroll({
     target: pathRef,
-    offset: isWide ? ['start 54%', 'end 64%'] : ['start 72%', 'end 54%'],
+    offset: isWide ? ['start 54%', 'end 64%'] : ['start 92%', 'end 54%'],
   })
 
   // The mouse wheel moves in steps. Everything but the height glides after it, so the turn stays even.
   const glide = useSpring(scrollYProgress, spring.card)
 
   const above = useTransform(scrollYProgress, (value) => 1 - value)
-  // It crosses while nothing is beside it: after the intro has left, and before the note in braces arrives.
-  const aside = useTransform(glide, (value) => 1 - between(value, 0.16, 0.4))
+  // It crosses while neither text is beside it.
+  const aside = useTransform(glide, (value) => 1 - between(value, 0.24, 0.6))
   const turn = useTransform(glide, (value) => between(value, 0.04, 0.97) * -360)
   const tilt = useTransform(glide, (value) => (1 - between(value, 0.2, 1)) * 5)
   const size = useTransform(glide, (value) => 1.12 - between(value, 0.2, 1) * 0.12)
@@ -44,14 +44,15 @@ export default function PhotoCard() {
   const place = useMotionTemplate`translate(calc(var(--across) * ${aside}), calc(var(--travel) * -1 * ${above})) rotate(${tilt}deg) scale(${size})`
   const turned = useMotionTemplate`perspective(1400px) rotateY(${turn}deg)`
 
-  // The flip on phones. It lifts towards the visitor, tips back halfway, and lands straight.
-  const lift = useTransform(glide, (value) => Math.sin(between(value, 0.1, 0.9) * Math.PI))
-  const flipTilt = useTransform(glide, (value) => (1 - between(value, 0.1, 0.95)) * -9)
-  const flipSize = useTransform([glide, lift], ([value, up]) => 0.84 + between(value, 0.1, 0.9) * 0.16 + up * 0.1)
-  const flipTurn = useTransform(glide, (value) => (1 - between(value, 0.1, 0.9)) * 180)
-  const flipLean = useTransform(lift, (value) => value * 24)
+  // The flip on phones. It starts as soon as the card scrolls into view.
+  // It lifts towards the visitor, tips back halfway, and lands straight.
+  const lift = useTransform(glide, (value) => Math.sin(between(value, 0, 0.95) * Math.PI))
+  const flipTilt = useTransform(glide, (value) => (1 - between(value, 0, 1)) * -9)
+  const flipSize = useTransform([glide, lift], ([value, up]) => 0.84 + between(value, 0, 0.95) * 0.16 + up * 0.02)
+  const flipTurn = useTransform(glide, (value) => between(value, 0, 0.95) * -360)
+  const flipLean = useTransform(lift, (value) => value * 16)
   const flipPlace = useMotionTemplate`rotate(${flipTilt}deg) scale(${flipSize})`
-  const flipped = useMotionTemplate`perspective(900px) rotateX(${flipLean}deg) rotateY(${flipTurn}deg)`
+  const flipped = useMotionTemplate`perspective(1200px) rotateX(${flipLean}deg) rotateY(${flipTurn}deg)`
 
   return (
     <>

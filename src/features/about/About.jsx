@@ -16,7 +16,7 @@ export default function About() {
         </div>
 
         {/* Beside the photo card while it crosses the page. Only where there is room for it. */}
-        <p className="code-note text-hero whitespace-nowrap">
+        <p className="code-note text-hero whitespace-nowrap ">
           <span aria-hidden="true" style={{ '--from': '-0.35em' }} className="code-brace highlight">
             {'{'}
           </span>{' '}
@@ -30,7 +30,7 @@ export default function About() {
           id="about"
           tabIndex={-1}
           aria-labelledby="about-title"
-          className="mt-[calc(var(--intro-gap,0px)+2rem)] grid gap-x-6 pb-section outline-none tablet:mt-(--intro-gap,0px) tablet:scroll-mt-12 tablet:grid-cols-12 motion-reduce:pt-10"
+          className="mt-12 grid gap-x-6 pb-section outline-none tablet:mt-(--intro-gap,0px) tablet:scroll-mt-12 tablet:grid-cols-12 motion-reduce:pt-10"
         >
           <div className="tablet:col-span-4">
             <div className="photo-place relative w-(--card-width)">

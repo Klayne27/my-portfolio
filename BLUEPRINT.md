@@ -96,7 +96,7 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D59 | Vercel hosts the site, using the settings in `vercel.json`. `cleanUrls` lets `/work/klayne` open `work/klayne.html`. `netlify.toml` is deleted | Wayne deployed it there | Approved |
 | D60 | A loading screen shows once per visit: the name typed on five small keys. It ends when the name is typed and the page and its fonts are ready, and after 6 seconds at the latest. An exception to the rule against loading screens | Asked for by Wayne | Approved. The look waits for his review |
 | D61 | Faint skeleton lines of code lie behind the home page, and the ones near the mouse light up. Only the lines change colour, so there is no glow. The soft edge of the lit area is the one gradient | Wayne's idea | Approved. The look waits for his review |
-| D62 | On phones the photo card stays in the middle of the window, lime side up, and is flipped over once to show the photo. On wide windows "{ still learning }" stands in the half the card leaves empty | Wayne found the phone version weak and the wide one empty, and left both to Claude | Built, waiting for Wayne's review |
+| D62 | On phones the photo card stays in the middle of the window and is flipped all the way round, from the photo, past the lime side, and back. On wide windows "{ still learning }" stands in the half the card leaves empty | Wayne found the phone version weak and the wide one empty, and left both to Claude | Built, waiting for Wayne's review |
 
 ## 2. Open questions
 
@@ -293,7 +293,7 @@ Copy was approved in B1. The final words live in `src/data/`, so if this file di
 
 ### Loading screen
 
-Five small keys in the middle of the window, typed from W to E as they turn lime. Then the screen lifts like a blind. It shows on the first page of a visit, whichever page that is. On a fast connection that takes about a second. If loading takes longer, the keys keep dipping. With reduced motion the keys stand still, and it ends as soon as the page is ready. The markup and script are in `index.html`, the styles in `loader.css`.
+Five small keys in the middle of the window, typed from W to E as they turn lime. Then the keys fade out and the site fades in, in under a second. It shows on the first page of a visit, whichever page that is. On a fast connection that takes about two and a half seconds. If loading takes longer, the keys keep dipping. With reduced motion the keys stand still, and it ends as soon as the page is ready. The markup and script are in `index.html`, the styles in `loader.css`.
 
 ### Code background
 
@@ -359,10 +359,10 @@ Heading: "All projects". Six curved screens stand on a ring in the middle of the
 
 Both share one photo card, and sit right under the hero.
 
-- **Intro:** "This is me, away from **the keyboard.**" in hero size, with the card beside it, tilted 5 degrees. It fills the window from tablet up. On phones the card is under the line, lime side up.
+- **Intro:** "This is me, away from **the keyboard.**" in hero size, with the card beside it, tilted 5 degrees. It fills the window from tablet up. On phones the card is under the line.
 - **On the way, from tablet up:** the card keeps its height in the window while the page moves past. It crosses to the left, turns over once (its back is lime with the W from the icon) and straightens. The turn takes almost the whole trip, and everything but the height glides after the scroll, so wheel steps never show (`spring.card`). It never covers any text.
-- **The note in braces:** "{ still learning }" passes on the right while the card is on the left. The braces close around the words while scrolling. It is left out on phones and with reduced motion.
-- **On phones:** the card stays in the middle of the window for 80% of a window height. It lifts, tips back, turns over once to show the photo, and lands straight.
+- **The note in braces:** "{ still learning }", in heading size, passes on the right while the card is on the left. The braces close around the words while scrolling. It is left out on phones and with reduced motion.
+- **On phones:** the card stays in the middle of the window for a quarter of a window height. The flip starts as soon as the card scrolls into view. It starts with the photo, lifts, tips back, turns all the way round past its lime side, and lands straight.
 - **About:** the card stops in columns 1 to 4, with the text in columns 6 to 11. Wayne looks to the right, so he faces the words. On phones the card stops above the text.
 - Reduced motion: the card simply lies beside the text.
 - The card is a photo print: a 10px edge, a thin line, and his name under the photo. No shadow.
@@ -419,9 +419,9 @@ The same four parts for every project:
 | Tooltips | Theme switch and the squares in the tools table | Not needed to understand anything | No movement |
 | Project ring | Turns as the page scrolls. Leans up to 5 degrees towards the pointer, and the front screen grows by 2.5% | Same, and it can be swiped. No lean | A plain list |
 | Project name | Lights up from left to right as its screen arrives | Same | Always lit |
-| Photo card | Travels from the intro to the About text while scrolling, and turns over once | Stays in the middle and is flipped over once, from its lime side to the photo | Lies still beside the text |
+| Photo card | Travels from the intro to the About text while scrolling, and turns over once | Stays in the middle and is flipped all the way round once | Lies still beside the text |
 | Note in braces | The braces close around the words while scrolling | Left out on phones | Left out |
-| Loading screen | The name is typed once, then the screen lifts in 420ms | Same | Still keys, no lift |
+| Loading screen | The name is typed once, then the keys fade and the site fades in over 850ms | Same | Still keys, no fade |
 | Code background | Bars near the pointer light up and trail it a little | Faint bars only | Lights up without trailing |
 | Featured screen | Rises into place while scrolling. Its three names choose the screen | Tap a name | No rise |
 | Name keys | The pressed key drops and turns lime, and its line fades in over 240ms. The keys dip once when the page opens | Tap | No dip, 100ms fade |
@@ -769,3 +769,5 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-14 | G3, deploy, part 3 | `netlify.toml` and the Netlify part of `build/pageFiles.js` are gone. The home page has a new share image with the name keys, and matching alt text. Lint and build pass, and the built home page points to the new image |
 | 2026-12-14 | G3, deploy, part 4 | Checked on `https://wayneaustria.vercel.app`. All seven pages open directly, on reload and by clicking. Unknown addresses give a 404. The sitemap, preview images, cache and security headers are right. No broken pictures, no script errors, and axe finds nothing at 360 and 1280px in the light theme. All 11 links to other sites respond. Lighthouse mobile, median of five: home 99, Klayne 99, Chassets 99, B2B Billiards 99, Ourverse 100, bar exam planner 100, Albion 99. Accessibility, best practices and SEO are 100 on all seven, and layout shift is 0 |
 | 2026-12-14 | L2, loading screen, code background and photo card | Tested in Chrome: 89 new checks and the 327 from L1 pass. They cover nine window sizes from 320 to 1920px, slow and failed loading, reduced motion and both themes. The card covers no text on its way, links to About land in the right place, the lit bars lie exactly on the faint ones, and axe finds nothing. Lighthouse mobile on this computer, which was running slowly: 89 for the home page, against 92 for the version before. The difference is the loading screen; the background and the card cost nothing. Measure again on the live site. First-load JavaScript is 149.5 kB compressed of 150 kB, because the photo card now loads separately |
+| 2026-12-14 | L2, adjustments | Asked for by Wayne. The loading screen types slower and pauses on the full name: about two seconds in all, up from a little over one. On phones the photo card now starts with the photo and turns all the way round. The 89 L2 checks were run again: 88 pass, and the other one was the old 2.5 second limit for the loading screen, on the test browser's first page. Lighthouse still has to be measured on the live site |
+| 2026-12-14 | L2, adjustments 2 | Asked for by Wayne. The loading screen now fades into the site. On wide windows the card's path, timing and space are back to what they were before L2, and the note in braces is the only addition, in heading size so it fits. On phones the card holds still for 25% of a window height instead of 80%, and flips as soon as it scrolls into view. 94 checks for L2 and 327 for L1 pass. With slow scrolling the card covers no text. With fast wheel scrolling it can pass over the note for a moment, because it glides after the scroll. Lighthouse still has to be measured on the live site |
