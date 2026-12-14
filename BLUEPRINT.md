@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phases A to G and R, and tasks L1, L2 and L4, are done and approved. The site is live on Vercel. L3 (name in the header, colours) and L5 (planner screen, gliding links, QR code) are built and verified, waiting for Wayne's review.
+**Current stage:** Phases A to G and R, and tasks L1, L2 and L4, are done and approved. The site is live on Vercel. L3 (name in the header, colours) and L5 (planner screen, QR code) are built and verified, waiting for Wayne's review.
 
 Sections 4 to 9 describe the current site.
 
@@ -101,7 +101,7 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D64 | The header shows "W." and the full name rises beside it on hover or keyboard focus | Wayne's idea. The link is always read out with the full name, and the footer shows it on phones | Approved |
 | D65 | The featured project has no mat. Its screen sits on a plate like the keys in the hero, with the three names beside it. It opens with the home feed, under "Talk" | Wayne wanted the blue gone and the home feed shown, and left the look to Claude | Approved |
 | D66 | Klayne shows its home feed on the ring, and the ring no longer leans towards the pointer | Wayne's choice | Approved |
-| D67 | Links within a page glide there. Back, reload and opening another page still land at once | Wayne's choice. One small file, `lib/glide.js`, using the browser's own smooth scrolling | Approved |
+| D67 | Links in the header land at once, also within the page. Gliding there was tried and taken out again | Wayne: passing the project ring on the way made it feel bad | Approved |
 | D68 | `qrcode.react` draws a QR code for the site in the contact section. It loads separately and is always dark on light | Wayne's choice of library. Many phones cannot read a light code on a dark background | Approved |
 | D69 | The photo card may pass over "{ still learning }" on wide windows while scrolling | Wayne set that timing and keeps it | Approved |
 
@@ -396,7 +396,7 @@ Heading: "What I used, and where". The table from section 3, with lime squares f
 
 A QR code with the address of the site, and "Scan to open this site on a phone." beside it. It stands at the right on laptops, and under the links on phones and tablets.
 
-The email address in large type with a copy button that changes to "Copied" for two seconds and announces it to screen readers. If the browser refuses, it says "Couldn't copy". Below it, a text list: GitHub, YouTube, Facebook, Instagram, X. There is no form. A lime line draws itself over a grey one under the email while scrolling, and thickens on hover.
+The email address in large type, always on one line, with a copy button that changes to "Copied" for two seconds and announces it to screen readers. If the browser refuses, it says "Couldn't copy". Below it, a text list: GitHub, YouTube, Facebook, Instagram, X. There is no form. A lime line draws itself over a grey one under the email while scrolling, and thickens on hover.
 
 ### Project pages
 
@@ -440,7 +440,7 @@ The same four parts for every project:
 | Tools squares | Fill in row by row while scrolling | Fill in when a project is chosen | Always full |
 | Email line | Draws itself while scrolling, thickens on hover | Draws itself | Always complete |
 | Sideways gallery | The row moves sideways as the visitor scrolls down | Vertical stack | Vertical stack |
-| Smooth scrolling | The page glides after the mouse wheel. Links in the page glide with the browser's own smooth scrolling. Keys, the scroll bar, back and forward end a glide at once | Links glide. The rest is off, phones do it themselves | Off, links land at once |
+| Smooth scrolling | The page glides after the mouse wheel. Links, keys, the scroll bar, back and forward end a glide at once | Off, phones do this themselves | Off |
 | Links | A 2px line sweeps in from the left on hover or keyboard focus, and leaves to the right | None | Shows at once |
 | Page change | 240ms crossfade, then focus moves to the page heading | Same | Instant |
 
@@ -515,7 +515,7 @@ src/
   data/         projects.js, tools.js, links.js, site.js (section copy), pages.js (titles, descriptions, live address), stories.js (drafts)
   context/      ThemeProvider.jsx, themeContext.js
   hooks/        useTheme.js, useMediaQuery.js, usePageMeta.js
-  lib/          motion.js, gallery.js, carousel.js, heroSizes.js, glide.js
+  lib/          motion.js, gallery.js, carousel.js, heroSizes.js
   components/
     layout/     Layout, Header, HomeLink, ScrollProgress, CursorTag, SmoothScroll (these three loaded separately), Tooltips, Footer, PageError
     ui/         ThemeSwitch, PaletteButton, TextLink, Button, ProjectMat, Screenshot, Swap, CopyButton
@@ -718,7 +718,7 @@ Asked for by Wayne before launch. Built after G2 and before G3. The order keeps 
 - [x] **L2. Loading screen, code background and photo card.** Asked for by Wayne. *Needs: L1.* Accept: Wayne approves the look of all three.
 - [x] **L3. Name in the header, and colours to choose from.** Asked for by Wayne. *Needs: L2.* Accept: every colour works in dark and light, and is remembered.
 - [x] **L4. Featured project and ring.** Asked for by Wayne. *Needs: L3.* Accept: Wayne approves the new look of the featured project.
-- [x] **L5. Planner screen, gliding links and QR code.** Asked for by Wayne. *Needs: L4.* Accept: Wayne approves the new picture, and the code can be read in every colour.
+- [x] **L5. Planner screen and QR code.** Asked for by Wayne. *Needs: L4.* Accept: Wayne approves the new picture, and the code can be read in every colour.
 
 ### Phase H: Optional
 
@@ -793,3 +793,4 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-14 | L3, name in the header and colours | Wayne approved everything in L1 and L2. `tokens.css` held six full copies of the file, so the last one always won. It is now split into `tokens.css` and `palettes.css`, with all 264 values unchanged. Text contrast is high enough in all twelve versions. 172 new checks pass: every label and colour in both themes with axe, quick presses, reload, keyboard, reduced motion, and the header at five widths from 320px. The 327 checks for L1 pass. Of the 94 for L2, 4 fail: the card passes over the note in braces, because of the timing Wayne set himself. First-load JavaScript is 149.97 kB compressed of 150 kB, after loading the scroll line and the not found page separately. The next addition needs a bigger saving first |
 | 2026-12-14 | L4, featured project and ring | 244 new checks pass at six widths from 320 to 1600px, in both themes, with and without reduced motion: the pictures, choosing by mouse and touch, nothing overlaps, the ring does not tilt, the front screen still grows, and axe. The 172 checks for L3 and the 327 for L1 pass. For L2, 89 pass and 5 fail, all for the card passing over the note in braces, which follows from the timing Wayne set. First-load JavaScript is 149.1 kB compressed of 150 kB |
 | 2026-12-14 | L5, planner screen, gliding links and QR code | The picture comes from a fresh copy of the public code, with invented progress that adds up to the numbers on the other planner screens. Only that one answer was made up, so no database was needed. Its header, which has a name in it, is cropped out. 128 new checks pass: every header link and the name land in the right place on a phone and a laptop, back is still instant, reduced motion jumps, a wheel glide does not get in the way, and the QR code was read from screenshots in all six colours and both themes. Fixed on the way: the end of an earlier scroll could cancel the next glide. The 244 checks for L4, 172 for L3 and 327 for L1 pass. Of the 94 for L2, 5 fail because of D69, and one failed once: the light behind the page had not loaded yet when the test moved the mouse. It then passed 20 times out of 20. First-load JavaScript is 149.4 kB compressed of 150 kB |
+| 2026-12-14 | L5, adjustments | Asked for by Wayne. Links within the page land at once again, and `lib/glide.js` is gone. The email address is slightly smaller on phones, so it stays on one line. 25 checks pass: the address on one line at 13 widths from 320 to 1600px, and every header link and the name landing at once in the right place at three widths. First-load JavaScript is 149.4 kB compressed of 150 kB |

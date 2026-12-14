@@ -15,7 +15,8 @@ export default function Contact() {
           <h2 id="contact-title" className="text-heading">
             {contact.title}
           </h2>
-          <p className="mt-6 text-title tablet:text-hero">
+          {/* On phones the size follows the width of the window, so the address stays on one line. */}
+          <p className="mt-6 text-title max-tablet:text-[min(1.5rem,calc((100vw-2*var(--page-gutter))/15.6))] tablet:text-hero">
             <TextLink href={`mailto:${email}`} variant="large" className="inline-block py-1 wrap-anywhere">
               {email}
             </TextLink>
