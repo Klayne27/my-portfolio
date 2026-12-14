@@ -51,11 +51,11 @@ The site opens at `http://localhost:5173`.
 
 ## Publishing
 
-Connect the GitHub repository to Netlify. The settings are in `netlify.toml`, so nothing has to be changed on its website. Every push to `main` then publishes the site.
+The site is on Vercel, connected to the GitHub repository. The settings are in `vercel.json`. Every push to `main` publishes the site.
 
-On another host, set `siteUrl` in `src/data/pages.js` to the live address first. Link previews and the sitemap need it. Netlify fills it in by itself.
+If the address changes, update `siteUrl` in `src/data/pages.js`. Link previews and the sitemap need it.
 
-The build writes one HTML file per page and a `404.html`, so the host needs no redirect rules.
+The build writes one HTML file per page and a `404.html`, so the host needs no redirect rules. It does need to open `/work/klayne` from `work/klayne.html`, which `cleanUrls` does on Vercel.
 
 ## Project structure
 
@@ -73,7 +73,7 @@ src/lib/           shared animation values
 src/styles/        colours, type and base styles
 build/             writes one HTML file per page when the site is built
 public/            files served as they are, including screenshots, icons and share images
-netlify.toml       build settings and caching for Netlify
+vercel.json        clean addresses and caching for Vercel
 vite.config.js     Vite settings
 eslint.config.js   lint rules
 BLUEPRINT.md       design, architecture, tasks and progress

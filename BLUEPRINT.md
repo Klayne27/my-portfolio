@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phases A to G2 and R are done. The site is live on Vercel. L1 (new hero, logo strip, tools on phones) is built and verified, waiting for Wayne's review. G3 is not finished: see Q1.
+**Current stage:** Phases A to G2 and R are done. The site is live on Vercel. L1 (new hero, logo strip, tools on phones) is built and verified, waiting for Wayne's review. The Vercel settings for G3 are ready. Left: Wayne deploys, then the live site is checked.
 
 Sections 4 to 9 describe the current site.
 
@@ -71,8 +71,8 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D34 | The page asks for the main font, and the first picture on the home and Klayne pages, before React starts. The picture's sizes are repeated in `index.html` and must match `HeroPreview.jsx` and `KlaynePage.jsx` | The first picture showed up to 2 seconds later without it | Approved. Since R2 the build adds this to every page, and the sizes are shared, so nothing has to be kept in step by hand |
 | D35 | In high contrast mode the lime fills stay, and the selected project uses the system's highlight colour | Without them the tools table looked empty and nothing showed what was selected | Approved |
 | D36 | A build script, `build/pageFiles.js`, writes one HTML file per page with its own title, description and share image, plus `404.html`, `robots.txt` and `sitemap.xml`. The catch-all `_redirects` rule is gone | Apps that show link previews do not run JavaScript. Unknown addresses now give a real 404 | Approved |
-| D37 | Each page has its own share image, with its project on its mat. The icon is a dark W on a lime square | Uses the same idea as the site, and stays readable in a browser tab | Approved |
-| D38 | Netlify builds the site from GitHub, using the settings in `netlify.toml` | Already used for other projects, it fills in the live address by itself, and nothing has to be typed in on its website | Approved |
+| D37 | Each page has its own share image, with its project on its mat. The icon is a dark W on a lime square | Uses the same idea as the site, and stays readable in a browser tab | Approved. The home page image shows the name keys since D55 |
+| D38 | Netlify builds the site from GitHub, using the settings in `netlify.toml` | Already used for other projects, it fills in the live address by itself, and nothing has to be typed in on its website | Replaced by D59 |
 | D39 | All six projects are shown as an edge-to-edge wall, which replaces Selected work and the explorer. The "made for" filters go away | One strong section instead of three that show the same work. Wayne's choice | The wall is replaced by D48. Removing Selected work, the explorer and the filters still stands |
 | D40 | Every project gets its own page | Wayne's choice. The wall needs somewhere to lead | Approved |
 | D41 | A project page opens with a gallery that moves sideways as the visitor scrolls down. The story follows below it as a normal page | Wayne's choice. More people read the story than if it sat behind a button | Approved |
@@ -93,12 +93,13 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D56 | A slow strip of single-colour logos sits under the hero, and can be held or dragged. This is the one exception to the rules against logo walls and content that moves by itself | Asked for by Wayne. It has a pause button, because anything that keeps moving must be possible to stop | Approved |
 | D57 | On phones the tools section shows one project at a time, as a checklist of all 13 tools | Wayne found the long text list hard to read. The table stays on larger screens | Built, waiting for Wayne's review |
 | D58 | The logo shapes come from simpleicons.org (CC0), copied into `public/logos.svg`. No package is added | One small file, and nothing added to the JavaScript | Built, waiting for Wayne's review |
+| D59 | Vercel hosts the site, using the settings in `vercel.json`. `cleanUrls` lets `/work/klayne` open `work/klayne.html`. `netlify.toml` is deleted | Wayne deployed it there | Approved |
 
 ## 2. Open questions
 
 | # | Question | Blocks |
 |---|---|---|
-| Q1 | Answered: the site is live on Vercel at `https://wayneaustria.vercel.app`. Still to do: put it into `siteUrl`, and add Vercel settings, because `netlify.toml` does nothing there. On 2026-12-14, opening `/work/klayne` directly gave a 404, and there was no sitemap | Finishing G3 |
+| Q1 | Answered: `https://wayneaustria.vercel.app`, set as `siteUrl` in `src/data/pages.js` | Nothing |
 | Q2 | Wayne's own words for Chassets, Ourverse, the bar exam planner and Albion, to replace the drafts (D47) | Nothing |
 
 ## 3. Project facts
@@ -442,7 +443,7 @@ The same four parts for every project:
 | Tooltips | `react-tooltip` 6 | Preferred |
 | Fonts | `@fontsource-variable/schibsted-grotesk`, `@fontsource-variable/newsreader` | Served from the site itself |
 | Icons | A few local SVG components | Too few to need a library |
-| Hosting | Netlify, set up in `netlify.toml` | See D38 |
+| Hosting | Vercel, set up in `vercel.json` | See D59 |
 
 ### State
 
@@ -470,7 +471,7 @@ A new theme is one more block in `tokens.css`.
 
 ```text
 index.html
-netlify.toml    build settings and caching
+vercel.json     clean addresses and caching for Vercel
 build/
   pageFiles.js  one HTML file per page, 404, robots and sitemap
 public/
@@ -677,7 +678,7 @@ Asked for by Wayne before launch. Built after G2 and before G3. The order keeps 
 - [x] **G1. Accessibility and performance.** *Needs: A to F.* Accept: section 11 targets met.
 - [x] **G2. SEO basics.** Titles, descriptions, favicon, share image, sitemap, robots. *Needs: F.* Accept: the share preview looks right.
 - [ ] **G3. Deploy.** *Needs: G1, G2, Phase R, and a separate approval.* Accept: every route works on the live site.
-  Prepared: `netlify.toml`, and a trial install and build from a clean copy. Left: Wayne deploys, then test every route, the 404 response, link previews, the sitemap and Lighthouse on the live address.
+  Prepared: `vercel.json` and the live address. Left: Wayne deploys, then test every route, the 404 response, link previews, the sitemap and Lighthouse on the live address.
 
 ### Phase L: After launch
 
@@ -745,3 +746,5 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-14 | R5, smooth scrolling and section effects | `lenis` added, only with a mouse and motion allowed, loaded after the page. The hero picture drifts, the tools squares fill in, the email line draws itself and link lines sweep in. Found and fixed while testing: following a link in the middle of a glide let the old glide carry on, so the page ended up in the wrong place. Tested in Chrome: 176 new checks pass, including links, keys, back, reload and page changes during a glide, with `lenis` blocked, on phones and with reduced motion. All earlier checks pass after giving two of them time for the glide to finish, except the two smoothness checks known from R4. The new effects do not change those: 22 ms a frame with and without them. First-load JavaScript is 149.5 kB compressed of 150 kB, and `lenis` adds 6.4 kB later on computers |
 | 2026-12-14 | R6, recheck | **Performance:** the home page had dropped to 90 on Lighthouse mobile. React now draws the first page in short steps, and phones load smaller pictures for the ring. Medians: home 95, Klayne 97, Chassets 97, B2B Billiards 97, Ourverse 97, bar exam planner 98, Albion 95. With the slowdown matched to this computer, home is 98. Accessibility, best practices and SEO are 100 on all seven pages, and layout shift is 0. **Accessibility:** 588 checks on all eight pages at 320 to 1600px in both themes, with the menu open, wider text spacing and double text size. axe finds nothing. Found and fixed: high contrast mode hid the ring's pictures and the line under the email, and double-size text pushed the header of project pages off the side on small phones. **Link previews and sitemap:** 88 checks pass, with seven addresses, each with its own title, description and picture. All outside links respond, except Facebook, which refuses automatic checks. All earlier checks pass, except the smoothness check with a slowed processor known from R4. First-load JavaScript is 149.5 kB compressed of 150 kB. Not tested: Safari, Firefox, real phones, a real screen reader and a live address |
 | 2026-12-14 | L1, new hero, logo strip and tools on phones | The old hero is commented out, and its picture is no longer requested early. Tested in Chrome: 327 new checks pass at 320, 360, 768, 1280 and 1600px in both themes, with and without reduced motion. They cover every key and project button, dragging by mouse and touch, pausing, layout shift and axe. The test scripts of earlier tasks were not run again, and Lighthouse was not measured. First-load JavaScript is 149.8 kB compressed of 150 kB, so anything new must load separately. The strip's movement already does |
+| 2026-12-14 | G3, deploy, part 2 | The site is on Vercel, where project pages opened directly gave a 404, and there was no sitemap or preview image. Added `vercel.json` and the live address. In the build, all seven pages have full canonical and share image addresses, every image exists, and the sitemap lists all seven. On a local server with clean addresses, all seven open directly and an unknown address gives a 404. Not deployed yet, so the live site still has the faults, and the headers are untested |
+| 2026-12-14 | G3, deploy, part 3 | `netlify.toml` and the Netlify part of `build/pageFiles.js` are gone. The home page has a new share image with the name keys, and matching alt text. Lint and build pass, and the built home page points to the new image |

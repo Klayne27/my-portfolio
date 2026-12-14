@@ -1,6 +1,5 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import process from 'node:process'
 import { pages, projectPages, siteUrl } from '../src/data/pages.js'
 import { getProject } from '../src/data/projects.js'
 // import { heroSizes } from '../src/lib/heroSizes.js'
@@ -70,8 +69,7 @@ export function pageFiles() {
       outDir = join(config.root, config.build.outDir)
     },
     async closeBundle() {
-      const fromHost = process.env.NETLIFY ? process.env.URL : null
-      const address = (siteUrl ?? fromHost)?.replace(/\/+$/, '')
+      const address = siteUrl?.replace(/\/+$/, '')
       if (!address) {
         console.warn('\nNo live address yet, so link previews have no image and there is no sitemap. Set siteUrl in src/data/pages.js.')
       }

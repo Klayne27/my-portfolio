@@ -1,9 +1,8 @@
 // What search engines, browser tabs and link previews say about each page.
 // build/pageFiles.js writes this into the HTML when the site is built.
 
-// PLACEHOLDER: the live address, such as 'https://example.com'. Link previews and the sitemap need it.
-// Can stay null when Netlify builds the site, because Netlify tells the build its address.
-export const siteUrl = null
+// The live address. Link previews and the sitemap need it. Change it here if the site moves.
+export const siteUrl = 'https://wayneaustria.vercel.app'
 
 const siteName = 'Wayne Austria'
 
@@ -13,7 +12,7 @@ export const pages = {
     title: 'Wayne Austria, self-taught developer',
     description:
       'I mostly make web apps for people I know. See what I’ve made, and who each one is for.',
-    image: { src: '/share/home.jpg', alt: 'I’m Wayne. I built a study app for friends who study online.' },
+    image: { src: '/share/home.jpg', alt: 'Hi, I’m Wayne. The name is spelled with five large keyboard keys.' },
   },
   notFound: { title: `Page not found | ${siteName}` },
   failed: { title: `This page didn’t load | ${siteName}` },
