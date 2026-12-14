@@ -1,33 +1,33 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { m, useAnimationFrame, useMotionValue } from 'framer-motion'
-import { logoStrip } from '../../data/site.js'
+// import { logoStrip } from '../../data/site.js'
 import { strip } from '../../lib/motion.js'
 import Logos from './Logos.jsx'
 
 // Enough copies to fill very wide windows while the first one scrolls out.
 const COPIES = [0, 1, 2]
 
-function PauseButton({ isPaused, onToggle }) {
-  return (
-    <button
-      type="button"
-      onClick={onToggle}
-      aria-label={isPaused ? logoStrip.play : logoStrip.pause}
-      className="absolute inset-y-0 right-0 grid w-12 place-items-center border-l border-border bg-background hover:text-text-primary focus-visible:-outline-offset-4"
-    >
-      <svg viewBox="0 0 16 16" aria-hidden="true" className="size-3.5">
-        <path d={isPaused ? 'M4 2v12l9-6z' : 'M4 2h3v12H4zM9 2h3v12H9z'} fill="currentColor" />
-      </svg>
-    </button>
-  )
-}
+// function PauseButton({ isPaused, onToggle }) {
+//   return (
+//     <button
+//       type="button"
+//       onClick={onToggle}
+//       aria-label={isPaused ? logoStrip.play : logoStrip.pause}
+//       className="absolute inset-y-0 right-0 grid w-12 place-items-center border-l border-border bg-background hover:text-text-primary focus-visible:-outline-offset-4"
+//     >
+//       <svg viewBox="0 0 16 16" aria-hidden="true" className="size-3.5">
+//         <path d={isPaused ? 'M4 2v12l9-6z' : 'M4 2h3v12H4zM9 2h3v12H9z'} fill="currentColor" />
+//       </svg>
+//     </button>
+//   )
+// }
 
 /* Moves by itself, slowly. Holding stops it, dragging moves it, and letting go lets it glide back to its own speed. */
 export default function MovingLogos({ rowClass }) {
   const x = useMotionValue(0)
   const boxRef = useRef(null)
   const rowRef = useRef(null)
-  const [isPaused, setIsPaused] = useState(false)
+  // const [isPaused, setIsPaused] = useState(false)
   const isVisible = useRef(false)
   // Pixels a second. While held, `from` is the last place of the pointer and `moved` what the next frame adds.
   const hand = useRef({ isHeld: false, from: 0, moved: 0, speed: strip.speed })
@@ -54,8 +54,8 @@ export default function MovingLogos({ rowClass }) {
       // Averaged over a few frames, so one uneven frame does not throw the strip.
       state.speed += (step / seconds - state.speed) * 0.3
     } else {
-      const target = isPaused ? 0 : strip.speed
-      state.speed += (target - state.speed) * (1 - Math.exp(-seconds / strip.settle))
+      // // const target = isPaused ? 0 : strip.speed
+      // state.speed += (target - state.speed) * (1 - Math.exp(-seconds / strip.settle))
       step = state.speed * seconds
     }
 
@@ -101,7 +101,7 @@ export default function MovingLogos({ rowClass }) {
           ))}
         </m.div>
       </div>
-      <PauseButton isPaused={isPaused} onToggle={() => setIsPaused(!isPaused)} />
+      {/* <PauseButton isPaused={isPaused} onToggle={() => setIsPaused(!isPaused)} /> */}
     </div>
   )
 }

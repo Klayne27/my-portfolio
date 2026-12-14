@@ -30,7 +30,7 @@ export default function KlayneStory() {
       <StorySection
         id="why"
         title="Why I built it"
-        note={<StoryNote>At one point, 15 people were using it every day.</StoryNote>}
+        note={<StoryNote>At one point, 20 people were using it every day.</StoryNote>}
       >
         <p className="measure-story">
 At first, Klayne was just a simple Twitter clone. But as I worked on it, I kept coming up with new ideas and getting suggestions from my users, which I continued to add. This went on for six months.

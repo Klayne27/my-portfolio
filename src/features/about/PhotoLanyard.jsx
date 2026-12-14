@@ -23,6 +23,7 @@ export default function PhotoLanyard({ held, anchor, onFail, className }) {
       <span ref={paperRef} data-theme="light" hidden />
       {badge && (
         <Lanyard
+               data-cursor="drag"
           className="size-full"
           frontImage={badge.front}
           backImage={badge.back}

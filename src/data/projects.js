@@ -15,7 +15,6 @@ export const audiences = [
  * views    screenshots in public/projects/<slug>/<id>-<width>.avif and .webp.
  *          Desktop ones are 800 and 1600px wide (16:10). `device: 'phone'` ones are 390 and 780px (390:844).
  *          `focus` is where to centre a square crop, from 0% (left) to 100% (right). Without it, show it whole.
- * cover    the screenshot shown among all projects on the home page. Without it, the first one in views.
  * demoData true when screenshots show invented people and numbers. Pages must say so.
  * links    live site, source code, and the story page on this site.
  */
@@ -43,7 +42,6 @@ export const projects = [
     state: 'Live',
     mat: { background: '#1d9bf0' },
     demoData: true,
-    cover: 'home-feed',
     views: [
       {
         id: 'focus-timer',
@@ -272,13 +270,7 @@ export const projects = [
     state: 'Private, shown here with demo content',
     mat: { background: '#0a1628', line: '#c9a84c' },
     demoData: true,
-    cover: 'countdown',
     views: [
-      {
-        id: 'subjects',
-        label: 'All subjects',
-        alt: 'Six law subjects shown as folders, each with a ring for its progress. Criminal Law is at 50.6 percent, and Remedial Law at 8.8.',
-      },
       {
         id: 'countdown',
         label: 'Countdown and pace',
