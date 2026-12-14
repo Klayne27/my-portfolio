@@ -110,5 +110,6 @@ export const projectPage = {
     chassets: 'A budget app for two people, with a PIN each.',
     ourverse: 'A private place for two people.',
     'bar-exam-planner': 'A huge syllabus, turned into a checklist.',
+    'albion-market': 'Real game prices, pretend money.',
   },
 }

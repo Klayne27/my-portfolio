@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phases A to F, G1, G2 and R1 are done and approved. R2 is built and verified, waiting for Wayne's review. Next task: R3, not started. G3 (deploy) is prepared and waits for Phase R.
+**Current stage:** Phases A to F, G1, G2, R1 and R2 are done and approved. R2 is approved. R3 is built and verified, waiting for Wayne's review. Next task: R4, not started. G3 (deploy) is prepared and waits for Phase R.
 
 **Until Phase R is built, sections 4 to 9 describe the goal, not the current site.** Parts that are still to be built are marked "Phase R".
 
@@ -80,15 +80,15 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D43 | Smooth scrolling with `lenis`, only with a mouse and with motion allowed. It loads after the page shows | Wayne's choice. Phones already scroll smoothly | Approved |
 | D44 | dhk.co.za is the reference for layout and behaviour. Its code, pictures, wording, bracket buttons and lowercase type are not copied | Inspiration, not a copy. The site keeps its own colours, fonts and mats | Approved |
 | D45 | The motion rules in section 7 replace the old ban on parallax | The scroll effects need clear limits instead | Approved |
-| D46 | B2B Billiards stays, and says plainly that it is an unfinished demo. It gets a "What I'd change" about the payment step, and no link to the live demo | Wayne let Claude decide. Stopping double bookings is the best engineering story on the site, and what hurt it was looking like finished work. The site never mentions a possible client | Approved |
-| D47 | The words for Chassets, Ourverse and the bar exam planner in `src/data/stories.js` are drafts | Wayne asked for generic text now and will revise it | Approved as drafts |
+| D46 | B2B Billiards stays, and says plainly that it is an unfinished demo. It gets a "What I'd change" about the payment step, and no link to the live demo | Wayne let Claude decide. Stopping double bookings is the best engineering story on the site, and what hurt it was looking like finished work. | Approved |
+| D47 | The words for Chassets, Ourverse, the bar exam planner and Albion in `src/data/stories.js` are drafts | Wayne asked for generic text now and will revise it | Approved as drafts |
 
 ## 2. Open questions
 
 | # | Question | Blocks |
 |---|---|---|
 | Q1 | What is the live address? It goes into `siteUrl` in `src/data/pages.js`. It can stay empty if Netlify runs the build, because Netlify tells the build its address. Without either, link previews have no image and there is no sitemap | Launch (G3) |
-| Q2 | Wayne's own words for Chassets, Ourverse and the bar exam planner, to replace the drafts (D47) | Nothing |
+| Q2 | Wayne's own words for Chassets, Ourverse, the bar exam planner and Albion, to replace the drafts (D47) | Nothing |
 
 ## 3. Project facts
 
@@ -112,7 +112,7 @@ Checked on 2026-12-13 against docs, dependencies, routes, data models and key sc
 - **Chassets:** accounts, income, expenses and transfers. Budgets with alerts, repeating bills, loans, calendar, receipt photos, charts, PIN lock, up to ten profiles, ten colour themes, installable.
 - **Ourverse:** memories, timeline, sealed letters, voice notes, shared playlist, calendar, and a bucket list where both people must agree. A photo booth two people can use from different places, with a photo strip editor. Installable.
 - **Bar exam planner:** six law subjects as a syllabus that opens level by level and can be ticked off. Progress charts, search, notes, a countdown to the exam, and the number of topics a day needed to finish in time. Flashcards that can be reviewed for a whole section.
-- **Albion market simulator:** search and filter by city, tier, quality and type. Buy and sell with pretend silver, starting with ten billion, and an inventory. It has no price history, so never call it a price tracker.
+- **Albion market simulator:** search and filter by city, tier, quality and type. Buy and sell with pretend silver, starting with ten billion, and an inventory. It has no price history, so never call it a price tracker. Prices show how long ago they were posted. Nothing is saved, so reloading starts over.
 
 ### Public links
 
@@ -337,7 +337,7 @@ Heading: "What I used, and where". The table from section 3, with lime squares f
 
 The email address in large type with a copy button that changes to "Copied" for two seconds and announces it to screen readers. If the browser refuses, it says "Couldn't copy". Below it, a text list: GitHub, YouTube, Facebook, Instagram, X. There is no form. Phase R: the line under the email draws itself while scrolling, and thickens on hover.
 
-### Project pages (built in R2, Albion follows in R3)
+### Project pages
 
 The same four parts for every project:
 
@@ -346,7 +346,7 @@ The same four parts for every project:
 3. **Story.** A normal page below the gallery, without repeating the pictures.
    - **Klayne:** why it exists, four areas (study, talk, level up, play), coming back after the break, the hardest part, what Wayne would change.
    - **B2B Billiards:** booking a table step by step, the owner's side, how two people are stopped from booking the same table, and what Wayne would change.
-   - **Chassets, Ourverse and the bar exam planner:** what it is for, three parts, and a closing line. Drafts in `src/data/stories.js` (D47).
+   - **Chassets, Ourverse, the bar exam planner and Albion:** what it is for, three parts, and a closing line. Drafts in `src/data/stories.js` (D47).
    - A strip of facts comes first on every page: made for, state, tools, and the demo note.
 4. **Next project.** A full-width tile that leads to the next one, looping through all six in the order of the wall.
 
@@ -612,7 +612,7 @@ Asked for by Wayne before launch. Built after G2 and before G3. The order keeps 
 
 - [x] **R1. Documents.** This file and CLAUDE.md. *Needs: the approved plan.* Accept: Wayne approves the updated blueprint.
 - [x] **R2. Project page.** Opening panel, sideways gallery, story, close link and next project. Klayne, B2B Billiards, Chassets, Ourverse and the bar exam planner, each with all its screens, a title, a description and a share image. Wayne moved the last three here from R3. *Needs: R1.* Accept: both stories keep every approved word. Works by wheel, keyboard and touch.
-- [ ] **R3. Albion page.** With a story, a title, a description and a share image. *Needs: R2.* Accept: Wayne approves the new words. Privacy rules are met.
+- [x] **R3. Albion page.** With a story, a title, a description and a share image. *Needs: R2.* Accept: Wayne approves the new words. Privacy rules are met.
 - [ ] **R4. Project wall.** Selected work and the explorer are removed. *Needs: R3.* Accept: every project is reachable by mouse, keyboard and touch.
 - [ ] **R5. Smooth scrolling and section effects.** `lenis`, hero, About, Tools, Contact and links. *Needs: R4.* Accept: every motion rule in section 7 is met.
 - [ ] **R6. Recheck.** Accessibility, performance, link previews and the sitemap. *Needs: R5.* Accept: section 11 targets met again.
@@ -679,3 +679,4 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-13 | G3, deploy, part 1 | `netlify.toml` added. A clean copy installs and builds with the settings Netlify uses, and fills in the live address, share images and sitemap. No secrets or private names in the files or the git history. All four linked live sites respond. Not deployed yet, so nothing has been tested on a live address |
 | 2026-12-13 | R1, documents | Wayne asked for a more interactive site before launch, modelled on the project wall and project pages of dhk.co.za. The site was reviewed on desktop and phone, and Wayne chose the direction (D39 to D45). Phase R added. CLAUDE.md's motion, hover and stack rules updated to match. No code changed |
 | 2026-12-13 | R2, project page | One shared page for five projects. Scrolling moves a full-height row of screens sideways, then the story follows. All 20 of their screens are used. Klayne and B2B Billiards keep every approved word, checked by a script. B2B Billiards now says it is unfinished (D46). Found and fixed while testing: the row ended up to 5px short. Tested in Chrome: 459 new checks pass at 360, 768, 1280 and 1600px in both themes, by wheel, keyboard and touch, with reduced motion and in a short window, and axe finds nothing. All earlier checks still pass. The page is its own 9.9 kB file. First-load JavaScript is 144.7 kB compressed of 150 kB |
+| 2026-12-14 | R3, Albion page | The sixth project page, with its three screens, a draft story checked against the app's source, a title, a description and a share image. "Next project" now loops through all six. Tested in Chrome: the page checks from R2 now cover all six pages, 545 in total, and all pass, as do all earlier checks. First-load JavaScript is 144.8 kB compressed of 150 kB |

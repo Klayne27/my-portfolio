@@ -81,4 +81,27 @@ export const stories = {
       },
     ],
   },
+
+  'albion-market': {
+    opening: {
+      title: 'What it’s for',
+      paragraphs: [
+        'Albion Online is a game I play, and its players buy and sell almost everything to each other. This app shows real prices from that market.',
+        'Then it gives you pretend silver to trade with, so you can try things without losing anything in the game.',
+      ],
+    },
+    partsTitle: 'How it works',
+    parts: [
+      {
+        title: 'Look around',
+        text: 'Search thousands of items, and narrow them down by city, tier, quality and type. You can see how long ago each price was posted.',
+      },
+      { title: 'Buy something', text: 'You start with ten billion pretend silver. What you buy lands in an inventory like the one in the game.' },
+      { title: 'Sell it again', text: 'Anything in the inventory can be sold again, and it shows about how much everything is worth.' },
+    ],
+    closing: {
+      title: 'Good to know',
+      text: 'Nothing is saved. Reload the page and you start over with a full wallet.',
+    },
+  },
 }

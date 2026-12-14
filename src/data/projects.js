@@ -344,7 +344,7 @@ export const projects = [
     links: {
       live: 'https://wayne-albion-market.netlify.app',
       code: 'https://github.com/Klayne27/albion-marketplace-sim-tracker',
-      story: null,
+      story: '/work/albion-market',
     },
   },
 ]

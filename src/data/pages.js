@@ -53,4 +53,11 @@ export const projectPages = {
     description: 'The Philippine bar exam syllabus as a checklist, with a countdown, a daily pace and flashcards.',
     image: { src: '/share/bar-exam-planner.jpg', alt: 'Bar exam planner, with a countdown to the exam.' },
   },
+  'albion-market': {
+    path: '/work/albion-market',
+    title: `Albion market simulator | ${siteName}`,
+    description:
+      'Real market prices from the game Albion Online, with pretend silver to trade with. Search, buy, and sell again without risking anything.',
+    image: { src: '/share/albion-market.jpg', alt: 'Albion market simulator, with a list of items and their prices.' },
+  },
 }
