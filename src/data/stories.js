@@ -86,8 +86,8 @@ export const stories = {
     opening: {
       title: 'What it’s for',
       paragraphs: [
-        'Albion Online is a game I play, and its players buy and sell almost everything to each other. This app shows real prices from that market.',
-        'Then it gives you pretend silver to trade with, so you can try things without losing anything in the game.',
+        'Albion Online is a game I used to play, and its players buy and sell almost everything to each other. This site shows real prices from a specifc city’s marketplace.',
+        'This site allows players to see and compare the prices of any item across different cities in Albion Online, making it easier to find the best deals, maximize profits, and make smarter trading decisions.',
       ],
     },
     partsTitle: 'How it works',

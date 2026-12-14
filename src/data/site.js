@@ -56,7 +56,7 @@ export const about = {
   photoAlt: 'A black and white photo of Wayne at a table, looking off to the right.',
   title: 'About',
   paragraphs: [
-    'I taught myself to code by building things I wanted to use. In June 2025 I started Klayne, a place to study with friends online. I worked on it every day, stopped for six months, then came back and saw how much I had learned.',
+    'I taught myself to code by building things I wanted to use. In June 2025 I started Klayne, a place to study with friends online. I worked on it every day, stopped for five months, then came back and saw how much I had learned.',
     'Since then I’ve kept making things for people around me. I like the part where someone actually uses it.',
   ],
   note: '590 hours of focus time logged in my own app.',

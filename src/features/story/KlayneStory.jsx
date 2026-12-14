@@ -43,10 +43,10 @@ export default function KlayneStory() {
 
       <StoryParts id="inside" title="What you can do there" parts={parts} />
 
-      <StorySection id="back" title="Coming back after six months">
+      <StorySection id="back" title="Coming back after five months">
         <p className="measure-story">
-          I stopped for about six months. When I came back, I noticed how much bad code I had written. Some of it was
-          slop. And Klayne can still be slow at times.
+          I stopped working on Klayne for about five months. When I came back, I noticed how much bad code I had written. Some of it was
+          slop. And it can still be slow at times.
         </p>
         <p className="measure-story">
           But more than that, I couldn’t believe I had done all of it alone, coding ten hours a day. I can’t help but
