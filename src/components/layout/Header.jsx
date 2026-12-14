@@ -45,9 +45,9 @@ export default function Header() {
 
   return (
     <header ref={headerRef} className="sticky top-0 z-10 border-b border-border bg-background">
-      <div className="page-container flex h-(--header-height) items-center justify-between gap-4">
+      <div className="page-container flex h-(--header-height) items-center justify-between gap-4 cramped:gap-0">
         <div className="flex min-w-0 items-center gap-4 tablet:gap-6">
-          <TextLink to="/" variant="quiet" className="py-2.5 font-semibold whitespace-nowrap">
+          <TextLink to="/" variant="quiet" className={`truncate py-2.5 font-semibold ${slug ? 'cramped:hidden' : ''}`}>
             Wayne Austria
           </TextLink>
           {slug && (
@@ -58,7 +58,7 @@ export default function Header() {
           )}
         </div>
 
-        <div className="flex items-center gap-2 tablet:gap-8">
+        <div className="flex items-center gap-2 cramped:gap-0 cramped:text-small tablet:gap-8">
           {slug && (
             <TextLink to={`/#project-${slug}`} aria-label={projectPage.closeLabel} className="py-2.5">
               {projectPage.close}

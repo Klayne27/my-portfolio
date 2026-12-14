@@ -59,6 +59,8 @@
   margin-left: calc(var(--strip) / -2);
   transform: rotateY(var(--strip-turn)) translateZ(var(--radius));
   background-color: var(--project-mat);
+  /* High contrast mode would remove the pictures. They are content here, not decoration. */
+  forced-color-adjust: none;
   background-repeat: no-repeat;
   background-origin: border-box;
   border-block: 1px solid var(--project-line);

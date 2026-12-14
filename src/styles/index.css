@@ -12,6 +12,9 @@
 /* Where project galleries move sideways. The same conditions are in gallery.css and lib/gallery.js. */
 @custom-variant sideways (@media (width >= 64rem) and (height >= 40rem) and (prefers-reduced-motion: no-preference));
 
+/* Phones with very large text. Widths in rem follow the visitor's font size setting. */
+@custom-variant cramped (@media (width < 17rem));
+
 /*
  * Arial, scaled to the measurements of Schibsted Grotesk. It shows until the real font has loaded,
  * so headings keep the same line breaks and the page does not jump.

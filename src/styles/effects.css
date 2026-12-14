@@ -115,3 +115,11 @@
     --line-drawn: 0%;
   }
 }
+
+/* High contrast mode removes drawn lines, so the email gets a normal underline. */
+@media (forced-colors: active) {
+  .link-line-large {
+    text-decoration: underline;
+    text-underline-offset: 0.14em;
+  }
+}

@@ -1,6 +1,7 @@
 import { memo } from 'react'
 import { Link } from 'react-router-dom'
 import { projects } from '../../data/projects.js'
+import { useMediaQuery } from '../../hooks/useMediaQuery.js'
 import { STRIP_ANGLE, STRIPS } from '../../lib/carousel.js'
 
 const strips = Array.from({ length: STRIPS }, (_, index) => index)
@@ -14,15 +15,22 @@ const imageSet = (path, sizes) =>
     .flatMap(([size, density]) => ['avif', 'webp'].map((type) => `url("${path}-${size}.${type}") type("image/${type}") ${density}x`))
     .join(', ')})`
 
+// Pixel densities for each file. Screens on the ring are about 260 to 300px wide on phones, so small files are enough.
+const densities = {
+  phone: [[390, 2], [780, 3]],
+  desktop: [[800, 1], [1600, 2]],
+  desktopSmall: [[800, 1]],
+}
+
 /* Desktop projects show their first picture, and phone projects show three side by side. */
-function getPictures({ slug, views }) {
+function getPictures({ slug, views }, isSmall) {
   const isPhone = views[0].device === 'phone'
   const shown = isPhone ? views.slice(0, 3) : views.slice(0, 1)
   const left = (index) =>
     isPhone ? 0.5 - (PHONE.width * shown.length + PHONE.gap * (shown.length - 1)) / 2 + index * (PHONE.width + PHONE.gap) : DESKTOP.left
 
   return shown.map(({ id }, index) => ({
-    image: imageSet(`/projects/${slug}/${id}`, isPhone ? [[390, 1], [780, 3]] : [[800, 1], [1600, 2]]),
+    image: imageSet(`/projects/${slug}/${id}`, densities[isPhone ? 'phone' : isSmall ? 'desktopSmall' : 'desktop']),
     left: left(index),
     ...(isPhone ? { width: PHONE.width, top: PHONE.top } : { width: DESKTOP.width, top: DESKTOP.top }),
   }))
@@ -30,7 +38,8 @@ function getPictures({ slug, views }) {
 
 /* Kept apart and remembered, so turning the ring never redraws the strips. */
 const Strips = memo(function Strips({ project }) {
-  const pictures = getPictures(project)
+  const isSmall = useMediaQuery('(width < 48rem)')
+  const pictures = getPictures(project, isSmall)
   const each = (write) => pictures.map(write).join(', ')
 
   return strips.map((index) => (

@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phases A to F, G1, G2 and R1 to R4c are done and approved. R5 is built and verified, waiting for Wayne's review. Next task: R6, not started. G3 (deploy) is prepared and waits for Phase R.
+**Current stage:** Phases A to F, G1, G2 and R1 to R5 are done and approved. R6 is built and verified, waiting for Wayne's review. That completes Phase R. Next task: G3 (deploy), which Wayne does.
 
 Sections 4 to 9 describe the current site.
 
@@ -88,7 +88,7 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D51 | Klayne gets its own section with the three scenes from the old Selected work, and stays on the ring too, which is now called "All projects" | Wayne's biggest project. The section and the ring show different screens of it | Approved |
 | D52 | A photo of Wayne, made into a card, starts beside an intro line and travels down to its place beside the About text. It crosses the page, turns over once and straightens | Wayne's idea and photo. It replaces the margin note effect planned in D42 | Approved |
 | D53 | Chassets comes before B2B Billiards everywhere | Wayne changed the order in `projects.js` and `pages.js` | Approved |
-| D54 | The hero, Tools and Contact effects are CSS animations tied to the scroll, not JavaScript | Adds nothing to the first load and nothing for the processor. Browsers without this feature show the finished state, so nothing is lost | Proposed with R5 |
+| D54 | The hero, Tools and Contact effects are CSS animations tied to the scroll, not JavaScript | Adds nothing to the first load and nothing for the processor. Browsers without this feature show the finished state, so nothing is lost | Approved |
 
 ## 2. Open questions
 
@@ -438,6 +438,7 @@ Add Zustand or Immer only if this table stops being enough, and ask first.
 
 1. `tokens.css` holds raw values. Dark is on `:root`, light on `[data-theme="light"]`.
 2. `index.css` maps them to Tailwind with `@theme inline`, giving utilities such as `bg-background` and `text-accent-text`. The Tailwind names must not refer to themselves, so raw values use a `--raw-` prefix and the names in section 5 are the public ones.
+   `cramped` is for phones with very large text: the header shows only its controls there.
 3. Components use only those utilities. No hex values and no `dark:` classes. Tailwind's own colours, text sizes, shadows and radii are removed, so classes such as `text-lg` or `bg-red-500` do nothing.
    Breakpoints are named `tablet`, `laptop` and `desktop`.
 4. A mat is set with a `--project-mat` variable that comes from project data.
@@ -643,7 +644,7 @@ Asked for by Wayne before launch. Built after G2 and before G3. The order keeps 
 - [x] **R4b. Intro, photo card and featured project.** Asked for by Wayne before R5 (D50 to D52). *Needs: R4.* Accept: Wayne approves the new words, and the card covers no text on its way.
 - [x] **R4c. Adjustments.** Klayne's home feed and profile added to its gallery, and a slower, smoother photo card. *Needs: R4b.* Accept: Wayne approves both pictures and the turn.
 - [x] **R5. Smooth scrolling and section effects.** `lenis`, hero, Tools, Contact and links. About has its effect from R4b. *Needs: R4.* Accept: every motion rule in section 7 is met.
-- [ ] **R6. Recheck.** Accessibility, performance, link previews and the sitemap. *Needs: R5.* Accept: section 11 targets met again.
+- [x] **R6. Recheck.** Accessibility, performance, link previews and the sitemap. *Needs: R5.* Accept: section 11 targets met again.
 
 ### Phase G: Launch
 
@@ -712,3 +713,4 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-14 | R4b, intro, photo card and featured project | New order for the home page (D50). Wayne's photo became a card that travels from the intro to the About text, and Klayne has its own section. The photo is saved in two sizes, 10 and 19 kB. Tested in Chrome at 320, 360, 390, 768, 1024, 1280, 1600 and 1920px in both themes: 435 new checks pass. They confirm the card covers no text on its way and stops exactly in its place, nothing shifts, and axe finds nothing. All earlier checks pass after updating them for the new order, except the two smoothness checks known from R4. The ring's screens now load separately. First-load JavaScript is 149.2 kB compressed of 150 kB, so R5 must load its effects separately or make room first |
 | 2026-12-14 | R4c, adjustments | Two more Klayne screens, home feed and profile, so its gallery has eight. They were taken from a temporary copy of its public code with invented people, because the pictures in its repository show real users. The photo card now turns over almost its whole trip and glides after the scroll. With the same scrolling, its fastest moment is about seven times slower than before. Tested in Chrome: the 435 card and section checks, the 545 project page checks, and the image, hero, About and scroll progress checks all pass. First-load JavaScript is 149.4 kB compressed of 150 kB |
 | 2026-12-14 | R5, smooth scrolling and section effects | `lenis` added, only with a mouse and motion allowed, loaded after the page. The hero picture drifts, the tools squares fill in, the email line draws itself and link lines sweep in. Found and fixed while testing: following a link in the middle of a glide let the old glide carry on, so the page ended up in the wrong place. Tested in Chrome: 176 new checks pass, including links, keys, back, reload and page changes during a glide, with `lenis` blocked, on phones and with reduced motion. All earlier checks pass after giving two of them time for the glide to finish, except the two smoothness checks known from R4. The new effects do not change those: 22 ms a frame with and without them. First-load JavaScript is 149.5 kB compressed of 150 kB, and `lenis` adds 6.4 kB later on computers |
+| 2026-12-14 | R6, recheck | **Performance:** the home page had dropped to 90 on Lighthouse mobile. React now draws the first page in short steps, and phones load smaller pictures for the ring. Medians: home 95, Klayne 97, Chassets 97, B2B Billiards 97, Ourverse 97, bar exam planner 98, Albion 95. With the slowdown matched to this computer, home is 98. Accessibility, best practices and SEO are 100 on all seven pages, and layout shift is 0. **Accessibility:** 588 checks on all eight pages at 320 to 1600px in both themes, with the menu open, wider text spacing and double text size. axe finds nothing. Found and fixed: high contrast mode hid the ring's pictures and the line under the email, and double-size text pushed the header of project pages off the side on small phones. **Link previews and sitemap:** 88 checks pass, with seven addresses, each with its own title, description and picture. All outside links respond, except Facebook, which refuses automatic checks. All earlier checks pass, except the smoothness check with a slowed processor known from R4. First-load JavaScript is 149.5 kB compressed of 150 kB. Not tested: Safari, Firefox, real phones, a real screen reader and a live address |
