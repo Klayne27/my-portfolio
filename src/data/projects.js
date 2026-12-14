@@ -56,10 +56,22 @@ export const projects = [
         focus: '50%',
       },
       {
+        id: 'home-feed',
+        label: 'Home feed',
+        alt: 'The home feed, with a drawing of a desk that Mika posted after a fifth study session, and popular hashtags beside it.',
+        focus: '50%',
+      },
+      {
         id: 'group-chat',
         label: 'Group chat',
         alt: 'A group chat where five friends plan a study session, with replies and reactions.',
         focus: '100%',
+      },
+      {
+        id: 'profile',
+        label: 'Profile',
+        alt: 'Wayne’s profile, with a drawn night sky as the cover and a calendar of study sessions in shades of green.',
+        focus: '50%',
       },
       {
         id: 'wardrobe',

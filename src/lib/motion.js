@@ -13,5 +13,7 @@ export const duration = {
 export const spring = {
   scroll: { stiffness: 700, damping: 53, restDelta: 0.001 },
   lean: { stiffness: 120, damping: 22 },
+  // Soft and slow. Opening the page further down places the card at once.
+  card: { stiffness: 55, damping: 17, restDelta: 0.0005, skipInitialAnimation: true },
   cursor: { stiffness: 700, damping: 45, mass: 0.6 },
 }

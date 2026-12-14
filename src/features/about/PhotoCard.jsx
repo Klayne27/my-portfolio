@@ -1,7 +1,8 @@
 import { useRef } from 'react'
-import { m, useMotionTemplate, useScroll, useTransform } from 'framer-motion'
+import { m, useMotionTemplate, useScroll, useSpring, useTransform } from 'framer-motion'
 import { about } from '../../data/site.js'
 import { useMediaQuery } from '../../hooks/useMediaQuery.js'
+import { spring } from '../../lib/motion.js'
 
 const WIDE = '(width >= 48rem)'
 
@@ -29,12 +30,15 @@ export default function PhotoCard() {
     offset: isWide ? ['start 54%', 'end 64%'] : ['start 62%', 'end 44%'],
   })
 
+  // The mouse wheel moves in steps. Everything but the height glides after it, so the turn stays even.
+  const glide = useSpring(scrollYProgress, spring.card)
+
   const above = useTransform(scrollYProgress, (value) => 1 - value)
   // It crosses while neither text is beside it.
-  const aside = useTransform(scrollYProgress, (value) => 1 - between(value, 0.29, 0.56))
-  const turn = useTransform(scrollYProgress, (value) => between(value, 0.2, 0.66) * -360)
-  const tilt = useTransform(scrollYProgress, (value) => (1 - between(value, 0.2, 1)) * 5)
-  const size = useTransform(scrollYProgress, (value) => 1.12 - between(value, 0.2, 1) * 0.12)
+  const aside = useTransform(glide, (value) => 1 - between(value, 0.24, 0.6))
+  const turn = useTransform(glide, (value) => between(value, 0.04, 0.97) * -360)
+  const tilt = useTransform(glide, (value) => (1 - between(value, 0.2, 1)) * 5)
+  const size = useTransform(glide, (value) => 1.12 - between(value, 0.2, 1) * 0.12)
 
   const place = useMotionTemplate`translate(calc(var(--across) * ${aside}), calc(var(--travel) * -1 * ${above})) rotate(${tilt}deg) scale(${size})`
   const turned = useMotionTemplate`perspective(1400px) rotateY(${turn}deg)`

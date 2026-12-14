@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phases A to F, G1, G2 and R1 to R4 are done and approved. R4b is built and verified, waiting for Wayne's review. Next task: R5, not started. G3 (deploy) is prepared and waits for Phase R.
+**Current stage:** Phases A to F, G1, G2 and R1 to R4b are done. R4c, small adjustments, is built and verified, waiting for Wayne's review. Next task: R5, not started. G3 (deploy) is prepared and waits for Phase R.
 
 **Until Phase R is built, sections 4 to 9 describe the goal, not the current site.** Parts that are still to be built are marked "Phase R".
 
@@ -327,7 +327,7 @@ Heading: "All projects". Six curved screens stand on a ring in the middle of the
 Both share one photo card, and sit right under the hero.
 
 - **Intro:** "This is me, away from **the keyboard.**" in hero size, with the card beside it, tilted 5 degrees. It fills the window from tablet up. On phones the card is under the line.
-- **On the way:** the card keeps its height in the window while the page moves past. It crosses to the left, turns over once (its back is lime with the W from the icon) and straightens. It never covers any text.
+- **On the way:** the card keeps its height in the window while the page moves past. It crosses to the left, turns over once (its back is lime with the W from the icon) and straightens. The turn takes almost the whole trip, and everything but the height glides after the scroll, so wheel steps never show (`spring.card`). It never covers any text.
 - **About:** the card stops in columns 1 to 4, with the text in columns 6 to 11. Wayne looks to the right, so he faces the words. On phones the card stops above the text.
 - Reduced motion: the card simply lies beside the text.
 - The card is a photo print: a 10px edge, a thin line, and his name under the photo. No shadow.
@@ -550,6 +550,8 @@ This is the one place in JavaScript where hex values are allowed.
 | | K4 | Study leaderboard | Desktop | Page |
 | | K5 | Wardrobe | Desktop | Featured project, page |
 | | K6 | Daily Wordle, solved | Desktop | Page |
+| | K7 | Home feed with posts, a drawing and hashtags | Desktop | Page |
+| | K8 | Wayne's profile with a study calendar | Desktop | Page |
 | B2B Billiards | B1 | Booking grid with some hours taken | Desktop | Hero, ring, page |
 | | B2 | Payment step with the countdown | Phone | Page |
 | | B3 | The owner's day on one screen | Desktop | Page |
@@ -575,7 +577,7 @@ Changes from the approved list: Ourverse is a phone-shaped app even on wide scre
 ### How the captures are made
 
 - Each app runs from a fresh copy of its public code in a temporary folder, with a temporary database and made-up keys. Wayne's project folders, `.env` files and live databases are never used. Albion is the exception: it has no accounts, so its live site is used.
-- Invented people: Mika, Theo, June, Ari and Noel, with flat-colour avatars. Wayne appears by first name, without a photo.
+- Invented people: Mika, Theo, June, Ari, Noel, Pia, Sol and Remy, with flat-colour avatars. Wayne appears by first name, without a photo.
 - All numbers are invented. Pages that show them say "Shown with demo data".
 - The app itself is never changed to look better. Cropping is allowed, and is used on the bar exam planner to leave out its header and footer, which contain a personal name.
 - Photos inside Ourverse are simple drawings made for the demo.
@@ -637,6 +639,7 @@ Asked for by Wayne before launch. Built after G2 and before G3. The order keeps 
 - [x] **R3. Albion page.** With a story, a title, a description and a share image. *Needs: R2.* Accept: Wayne approves the new words. Privacy rules are met.
 - [x] **R4. Project ring.** Was the project wall until D48. Selected work and the explorer are removed. *Needs: R3.* Accept: every project is reachable by mouse, keyboard and touch.
 - [x] **R4b. Intro, photo card and featured project.** Asked for by Wayne before R5 (D50 to D52). *Needs: R4.* Accept: Wayne approves the new words, and the card covers no text on its way.
+- [x] **R4c. Adjustments.** Klayne's home feed and profile added to its gallery, and a slower, smoother photo card. *Needs: R4b.* Accept: Wayne approves both pictures and the turn.
 - [ ] **R5. Smooth scrolling and section effects.** `lenis`, hero, Tools, Contact and links. About has its effect from R4b. *Needs: R4.* Accept: every motion rule in section 7 is met.
 - [ ] **R6. Recheck.** Accessibility, performance, link previews and the sitemap. *Needs: R5.* Accept: section 11 targets met again.
 
@@ -705,3 +708,4 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-14 | R3, Albion page | The sixth project page, with its three screens, a draft story checked against the app's source, a title, a description and a share image. "Next project" now loops through all six. Tested in Chrome: the page checks from R2 now cover all six pages, 545 in total, and all pass, as do all earlier checks. First-load JavaScript is 144.8 kB compressed of 150 kB |
 | 2026-12-14 | R4, project ring | Wayne changed the plan from a wall to a turning ring like valentin-chevalier.com (D48). Built with CSS 3D and Framer Motion, no new dependency (D49). Selected work and the explorer are gone, and Close returns to the same project. Tested in Chrome at 360, 390, 768, 1024, 1280 and 1600px in both themes, by wheel, buttons, keyboard, mouse and real swipes, with reduced motion and in short windows: 663 of 665 new checks pass, axe finds nothing, and nothing shifts. The two that fail measure smoothness with the processor slowed four times: about 40 frames a second, where the check asked for 50. At normal speed it runs at full speed. Measure again in R6, and on a real phone. All earlier checks pass after removing the parts that tested the old sections. First-load JavaScript is 148.3 kB compressed of 150 kB, so R5 has under 2 kB unless something loads separately |
 | 2026-12-14 | R4b, intro, photo card and featured project | New order for the home page (D50). Wayne's photo became a card that travels from the intro to the About text, and Klayne has its own section. The photo is saved in two sizes, 10 and 19 kB. Tested in Chrome at 320, 360, 390, 768, 1024, 1280, 1600 and 1920px in both themes: 435 new checks pass. They confirm the card covers no text on its way and stops exactly in its place, nothing shifts, and axe finds nothing. All earlier checks pass after updating them for the new order, except the two smoothness checks known from R4. The ring's screens now load separately. First-load JavaScript is 149.2 kB compressed of 150 kB, so R5 must load its effects separately or make room first |
+| 2026-12-14 | R4c, adjustments | Two more Klayne screens, home feed and profile, so its gallery has eight. They were taken from a temporary copy of its public code with invented people, because the pictures in its repository show real users. The photo card now turns over almost its whole trip and glides after the scroll. With the same scrolling, its fastest moment is about seven times slower than before. Tested in Chrome: the 435 card and section checks, the 545 project page checks, and the image, hero, About and scroll progress checks all pass. First-load JavaScript is 149.4 kB compressed of 150 kB |
