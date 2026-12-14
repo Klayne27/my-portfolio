@@ -60,8 +60,8 @@ export const featured = {
   title: 'Featured project',
   text: 'It’s my biggest project. I worked on it alone, ten hours a day, for about six months.',
   scenes: [
+    { id: 'talk', view: 'home-feed', title: 'Talk', text: 'Posts, group chats, and a room for everyone.' },
     { id: 'study', view: 'live-sessions', title: 'Study together', text: 'Start a timer and see who else is at it.' },
-    { id: 'talk', view: 'group-chat', title: 'Talk', text: 'Posts, group chats, and a room for everyone.' },
     { id: 'level-up', view: 'wardrobe', title: 'Level up', text: 'Hours turn into levels, badges and new looks.' },
   ],
   storyLink: 'Read the story',

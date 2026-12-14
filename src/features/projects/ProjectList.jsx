@@ -1,6 +1,6 @@
 import ProjectMat from '../../components/ui/ProjectMat.jsx'
 import Screenshot from '../../components/ui/Screenshot.jsx'
-import { projects } from '../../data/projects.js'
+import { getCover, projects } from '../../data/projects.js'
 import ProjectText from './ProjectText.jsx'
 
 /* The same projects without the ring, for reduced motion and very short windows. */
@@ -8,7 +8,7 @@ export default function ProjectList() {
   return (
     <ul className="page-container grid gap-x-6 gap-y-18 pb-section tablet:grid-cols-2">
       {projects.map((project) => {
-        const [view] = project.views
+        const view = getCover(project)
         const phone = view.device === 'phone'
 
         return (

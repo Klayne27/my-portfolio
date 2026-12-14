@@ -33,8 +33,7 @@ export default function KlayneStory() {
         note={<StoryNote>At one point, 15 people were using it every day.</StoryNote>}
       >
         <p className="measure-story">
-          At first Klayne was just a simple Twitter clone. But I kept getting ideas while I worked on it, and I kept
-          adding them. That went on for six months.
+At first, Klayne was just a simple Twitter clone. But as I worked on it, I kept coming up with new ideas and getting suggestions from my users, which I continued to add. This went on for six months.
         </p>
         <p className="measure-story">
           In the end I wanted it to be a good place to learn, with a community where students can hang out.

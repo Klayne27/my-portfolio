@@ -99,6 +99,8 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D62 | On phones the photo card flips all the way round once while it scrolls into view. On wide windows "{ still learning }" stands in the half the card leaves empty | Wayne found the phone version weak and the wide one empty, and left both to Claude | Approved |
 | D63 | Visitors can switch between six colours: lime, crimson, ember orange, signal yellow, antique gold and navy. Each has a dark and a light version. Lime is the start, and the other five are Wayne's. This widens the rule that the site itself is only charcoal, off-white and lime | Wayne's idea, values and button words. "Start over", the label on the last colour, is Claude's | Approved. "Start over" waits for his review |
 | D64 | The header shows "W." and the full name rises beside it on hover or keyboard focus | Wayne's idea. The link is always read out with the full name, and the footer shows it on phones | Approved |
+| D65 | The featured project has no mat. Its screen sits on a plate like the keys in the hero, with the three names beside it. It opens with the home feed, under "Talk" | Wayne wanted the blue gone and the home feed shown, and left the look to Claude | Built, waiting for Wayne's review |
+| D66 | Klayne shows its home feed on the ring, and the ring no longer leans towards the pointer | Wayne's choice | Approved |
 
 ## 2. Open questions
 
@@ -349,7 +351,7 @@ Heading: "All projects". Six curved screens stand on a ring in the middle of the
 
 | Visitor | How it works |
 |---|---|
-| Mouse | Scroll, or press Previous and Next. Pressing a side screen brings it forward, and pressing the front one opens the project. The ring leans a little towards the pointer, the front screen grows slightly, and the cursor tag says "View project" |
+| Mouse | Scroll, or press Previous and Next. Pressing a side screen brings it forward, and pressing the front one opens the project. The front screen grows slightly under the pointer, and the cursor tag says "View project" |
 | Keyboard | Tab goes through the six links, and each one brings its project forward. Then Previous and Next |
 | Touch | Scroll, swipe, tap, or use the buttons |
 | Screen reader | A list of six projects, each with a name, a line and a link. The ring itself is skipped |
@@ -379,7 +381,7 @@ Under the card: "950 hours of focus time logged in my own app."
 
 Klayne, with the heading "Featured project". Name in hero size, its summary, and "It's my biggest project. I worked on it alone, ten hours a day, for about six months." Links: Read the story, Visit Klayne.
 
-Below it, one wide screen on a mat that fills the full width of the page. It rises into place while scrolling. Three names under it choose what it shows, by hover, focus or tap: Study together, Talk, Level up. On laptops the screen and the three names fit in the window together.
+Below it, one screen on a raised plate, in the colours of the site. It grows a little into its place while scrolling. Three names choose what it shows, by hover, focus or tap: Talk (home feed), Study together, Level up. On laptops they stand in a column beside the screen, and the two fit in the window together. Below that size they are under it.
 
 ### Tools
 
@@ -421,13 +423,13 @@ The same four parts for every project:
 | Scroll progress | 3px lime line filling the header divider. In light it rests on a dark rule | Same | No spring |
 | Cursor tag | A 7px lime square trails below the native cursor and opens into a label: View project, Open, Press, Drag, Copy | Off | Off |
 | Tooltips | Theme switch and the squares in the tools table | Not needed to understand anything | No movement |
-| Project ring | Turns as the page scrolls. Leans up to 5 degrees towards the pointer, and the front screen grows by 2.5% | Same, and it can be swiped. No lean | A plain list |
+| Project ring | Turns as the page scrolls. The front screen grows by 2.5% under the pointer | Same, and it can be swiped | A plain list |
 | Project name | Lights up from left to right as its screen arrives | Same | Always lit |
 | Photo card | Travels from the intro to the About text while scrolling, and turns over once | Flips all the way round once while it scrolls into view | Lies still beside the text |
 | Note in braces | The words slide in as the card leaves, then the braces close around them | Left out on phones | Left out |
 | Loading screen | The name is typed once, then the keys fade and the site fades in over 850ms | Same | Still keys, no fade |
 | Code background | Bars near the pointer light up and trail it a little | Faint bars only | Lights up without trailing |
-| Featured screen | Rises into place while scrolling. Its three names choose the screen | Tap a name | No rise |
+| Featured screen | Grows into place while scrolling. Its three names choose the screen | Tap a name | Stays the same size |
 | Name keys | The pressed key drops and turns lime, and its line fades in over 240ms. The keys dip once when the page opens | Tap | No dip, 100ms fade |
 | Logo strip | Moves slowly. Hold, drag or pause it | Drag sideways | A list that lies still |
 | Tools squares | Fill in row by row while scrolling | Fill in when a project is chosen | Always full |
@@ -574,6 +576,7 @@ App
   tools: ['react', 'express'],
   state: '',
   mat: { background: '#0A0A0C', line: '#449BFF' },
+  cover: 'booking',           // optional. The view shown on the ring, if it is not the first one
   demoData: true,             // pages must then show "Shown with demo data"
   views: [{ id: 'booking', label: '', alt: '' }],   // add device: 'phone' for phone screens, or focus: '50%' for a square crop
   links: { live: 'https://b2bbilliards.netlify.app', code: null, story: '/work/b2b-billiards' },
@@ -596,13 +599,13 @@ This is the one place in JavaScript where hex values are allowed.
 
 | Project | # | Screen | Size | Used in |
 |---|---|---|---|---|
-| Klayne | K1 | Focus timer, running, with a task | Desktop | Hero, ring, page |
+| Klayne | K1 | Focus timer, running, with a task | Desktop | Page |
 | | K2 | Live sessions with five people studying | Desktop | Featured project, page |
-| | K3 | Group chat with replies and reactions | Desktop | Featured project, page |
+| | K3 | Group chat with replies and reactions | Desktop | Page |
 | | K4 | Study leaderboard | Desktop | Page |
 | | K5 | Wardrobe | Desktop | Featured project, page |
 | | K6 | Daily Wordle, solved | Desktop | Page |
-| | K7 | Home feed with posts, a drawing and hashtags | Desktop | Page |
+| | K7 | Home feed with posts, a drawing and hashtags | Desktop | Featured project, ring, page |
 | | K8 | Wayne's profile with a study calendar | Desktop | Page |
 | B2B Billiards | B1 | Booking grid with some hours taken | Desktop | Hero, ring, page |
 | | B2 | Payment step with the countdown | Phone | Page |
@@ -707,6 +710,7 @@ Asked for by Wayne before launch. Built after G2 and before G3. The order keeps 
 - [x] **L1. New hero, logo strip and tools on phones.** Asked for by Wayne. *Needs: the live site.* Accept: Wayne approves the new words and the strip.
 - [x] **L2. Loading screen, code background and photo card.** Asked for by Wayne. *Needs: L1.* Accept: Wayne approves the look of all three.
 - [x] **L3. Name in the header, and colours to choose from.** Asked for by Wayne. *Needs: L2.* Accept: every colour works in dark and light, and is remembered.
+- [x] **L4. Featured project and ring.** Asked for by Wayne. *Needs: L3.* Accept: Wayne approves the new look of the featured project.
 
 ### Phase H: Optional
 
@@ -779,3 +783,4 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-14 | L2, adjustments 3 | Asked for by Wayne: a shorter photo card section. On a 1280 x 720 window it went from 2.9 to 2.1 windows tall, and on a 390 x 780 phone from 2.4 to 1.6. The card follows the scroll more closely. Wayne's own size and height for the note in braces are kept. The 94 checks for L2 pass, and the 327 for L1 passed just before the last change to the height. With fast wheel scrolling the card can still pass over the note for about a third of a second. Lighthouse still has to be measured on the live site |
 | 2026-12-14 | L2, live check | Lighthouse mobile on `https://wayneaustria.vercel.app`, median of five: home 99, the six project pages 100. Accessibility, best practices and SEO are 100 on all seven, and layout shift is 0. Three of the 35 runs were lower (84, 91 and 96), each on a different page. All seven pages open directly, and an unknown address gives a 404. Lighthouse counts the page as shown while the loading screen is still over it, so these scores do not include that wait |
 | 2026-12-14 | L3, name in the header and colours | Wayne approved everything in L1 and L2. `tokens.css` held six full copies of the file, so the last one always won. It is now split into `tokens.css` and `palettes.css`, with all 264 values unchanged. Text contrast is high enough in all twelve versions. 172 new checks pass: every label and colour in both themes with axe, quick presses, reload, keyboard, reduced motion, and the header at five widths from 320px. The 327 checks for L1 pass. Of the 94 for L2, 4 fail: the card passes over the note in braces, because of the timing Wayne set himself. First-load JavaScript is 149.97 kB compressed of 150 kB, after loading the scroll line and the not found page separately. The next addition needs a bigger saving first |
+| 2026-12-14 | L4, featured project and ring | 244 new checks pass at six widths from 320 to 1600px, in both themes, with and without reduced motion: the pictures, choosing by mouse and touch, nothing overlaps, the ring does not tilt, the front screen still grows, and axe. The 172 checks for L3 and the 327 for L1 pass. For L2, 89 pass and 5 fail, all for the card passing over the note in braces, which follows from the timing Wayne set. First-load JavaScript is 149.1 kB compressed of 150 kB |

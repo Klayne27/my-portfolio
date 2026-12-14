@@ -21,7 +21,7 @@ export const stories = {
       },
       {
         title: 'A warning in time',
-        text: 'Set a budget and it warns you at 80%. It also tells you before a bill is due.',
+        text: 'Set a budget and it will notify you when you’ve reached 80% of it through push notifications. It also reminds you before a bill is due.',
       },
       {
         title: 'Where it all went',

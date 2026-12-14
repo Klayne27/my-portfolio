@@ -1,9 +1,8 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { m, useMotionTemplate, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion'
+import { m, useMotionTemplate, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
 import { projects } from '../../data/projects.js'
 import { projectsSection } from '../../data/site.js'
 import { STRIP_ANGLE, STRIPS } from '../../lib/carousel.js'
-import { spring } from '../../lib/motion.js'
 import ProjectText from './ProjectText.jsx'
 
 // If it cannot load, the names, links and buttons carry on without it.
@@ -11,8 +10,6 @@ const RingScreens = lazy(() => import('./RingScreens.jsx').catch(() => ({ defaul
 
 const LAST = projects.length - 1
 const TURN = 360 / projects.length
-// How far the ring leans towards the pointer, in degrees.
-const LEAN = 5
 // Shorter moves are taps. Longer ones turn the ring.
 const SWIPE = 40
 
@@ -56,8 +53,7 @@ export default function ProjectRing() {
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start 60px', 'end end'] })
   const position = useTransform(scrollYProgress, [0, 1], [0, LAST])
   const turn = useTransform(position, (value) => value * -TURN)
-  const lean = useSpring(0, spring.lean)
-  const transform = useMotionTemplate`translateZ(calc(var(--radius) * -1)) rotateX(${lean}deg) rotateY(${turn}deg)`
+  const transform = useMotionTemplate`translateZ(calc(var(--radius) * -1)) rotateY(${turn}deg)`
 
   useMotionValueEvent(position, 'change', (value) => setFront(Math.round(value)))
 
@@ -114,12 +110,6 @@ export default function ProjectRing() {
           aria-hidden="true"
           className="carousel-scene relative mt-[3svh] select-none"
           style={{ '--strips': STRIPS, '--strip-angle': `${STRIP_ANGLE}deg` }}
-          onPointerMove={({ pointerType, currentTarget, clientY }) => {
-            if (pointerType !== 'mouse') return
-            const { top, height } = currentTarget.getBoundingClientRect()
-            lean.set(((clientY - top) / height - 0.5) * -2 * LEAN)
-          }}
-          onPointerLeave={() => lean.set(0)}
           onPointerDown={({ clientX, clientY }) => {
             swipe.current = { x: clientX, y: clientY, moved: false }
           }}

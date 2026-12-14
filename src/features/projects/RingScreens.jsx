@@ -1,6 +1,6 @@
 import { memo } from 'react'
 import { Link } from 'react-router-dom'
-import { projects } from '../../data/projects.js'
+import { getCover, projects } from '../../data/projects.js'
 import { useMediaQuery } from '../../hooks/useMediaQuery.js'
 import { STRIP_ANGLE, STRIPS } from '../../lib/carousel.js'
 
@@ -22,10 +22,11 @@ const densities = {
   desktopSmall: [[800, 1]],
 }
 
-/* Desktop projects show their first picture, and phone projects show three side by side. */
-function getPictures({ slug, views }, isSmall) {
+/* Desktop projects show one picture, and phone projects show three side by side. */
+function getPictures(project, isSmall) {
+  const { slug, views } = project
   const isPhone = views[0].device === 'phone'
-  const shown = isPhone ? views.slice(0, 3) : views.slice(0, 1)
+  const shown = isPhone ? views.slice(0, 3) : [getCover(project)]
   const left = (index) =>
     isPhone ? 0.5 - (PHONE.width * shown.length + PHONE.gap * (shown.length - 1)) / 2 + index * (PHONE.width + PHONE.gap) : DESKTOP.left
 
