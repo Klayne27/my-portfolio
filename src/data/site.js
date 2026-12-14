@@ -1,5 +1,23 @@
 // Words for the page sections. Project words are in projects.js.
 
+// The five keys that spell his name. Each line starts with its own letter.
+export const nameKeys = {
+  greeting: 'Hi, I’m',
+  name: 'Wayne',
+  hint: 'Press a letter.',
+  keysLabel: 'The letters of my name',
+  keys: [
+    { letter: 'W', line: 'What I like most is when someone actually uses the thing I made.' },
+    { letter: 'A', line: 'A simple Twitter clone turned into the biggest app I’ve made.' },
+    { letter: 'Y', line: 'You can write to me if you have something in mind.' },
+    { letter: 'N', line: 'Not always in a straight line. I stopped for months once, then came back.' },
+    { letter: 'E', line: 'Each app was made for someone. Sometimes that someone is me.' },
+  ],
+  intro: 'Self-taught developer. I mostly make web apps for people I know.',
+  action: 'See the work',
+}
+
+// The earlier hero, switched off in HomePage.jsx.
 export const hero = {
   greeting: 'I’m Wayne.',
   // Joined with each project: "I built [what] for [who]."
@@ -20,6 +38,8 @@ export const cursorLabels = {
   view: 'View project',
   open: 'Open',
   copy: 'Copy',
+  press: 'Press',
+  drag: 'Drag',
 }
 
 export const themeTips = { dark: 'Switch to light', light: 'Switch to dark' }
@@ -71,6 +91,15 @@ export const toolsSection = {
   unusedLabel: 'Not used',
   // "React in Klayne"
   join: 'in',
+  // Phones choose a project first, then see its tools.
+  pick: 'Pick a project to see what it uses.',
+  listLabel: 'Tools in',
+}
+
+export const logoStrip = {
+  label: 'Tools I work with',
+  pause: 'Pause the moving logos',
+  play: 'Move the logos again',
 }
 
 export const contact = {

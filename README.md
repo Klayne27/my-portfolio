@@ -2,18 +2,19 @@
 
 The personal website of Wayne Austria, a self-taught developer who mostly makes web apps for people he knows.
 
-**Status: early development.** The home page and all six project pages work at every size. The site is not launched yet.
+**Live at [wayneaustria.vercel.app](https://wayneaustria.vercel.app).** The home page and all six project pages work at every size.
 
 ## Working features
 
-- An interactive introduction. Pressing the sentence moves through four projects and their screenshots
+- An introduction with my name as five keyboard keys. Each letter shows a short line about me
+- A slow strip of logos of the tools I work with. It can be held, dragged or paused
 - A ring of six curved project screens that turns as you scroll. It also works with buttons, the keyboard and swipes, and becomes a plain list with reduced motion
 - An intro with a photo card that travels down the page as you scroll, turns over, and stops beside the about text
 - A section for Klayne, the biggest project, with three screens to switch between
-- A table of which tools each project uses
+- A table of which tools each project uses. On phones, pick a project to see its tools
 - A page for each of the six projects. Scrolling down moves a row of full-height screens sideways, and the story follows below it. On phones, and with reduced motion, the screens are stacked
 - Contact links, with a button that copies the email address
-- Smooth scrolling with a mouse wheel, and small scroll effects in the hero, the tools table and the contact section
+- Smooth scrolling with a mouse wheel, and small scroll effects in the tools table and the contact section
 - A line under the header that shows how far down the page you are
 - A small label beside the mouse cursor that says what a click does. The normal cursor always stays visible
 - Short tooltips, and a quick fade between pages
@@ -21,10 +22,6 @@ The personal website of Wayne Austria, a self-taught developer who mostly makes 
 - Works by keyboard, touch and mouse, and respects the reduced motion and high contrast settings
 - Every page has its own title, description and share image for search engines and link previews
 - Page navigation with a mobile menu, a skip link and a "not found" page
-
-## Planned features
-
-- The live site
 
 ## Technologies
 

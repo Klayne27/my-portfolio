@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path'
 import process from 'node:process'
 import { pages, projectPages, siteUrl } from '../src/data/pages.js'
 import { getProject } from '../src/data/projects.js'
-import { heroSizes } from '../src/lib/heroSizes.js'
+// import { heroSizes } from '../src/lib/heroSizes.js'
 import { screenSizes } from '../src/lib/gallery.js'
 
 const escape = (text) =>
@@ -12,9 +12,9 @@ const escape = (text) =>
 const { notFound, home } = pages
 const publicPages = [home, ...Object.values(projectPages)]
 
-// The picture each page opens with, and how wide it is shown.
+// The picture each page opens with, and how wide it is shown. The home page opens without one.
 const firstPictures = new Map([
-  [home, { slug: 'klayne', sizes: heroSizes.desktop }],
+  // For the earlier hero: [home, { slug: 'klayne', sizes: heroSizes.desktop }],
   ...Object.entries(projectPages).map(([slug, page]) => [page, { slug, sizes: screenSizes(getProject(slug).views[0]) }]),
 ])
 
@@ -52,7 +52,7 @@ function headFor(page, address) {
     meta('property', 'og:description', description),
     meta('name', 'twitter:card', 'summary_large_image'),
     ...withAddress,
-    preloadPicture(page),
+    ...(firstPictures.has(page) ? [preloadPicture(page)] : []),
   ].join('\n    ')
 }
 

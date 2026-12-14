@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phases A to F, G1, G2 and R1 to R5 are done and approved. R6 is built and verified, waiting for Wayne's review. That completes Phase R. Next task: G3 (deploy), which Wayne does.
+**Current stage:** Phases A to G2 and R are done. The site is live on Vercel. L1 (new hero, logo strip, tools on phones) is built and verified, waiting for Wayne's review. G3 is not finished: see Q1.
 
 Sections 4 to 9 describe the current site.
 
@@ -89,12 +89,16 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D52 | A photo of Wayne, made into a card, starts beside an intro line and travels down to its place beside the About text. It crosses the page, turns over once and straightens | Wayne's idea and photo. It replaces the margin note effect planned in D42 | Approved |
 | D53 | Chassets comes before B2B Billiards everywhere | Wayne changed the order in `projects.js` and `pages.js` | Approved |
 | D54 | The hero, Tools and Contact effects are CSS animations tied to the scroll, not JavaScript | Adds nothing to the first load and nothing for the processor. Browsers without this feature show the finished state, so nothing is lost | Approved |
+| D55 | The hero shows Wayne's name as five keyboard keys, with no projects in it. It replaces the project sentence (D9, D25 to D27), which is commented out in `HomePage.jsx` and keeps its files | Wayne found the projects repetitive in every section, and left the idea to Claude. It leads into "away from the keyboard" | Built, waiting for Wayne's review |
+| D56 | A slow strip of single-colour logos sits under the hero, and can be held or dragged. This is the one exception to the rules against logo walls and content that moves by itself | Asked for by Wayne. It has a pause button, because anything that keeps moving must be possible to stop | Approved |
+| D57 | On phones the tools section shows one project at a time, as a checklist of all 13 tools | Wayne found the long text list hard to read. The table stays on larger screens | Built, waiting for Wayne's review |
+| D58 | The logo shapes come from simpleicons.org (CC0), copied into `public/logos.svg`. No package is added | One small file, and nothing added to the JavaScript | Built, waiting for Wayne's review |
 
 ## 2. Open questions
 
 | # | Question | Blocks |
 |---|---|---|
-| Q1 | What is the live address? It goes into `siteUrl` in `src/data/pages.js`. It can stay empty if Netlify runs the build, because Netlify tells the build its address. Without either, link previews have no image and there is no sitemap | Launch (G3) |
+| Q1 | Answered: the site is live on Vercel at `https://wayneaustria.vercel.app`. Still to do: put it into `siteUrl`, and add Vercel settings, because `netlify.toml` does nothing there. On 2026-12-14, opening `/work/klayne` directly gave a 404, and there was no sitemap | Finishing G3 |
 | Q2 | Wayne's own words for Chassets, Ourverse, the bar exam planner and Albion, to replace the drafts (D47) | Nothing |
 
 ## 3. Project facts
@@ -153,6 +157,8 @@ From each project's package files.
 | Socket.IO | x | | | x | | |
 | Firebase | x | | | | | |
 | Redux Toolkit | | | | | | x |
+
+Next.js, Supabase and PostgreSQL are tools Wayne says he uses. None of the six projects uses them, so they appear in the logo strip and not in the table.
 
 ## 4. Design direction
 
@@ -283,6 +289,20 @@ Copy was approved in B1. The final words live in `src/data/`, so if this file di
 
 ### Hero
 
+"Hi, I'm", then five large keys: W, A, Y, N, E. One key is always down, in lime, and chooses the line under the keys. Each line starts with its own letter. The words are in `nameKeys` in `site.js`.
+
+- Supporting line: "Self-taught developer. I mostly make web apps for people I know." Link: "See the work".
+- Press by mouse, touch or Tab and Enter. Once a key has focus, typing a letter of the name works too.
+- It never changes by itself. The keys dip once, in order, when the page opens.
+- Space for the longest line is reserved, so nothing below moves.
+- For screen readers the heading is "Hi, I'm Wayne."
+
+### Logo strip
+
+Right under the hero. Fifteen small logos with their names, in muted text, moving left at 28px a second. Holding stops it, dragging moves it, and after letting go it glides back to its own speed. Up and down still scrolls the page on phones. A button at the right end pauses it. With reduced motion it is a plain list.
+
+### Earlier hero, switched off (D55)
+
 > I'm Wayne. I built **a study app** for **friends who study online**.
 
 The two marked parts are one button. Pressing it moves to the next project, changing the words, mat and screenshot together.
@@ -347,7 +367,7 @@ Below it, one wide screen on a mat that fills the full width of the page. It ris
 
 ### Tools
 
-Heading: "What I used, and where". The table from section 3, with lime squares for the marks. Hovering a row highlights its projects. Hovering or focusing a project name highlights its tools (D29). Project names open that project's page. The squares fill in row by row, and from left to right, while scrolling. Their edges are always visible, so the table can be read before that. HTML and CSS are mentioned in one line above the table. On mobile each tool lists its project names as text.
+Heading: "What I used, and where". The table from section 3, with lime squares for the marks. Hovering a row highlights its projects. Hovering or focusing a project name highlights its tools (D29). Project names open that project's page. The squares fill in row by row, and from left to right, while scrolling. Their edges are always visible, so the table can be read before that. HTML and CSS are mentioned in one line above the table. On phones there are six project buttons instead, and a checklist of all 13 tools that shows what the chosen project uses.
 
 ### Contact
 
@@ -379,16 +399,17 @@ The same four parts for every project:
 | Feature | Behaviour | Touch | Reduced motion |
 |---|---|---|---|
 | Theme switch | Flat rocker switch that tips when pressed. The new theme wipes down the page in 420ms using View Transitions, with a short crossfade where that is unsupported | Same | Instant |
-| Project previews | Swap the mat and screen in 240ms with a small horizontal shift | Tap | 100ms fade |
+| Project previews (featured project) | Swap the mat and screen in 240ms with a small horizontal shift | Tap | 100ms fade |
 | Scroll progress | 3px lime line filling the header divider. In light it rests on a dark rule | Same | No spring |
-| Cursor tag | A 7px lime square trails below the native cursor and opens into a label: View project, Open, Next, Copy | Off | Off |
+| Cursor tag | A 7px lime square trails below the native cursor and opens into a label: View project, Open, Press, Drag, Copy | Off | Off |
 | Tooltips | Theme switch and the squares in the tools table | Not needed to understand anything | No movement |
 | Project ring | Turns as the page scrolls. Leans up to 5 degrees towards the pointer, and the front screen grows by 2.5% | Same, and it can be swiped. No lean | A plain list |
 | Project name | Lights up from left to right as its screen arrives | Same | Always lit |
 | Photo card | Travels from the intro to the About text while scrolling, and turns over once | Same, over a shorter distance | Lies still beside the text |
 | Featured screen | Rises into place while scrolling. Its three names choose the screen | Tap a name | No rise |
-| Scroll drift | The hero preview moves a little slower than the page | Off | Off |
-| Tools squares | Fill in row by row while scrolling | A list without squares | Always full |
+| Name keys | The pressed key drops and turns lime, and its line fades in over 240ms. The keys dip once when the page opens | Tap | No dip, 100ms fade |
+| Logo strip | Moves slowly. Hold, drag or pause it | Drag sideways | A list that lies still |
+| Tools squares | Fill in row by row while scrolling | Fill in when a project is chosen | Always full |
 | Email line | Draws itself while scrolling, thickens on hover | Draws itself | Always complete |
 | Sideways gallery | The row moves sideways as the visitor scrolls down | Vertical stack | Vertical stack |
 | Smooth scrolling | The page glides after the mouse wheel. Links, keys, the scroll bar, back and forward end a glide at once | Off, phones do this themselves | Off |
@@ -429,7 +450,7 @@ The same four parts for every project:
 |---|---|
 | Theme | `ThemeProvider` context and the `data-theme` attribute |
 | Front project on the ring | The scroll position, so the scroll bar, buttons, links and Back always agree |
-| Hero position, mobile menu | Local component state |
+| Pressed key in the hero, chosen project in Tools, mobile menu | Local component state |
 | Cursor and scroll position | Motion values, so React does not re-render |
 
 Add Zustand or Immer only if this table stops being enough, and ask first.
@@ -454,13 +475,14 @@ build/
   pageFiles.js  one HTML file per page, 404, robots and sitemap
 public/
   icon.svg, icon-96.png, apple-touch-icon.png
+  logos.svg     shapes for the logo strip
   share/        link preview images, 1200 x 630
   projects/<slug>/
   about/        Wayne's photo in two sizes
 src/
   main.jsx
   App.jsx
-  styles/       index.css, tokens.css, base.css, transitions.css, gallery.css, carousel.css, meet.css, effects.css
+  styles/       index.css, tokens.css, base.css, transitions.css, gallery.css, carousel.css, meet.css, effects.css, keys.css
   data/         projects.js, tools.js, links.js, site.js (section copy), pages.js (titles, descriptions, live address), stories.js (drafts)
   context/      ThemeProvider.jsx, themeContext.js
   hooks/        useTheme.js, useMediaQuery.js, usePageMeta.js
@@ -469,7 +491,10 @@ src/
     layout/     Layout, Header, ScrollProgress, CursorTag, SmoothScroll (loaded separately), Tooltips, Footer, PageError
     ui/         ThemeSwitch, TextLink, Button, ProjectMat, Screenshot, Swap, CopyButton
   features/
-    hero/  tools/  contact/
+    hero/       NameKeys. Hero, HeroSentence and HeroPreview are switched off
+    logos/      LogoStrip, MovingLogos (loaded separately), Logos
+    tools/      ToolsTable, ToolsPicker (phones)
+    contact/
     about/      About, PhotoCard
     featured/   FeaturedProject
     projects/   Projects, ProjectRing, RingScreens (loaded separately), ProjectText, ProjectList
@@ -496,12 +521,13 @@ App
     Header (ThemeSwitch, ScrollProgress)
     Pages, with the crossfade from the browser's View Transitions
       HomePage
-        Hero > HeroSentence, HeroPreview
+        NameKeys
+        LogoStrip > MovingLogos > Logos
         About > PhotoCard
         FeaturedProject
         Projects > ProjectRing > RingScreens, ProjectText
         Projects > ProjectList > ProjectText (reduced motion and short windows)
-        ToolsTable
+        ToolsTable > ToolsPicker (phones)
         Contact > CopyButton
       ProjectPage (loaded separately) > ProjectGallery > ProjectIntro
         ProjectFacts, KlayneStory or B2BStory or ShortStory, NextProject
@@ -653,6 +679,10 @@ Asked for by Wayne before launch. Built after G2 and before G3. The order keeps 
 - [ ] **G3. Deploy.** *Needs: G1, G2, Phase R, and a separate approval.* Accept: every route works on the live site.
   Prepared: `netlify.toml`, and a trial install and build from a clean copy. Left: Wayne deploys, then test every route, the 404 response, link previews, the sitemap and Lighthouse on the live address.
 
+### Phase L: After launch
+
+- [x] **L1. New hero, logo strip and tools on phones.** Asked for by Wayne. *Needs: the live site.* Accept: Wayne approves the new words and the strip.
+
 ### Phase H: Optional
 
 - [ ] **H1. PWA.** Plan it, get approval, then add dependencies.
@@ -714,3 +744,4 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-14 | R4c, adjustments | Two more Klayne screens, home feed and profile, so its gallery has eight. They were taken from a temporary copy of its public code with invented people, because the pictures in its repository show real users. The photo card now turns over almost its whole trip and glides after the scroll. With the same scrolling, its fastest moment is about seven times slower than before. Tested in Chrome: the 435 card and section checks, the 545 project page checks, and the image, hero, About and scroll progress checks all pass. First-load JavaScript is 149.4 kB compressed of 150 kB |
 | 2026-12-14 | R5, smooth scrolling and section effects | `lenis` added, only with a mouse and motion allowed, loaded after the page. The hero picture drifts, the tools squares fill in, the email line draws itself and link lines sweep in. Found and fixed while testing: following a link in the middle of a glide let the old glide carry on, so the page ended up in the wrong place. Tested in Chrome: 176 new checks pass, including links, keys, back, reload and page changes during a glide, with `lenis` blocked, on phones and with reduced motion. All earlier checks pass after giving two of them time for the glide to finish, except the two smoothness checks known from R4. The new effects do not change those: 22 ms a frame with and without them. First-load JavaScript is 149.5 kB compressed of 150 kB, and `lenis` adds 6.4 kB later on computers |
 | 2026-12-14 | R6, recheck | **Performance:** the home page had dropped to 90 on Lighthouse mobile. React now draws the first page in short steps, and phones load smaller pictures for the ring. Medians: home 95, Klayne 97, Chassets 97, B2B Billiards 97, Ourverse 97, bar exam planner 98, Albion 95. With the slowdown matched to this computer, home is 98. Accessibility, best practices and SEO are 100 on all seven pages, and layout shift is 0. **Accessibility:** 588 checks on all eight pages at 320 to 1600px in both themes, with the menu open, wider text spacing and double text size. axe finds nothing. Found and fixed: high contrast mode hid the ring's pictures and the line under the email, and double-size text pushed the header of project pages off the side on small phones. **Link previews and sitemap:** 88 checks pass, with seven addresses, each with its own title, description and picture. All outside links respond, except Facebook, which refuses automatic checks. All earlier checks pass, except the smoothness check with a slowed processor known from R4. First-load JavaScript is 149.5 kB compressed of 150 kB. Not tested: Safari, Firefox, real phones, a real screen reader and a live address |
+| 2026-12-14 | L1, new hero, logo strip and tools on phones | The old hero is commented out, and its picture is no longer requested early. Tested in Chrome: 327 new checks pass at 320, 360, 768, 1280 and 1600px in both themes, with and without reduced motion. They cover every key and project button, dragging by mouse and touch, pausing, layout shift and axe. The test scripts of earlier tasks were not run again, and Lighthouse was not measured. First-load JavaScript is 149.8 kB compressed of 150 kB, so anything new must load separately. The strip's movement already does |

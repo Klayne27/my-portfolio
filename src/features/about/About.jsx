@@ -6,7 +6,7 @@ export default function About() {
   return (
     <div className="meet overflow-x-clip">
       <div className="page-container">
-        <div className="flex items-center border-t border-border pt-section tablet:h-(--intro-height) tablet:pt-0">
+        <div className="flex items-center pt-section tablet:h-(--intro-height) tablet:motion-safe:pt-0">
           <p className="max-w-[7em] text-hero">
             {about.intro} <span className="highlight whitespace-nowrap">{about.introMark}</span>
           </p>

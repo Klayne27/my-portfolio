@@ -1,0 +1,61 @@
+/*
+ * The keys in the hero. Each is a flat plate with a cap on it. The cap sits a little high, and drops when pressed.
+ * Only the cap moves, so the button and everything around it stay still.
+ */
+.name-key {
+  --key-travel: clamp(5px, 0.9vw, 12px);
+  position: relative;
+  aspect-ratio: 4 / 5;
+}
+
+@media (width >= 48rem) {
+  .name-key {
+    aspect-ratio: 1;
+  }
+}
+
+/* Lower keys, so the line under them fits in a laptop window. */
+@media (width >= 64rem) {
+  .name-key {
+    aspect-ratio: auto;
+    height: clamp(9rem, 32svh, 15rem);
+  }
+}
+
+.name-key-cap {
+  position: absolute;
+  /* Covers the plate's own edge, so a pressed cap fits exactly. */
+  inset: -1px -1px calc(var(--key-travel) - 1px);
+  transition:
+    transform var(--duration-feedback) var(--ease-standard),
+    background-color var(--duration-feedback) var(--ease-standard);
+}
+
+.name-key:active .name-key-cap,
+.name-key[aria-pressed='true'] .name-key-cap {
+  transform: translateY(var(--key-travel));
+}
+
+@media (hover: hover) {
+  .name-key:hover .name-key-cap {
+    transform: translateY(calc(var(--key-travel) / 2));
+  }
+
+  .name-key:active .name-key-cap,
+  .name-key[aria-pressed='true']:hover .name-key-cap {
+    transform: translateY(var(--key-travel));
+  }
+}
+
+/* The name is typed once when the page opens. The letters are readable the whole time. */
+@media (prefers-reduced-motion: no-preference) {
+  .name-key-cap {
+    animation: type-key var(--duration-change) var(--ease-standard) calc(300ms + var(--order) * var(--duration-feedback));
+  }
+}
+
+@keyframes type-key {
+  50% {
+    transform: translateY(var(--key-travel));
+  }
+}

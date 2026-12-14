@@ -3,27 +3,9 @@ import TextLink from '../../components/ui/TextLink.jsx'
 import { projects } from '../../data/projects.js'
 import { toolsSection } from '../../data/site.js'
 import { tools } from '../../data/tools.js'
+import ToolsPicker from './ToolsPicker.jsx'
 
 const uses = (project, tool) => project.tools.includes(tool.id)
-
-/* Phones get a list, because seven columns do not fit. */
-function ToolsList() {
-  return (
-    <dl className="mt-8 tablet:hidden">
-      {tools.map((tool) => (
-        <div key={tool.id} className="border-t border-border py-3">
-          <dt className="font-semibold">{tool.name}</dt>
-          <dd className="mt-0.5 text-text-secondary">
-            {projects
-              .filter((project) => uses(project, tool))
-              .map((project) => project.name)
-              .join(', ')}
-          </dd>
-        </div>
-      ))}
-    </dl>
-  )
-}
 
 export default function ToolsTable() {
   // Pointing at a tool marks its projects. Pointing at or focusing a project marks its tools.
@@ -44,7 +26,7 @@ export default function ToolsTable() {
           </h2>
           <p className="mt-3 text-text-secondary">{toolsSection.intro}</p>
 
-          <ToolsList />
+          <ToolsPicker />
 
           <table
             aria-labelledby="tools-title"

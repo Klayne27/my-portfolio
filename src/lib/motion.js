@@ -17,3 +17,6 @@ export const spring = {
   card: { stiffness: 55, damping: 17, restDelta: 0.0005, skipInitialAnimation: true },
   cursor: { stiffness: 700, damping: 45, mass: 0.6 },
 }
+
+// The strip of logos. Pixels a second (negative is to the left), and how many seconds a throw takes to settle.
+export const strip = { speed: -28, settle: 0.5 }
