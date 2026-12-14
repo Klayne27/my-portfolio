@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phases A to G2 and R are done. The site is live on Vercel. L1 (new hero, logo strip, tools on phones) is built and verified, waiting for Wayne's review. The Vercel settings for G3 are ready. Left: Wayne deploys, then the live site is checked.
+**Current stage:** Phases A to G2 and R are done. The site is live on Vercel. L1 (new hero, logo strip, tools on phones) is built and verified, waiting for Wayne's review. G3 is done and checked on the live site.
 
 Sections 4 to 9 describe the current site.
 
@@ -677,8 +677,8 @@ Asked for by Wayne before launch. Built after G2 and before G3. The order keeps 
 
 - [x] **G1. Accessibility and performance.** *Needs: A to F.* Accept: section 11 targets met.
 - [x] **G2. SEO basics.** Titles, descriptions, favicon, share image, sitemap, robots. *Needs: F.* Accept: the share preview looks right.
-- [ ] **G3. Deploy.** *Needs: G1, G2, Phase R, and a separate approval.* Accept: every route works on the live site.
-  Prepared: `vercel.json` and the live address. Left: Wayne deploys, then test every route, the 404 response, link previews, the sitemap and Lighthouse on the live address.
+- [x] **G3. Deploy.** *Needs: G1, G2, Phase R, and a separate approval.* Accept: every route works on the live site.
+  Done on Vercel. Results are in the progress log. Previews inside Messenger and Facebook themselves were not tested.
 
 ### Phase L: After launch
 
@@ -748,3 +748,4 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-14 | L1, new hero, logo strip and tools on phones | The old hero is commented out, and its picture is no longer requested early. Tested in Chrome: 327 new checks pass at 320, 360, 768, 1280 and 1600px in both themes, with and without reduced motion. They cover every key and project button, dragging by mouse and touch, pausing, layout shift and axe. The test scripts of earlier tasks were not run again, and Lighthouse was not measured. First-load JavaScript is 149.8 kB compressed of 150 kB, so anything new must load separately. The strip's movement already does |
 | 2026-12-14 | G3, deploy, part 2 | The site is on Vercel, where project pages opened directly gave a 404, and there was no sitemap or preview image. Added `vercel.json` and the live address. In the build, all seven pages have full canonical and share image addresses, every image exists, and the sitemap lists all seven. On a local server with clean addresses, all seven open directly and an unknown address gives a 404. Not deployed yet, so the live site still has the faults, and the headers are untested |
 | 2026-12-14 | G3, deploy, part 3 | `netlify.toml` and the Netlify part of `build/pageFiles.js` are gone. The home page has a new share image with the name keys, and matching alt text. Lint and build pass, and the built home page points to the new image |
+| 2026-12-14 | G3, deploy, part 4 | Checked on `https://wayneaustria.vercel.app`. All seven pages open directly, on reload and by clicking. Unknown addresses give a 404. The sitemap, preview images, cache and security headers are right. No broken pictures, no script errors, and axe finds nothing at 360 and 1280px in the light theme. All 11 links to other sites respond. Lighthouse mobile, median of five: home 99, Klayne 99, Chassets 99, B2B Billiards 99, Ourverse 100, bar exam planner 100, Albion 99. Accessibility, best practices and SEO are 100 on all seven, and layout shift is 0 |
