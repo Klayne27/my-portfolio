@@ -93,7 +93,7 @@ export default function ToolsTable() {
                   >
                     {tool.name}
                   </th>
-                  {projects.map((project) => (
+                  {projects.map((project, column) => (
                     <td
                       key={project.slug}
                       className={`px-2 transition-colors ${marked?.project === project ? 'bg-hover' : ''}`}
@@ -103,8 +103,10 @@ export default function ToolsTable() {
                         <span
                           data-tooltip-id="tip"
                           data-tooltip-content={`${tool.name} ${toolsSection.join} ${project.name}`}
-                          className="block size-3.5 border border-accent-text bg-accent"
-                        />
+                          className="block size-3.5 border border-accent-text"
+                        >
+                          <span style={{ '--column': column }} className="fill-in block size-full bg-accent" />
+                        </span>
                       )}
                       <span className="sr-only">
                         {uses(project, tool) ? toolsSection.usedLabel : toolsSection.unusedLabel}

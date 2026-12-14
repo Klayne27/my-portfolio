@@ -2,9 +2,9 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phases A to F, G1, G2 and R1 to R4b are done. R4c, small adjustments, is built and verified, waiting for Wayne's review. Next task: R5, not started. G3 (deploy) is prepared and waits for Phase R.
+**Current stage:** Phases A to F, G1, G2 and R1 to R4c are done and approved. R5 is built and verified, waiting for Wayne's review. Next task: R6, not started. G3 (deploy) is prepared and waits for Phase R.
 
-**Until Phase R is built, sections 4 to 9 describe the goal, not the current site.** Parts that are still to be built are marked "Phase R".
+Sections 4 to 9 describe the current site.
 
 **Status words used here**
 - **Proposed:** recommended, waiting for Wayne's approval.
@@ -85,9 +85,10 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D48 | The projects are shown on a ring of six curved screens that turns as the visitor scrolls, like the one on valentin-chevalier.com. It replaces the wall | Wayne's choice. D44 applies here too: the look and behaviour are followed, with our own code, words, colours and fonts | Approved |
 | D49 | The ring is made with CSS 3D and Framer Motion, without a new library | Wayne allowed a well-known library if one fits. No carousel library draws a curved ring. Three.js could, but it adds at least 135 kB to a 148 kB site, and the CSS version looks the same | Approved |
 | D50 | Order of the home page: hero, About, Klayne as the featured project, the ring, Tools, Contact. "Work" in the header leads to Klayne | Wayne's choice | Approved |
-| D51 | Klayne gets its own section with the three scenes from the old Selected work, and stays on the ring too, which is now called "All projects" | Wayne's biggest project. The section and the ring show different screens of it | Section approved. Keeping it on the ring is proposed with R4b |
-| D52 | A photo of Wayne, made into a card, starts beside an intro line and travels down to its place beside the About text. It crosses the page, turns over once and straightens | Wayne's idea and photo. It replaces the margin note effect planned in D42 | Idea approved. The intro line and the turn are proposed with R4b |
+| D51 | Klayne gets its own section with the three scenes from the old Selected work, and stays on the ring too, which is now called "All projects" | Wayne's biggest project. The section and the ring show different screens of it | Approved |
+| D52 | A photo of Wayne, made into a card, starts beside an intro line and travels down to its place beside the About text. It crosses the page, turns over once and straightens | Wayne's idea and photo. It replaces the margin note effect planned in D42 | Approved |
 | D53 | Chassets comes before B2B Billiards everywhere | Wayne changed the order in `projects.js` and `pages.js` | Approved |
+| D54 | The hero, Tools and Contact effects are CSS animations tied to the scroll, not JavaScript | Adds nothing to the first load and nothing for the processor. Browsers without this feature show the finished state, so nothing is lost | Proposed with R5 |
 
 ## 2. Open questions
 
@@ -264,7 +265,7 @@ Text lines stay under 62 characters, using the `measure` utility for body text a
 | `--duration-scene` | 420ms | Theme wipe, page change |
 | `--ease-standard` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | Everything except the scroll spring |
 
-Only the hero has an entrance animation. Scroll effects (Phase R) follow the rules in section 7.
+Only the hero has an entrance animation. Scroll effects follow the rules in section 7.
 
 ## 6. Pages and sections
 
@@ -300,7 +301,7 @@ The two marked parts are one button. Pressing it moves to the next project, chan
 - The preview starts at the third line. The first two lines may use all 8 columns, and the rest wrap before the mat.
 - A small arrow ends the sentence and belongs to the button.
 - Space for the longest sentence is reserved so nothing below moves.
-- Phase R: the preview moves slower than the text as the page scrolls away.
+- The preview moves slower than the text as the page scrolls away, by up to 72px. Laptop and desktop only, where the two are side by side.
 
 ### All projects
 
@@ -346,13 +347,13 @@ Below it, one wide screen on a mat that fills the full width of the page. It ris
 
 ### Tools
 
-Heading: "What I used, and where". The table from section 3, with lime squares for the marks. Hovering a row highlights its projects. Hovering or focusing a project name highlights its tools (D29). Project names open that project's page. Phase R: the squares fill in row by row while scrolling. HTML and CSS are mentioned in one line above the table. On mobile each tool lists its project names as text.
+Heading: "What I used, and where". The table from section 3, with lime squares for the marks. Hovering a row highlights its projects. Hovering or focusing a project name highlights its tools (D29). Project names open that project's page. The squares fill in row by row, and from left to right, while scrolling. Their edges are always visible, so the table can be read before that. HTML and CSS are mentioned in one line above the table. On mobile each tool lists its project names as text.
 
 ### Contact
 
 > Have something in mind? Write to me.
 
-The email address in large type with a copy button that changes to "Copied" for two seconds and announces it to screen readers. If the browser refuses, it says "Couldn't copy". Below it, a text list: GitHub, YouTube, Facebook, Instagram, X. There is no form. Phase R: the line under the email draws itself while scrolling, and thickens on hover.
+The email address in large type with a copy button that changes to "Copied" for two seconds and announces it to screen readers. If the browser refuses, it says "Couldn't copy". Below it, a text list: GitHub, YouTube, Facebook, Instagram, X. There is no form. A lime line draws itself over a grey one under the email while scrolling, and thickens on hover.
 
 ### Project pages
 
@@ -386,10 +387,12 @@ The same four parts for every project:
 | Project name | Lights up from left to right as its screen arrives | Same | Always lit |
 | Photo card | Travels from the intro to the About text while scrolling, and turns over once | Same, over a shorter distance | Lies still beside the text |
 | Featured screen | Rises into place while scrolling. Its three names choose the screen | Tap a name | No rise |
-| Scroll drift (Phase R) | The hero preview moves a little slower than the page | Same | Off |
+| Scroll drift | The hero preview moves a little slower than the page | Off | Off |
+| Tools squares | Fill in row by row while scrolling | A list without squares | Always full |
+| Email line | Draws itself while scrolling, thickens on hover | Draws itself | Always complete |
 | Sideways gallery | The row moves sideways as the visitor scrolls down | Vertical stack | Vertical stack |
-| Smooth scrolling (Phase R) | The page glides after the mouse wheel | Off, phones do this themselves | Off |
-| Links (Phase R) | The underline sweeps in on hover | None | Shows at once |
+| Smooth scrolling | The page glides after the mouse wheel. Links, keys, the scroll bar, back and forward end a glide at once | Off, phones do this themselves | Off |
+| Links | A 2px line sweeps in from the left on hover or keyboard focus, and leaves to the right | None | Shows at once |
 | Page change | 240ms crossfade, then focus moves to the page heading | Same | Instant |
 
 **Motion rules (D45):**
@@ -412,9 +415,9 @@ The same four parts for every project:
 | Styling | Tailwind CSS 4 with `@tailwindcss/vite` | Works directly with CSS variables |
 | Routing | `react-router-dom` 7 | Preferred. Version 8 uses the `react-router` package, so a later upgrade is mostly an import change |
 | Animation | `framer-motion` 15 with `LazyMotion` | Preferred, and loads only the features used |
-| Scroll effects | `useScroll` and `useTransform` from `framer-motion` | Already installed, so GSAP is not needed |
+| Scroll effects | `useScroll` and `useTransform` from `framer-motion`, and CSS `animation-timeline` in `styles/effects.css` | Already installed, so GSAP is not needed. See D54 |
 | Project ring | CSS 3D transforms. Each screen is cut into 12 strips that bend around the ring | See D49 |
-| Smooth scrolling (Phase R) | `lenis` 1.3, about 6 kB compressed | The library dhk uses. Loaded separately (D43) |
+| Smooth scrolling | `lenis` 1.3, 6.4 kB compressed | The library dhk uses. Loaded separately (D43) |
 | Tooltips | `react-tooltip` 6 | Preferred |
 | Fonts | `@fontsource-variable/schibsted-grotesk`, `@fontsource-variable/newsreader` | Served from the site itself |
 | Icons | A few local SVG components | Too few to need a library |
@@ -456,13 +459,13 @@ public/
 src/
   main.jsx
   App.jsx
-  styles/       index.css, tokens.css, base.css, transitions.css, gallery.css, carousel.css, meet.css
+  styles/       index.css, tokens.css, base.css, transitions.css, gallery.css, carousel.css, meet.css, effects.css
   data/         projects.js, tools.js, links.js, site.js (section copy), pages.js (titles, descriptions, live address), stories.js (drafts)
   context/      ThemeProvider.jsx, themeContext.js
   hooks/        useTheme.js, useMediaQuery.js, usePageMeta.js
   lib/          motion.js, gallery.js, carousel.js, heroSizes.js
   components/
-    layout/     Layout, Header, ScrollProgress, CursorTag, Tooltips, Footer, PageError
+    layout/     Layout, Header, ScrollProgress, CursorTag, SmoothScroll (loaded separately), Tooltips, Footer, PageError
     ui/         ThemeSwitch, TextLink, Button, ProjectMat, Screenshot, Swap, CopyButton
   features/
     hero/  tools/  contact/
@@ -480,7 +483,6 @@ The folder structure above and the tree below show the current site. They are up
 
 | | Files |
 |---|---|
-| Still to come | `components/layout/SmoothScroll` |
 | Removed in R4 | `features/explorer/`, `features/selected-work/`, `useExplorerParams`, `explorerPath`, `getView`, the three highlights of each project, and their copy in `site.js` |
 
 Addresses such as `/?project=chassets` stop working. Nothing is published yet, so no shared link breaks.
@@ -504,7 +506,7 @@ App
         ProjectFacts, KlayneStory or B2BStory or ShortStory, NextProject
       NotFoundPage
     Footer
-    CursorTag, Tooltips
+    CursorTag, SmoothScroll, Tooltips
 ```
 
 `ProjectMat`, `Screenshot` and `Swap` (shows one screen at a time) are shared by the hero, the project list and the project pages.
@@ -640,7 +642,7 @@ Asked for by Wayne before launch. Built after G2 and before G3. The order keeps 
 - [x] **R4. Project ring.** Was the project wall until D48. Selected work and the explorer are removed. *Needs: R3.* Accept: every project is reachable by mouse, keyboard and touch.
 - [x] **R4b. Intro, photo card and featured project.** Asked for by Wayne before R5 (D50 to D52). *Needs: R4.* Accept: Wayne approves the new words, and the card covers no text on its way.
 - [x] **R4c. Adjustments.** Klayne's home feed and profile added to its gallery, and a slower, smoother photo card. *Needs: R4b.* Accept: Wayne approves both pictures and the turn.
-- [ ] **R5. Smooth scrolling and section effects.** `lenis`, hero, Tools, Contact and links. About has its effect from R4b. *Needs: R4.* Accept: every motion rule in section 7 is met.
+- [x] **R5. Smooth scrolling and section effects.** `lenis`, hero, Tools, Contact and links. About has its effect from R4b. *Needs: R4.* Accept: every motion rule in section 7 is met.
 - [ ] **R6. Recheck.** Accessibility, performance, link previews and the sitemap. *Needs: R5.* Accept: section 11 targets met again.
 
 ### Phase G: Launch
@@ -661,7 +663,7 @@ Checked with each interface task:
 - Checked at 360, 768, 1280 and 1600px, in both themes.
 - Fully usable by keyboard, with visible focus.
 - Checked with reduced motion turned on.
-- Phase R: also checked in a short window, and by mouse wheel with smooth scrolling on.
+- Also checked in a short window, and by mouse wheel with smooth scrolling on.
 - First-load JavaScript measured. If a task would go over the limit, stop and explain.
 
 Checked before launch:
@@ -709,3 +711,4 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-14 | R4, project ring | Wayne changed the plan from a wall to a turning ring like valentin-chevalier.com (D48). Built with CSS 3D and Framer Motion, no new dependency (D49). Selected work and the explorer are gone, and Close returns to the same project. Tested in Chrome at 360, 390, 768, 1024, 1280 and 1600px in both themes, by wheel, buttons, keyboard, mouse and real swipes, with reduced motion and in short windows: 663 of 665 new checks pass, axe finds nothing, and nothing shifts. The two that fail measure smoothness with the processor slowed four times: about 40 frames a second, where the check asked for 50. At normal speed it runs at full speed. Measure again in R6, and on a real phone. All earlier checks pass after removing the parts that tested the old sections. First-load JavaScript is 148.3 kB compressed of 150 kB, so R5 has under 2 kB unless something loads separately |
 | 2026-12-14 | R4b, intro, photo card and featured project | New order for the home page (D50). Wayne's photo became a card that travels from the intro to the About text, and Klayne has its own section. The photo is saved in two sizes, 10 and 19 kB. Tested in Chrome at 320, 360, 390, 768, 1024, 1280, 1600 and 1920px in both themes: 435 new checks pass. They confirm the card covers no text on its way and stops exactly in its place, nothing shifts, and axe finds nothing. All earlier checks pass after updating them for the new order, except the two smoothness checks known from R4. The ring's screens now load separately. First-load JavaScript is 149.2 kB compressed of 150 kB, so R5 must load its effects separately or make room first |
 | 2026-12-14 | R4c, adjustments | Two more Klayne screens, home feed and profile, so its gallery has eight. They were taken from a temporary copy of its public code with invented people, because the pictures in its repository show real users. The photo card now turns over almost its whole trip and glides after the scroll. With the same scrolling, its fastest moment is about seven times slower than before. Tested in Chrome: the 435 card and section checks, the 545 project page checks, and the image, hero, About and scroll progress checks all pass. First-load JavaScript is 149.4 kB compressed of 150 kB |
+| 2026-12-14 | R5, smooth scrolling and section effects | `lenis` added, only with a mouse and motion allowed, loaded after the page. The hero picture drifts, the tools squares fill in, the email line draws itself and link lines sweep in. Found and fixed while testing: following a link in the middle of a glide let the old glide carry on, so the page ended up in the wrong place. Tested in Chrome: 176 new checks pass, including links, keys, back, reload and page changes during a glide, with `lenis` blocked, on phones and with reduced motion. All earlier checks pass after giving two of them time for the glide to finish, except the two smoothness checks known from R4. The new effects do not change those: 22 ms a frame with and without them. First-load JavaScript is 149.5 kB compressed of 150 kB, and `lenis` adds 6.4 kB later on computers |

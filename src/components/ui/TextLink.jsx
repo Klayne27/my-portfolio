@@ -1,15 +1,16 @@
 import { Link, useLocation, useResolvedPath } from 'react-router-dom'
 
 const styles = {
-  default:
-    'underline decoration-accent-text decoration-1 underline-offset-4 hover:decoration-2',
-  // The line grows with the text, for links in heading sizes.
-  large:
-    'underline decoration-accent-text decoration-[0.05em] underline-offset-[0.14em] hover:decoration-[0.09em]',
+  default: 'underline decoration-accent-text decoration-1 underline-offset-4',
+  // For heading sizes. Both of its lines are in styles/effects.css.
+  large: '',
   // For links that wrap a whole tile, which show hover in their own way.
   plain: '',
-  quiet: 'decoration-accent-text decoration-2 underline-offset-4 hover:underline',
+  quiet: '',
 }
+
+// The line that moves, in styles/effects.css.
+const lines = { default: 'link-line', quiet: 'link-line', large: 'link-line-large' }
 
 /* Fades to another page. Links within the same page just scroll. */
 function PageLink({ to, ...props }) {
@@ -20,12 +21,17 @@ function PageLink({ to, ...props }) {
 }
 
 /* Use `to` for pages on this site and `href` for everything else. */
-export default function TextLink({ to, href, variant = 'default', className = '', ...props }) {
+export default function TextLink({ to, href, variant = 'default', className = '', children, ...props }) {
+  const content = lines[variant] ? <span className={lines[variant]}>{children}</span> : children
   const classes = `rounded-frame ${styles[variant]} ${className}`
 
   return to ? (
-    <PageLink to={to} className={classes} {...props} />
+    <PageLink to={to} className={classes} {...props}>
+      {content}
+    </PageLink>
   ) : (
-    <a href={href} className={classes} {...props} />
+    <a href={href} className={classes} {...props}>
+      {content}
+    </a>
   )
 }

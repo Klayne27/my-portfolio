@@ -44,7 +44,9 @@ export default function Hero() {
         className="mt-8 laptop:col-span-6 laptop:col-start-7 laptop:row-span-2 laptop:row-start-1 laptop:mt-[calc(2.2*var(--text-hero))]"
       >
         {/* One image ahead, so the next press never shows an empty mat. */}
-        <HeroPreview projects={heroProjects} activeIndex={activeIndex} loadedCount={presses + 2} />
+        <div className="drift">
+          <HeroPreview projects={heroProjects} activeIndex={activeIndex} loadedCount={presses + 2} />
+        </div>
       </m.div>
 
       <div className="mt-8 laptop:mt-12 laptop:col-span-5 laptop:col-start-1 laptop:row-start-2">

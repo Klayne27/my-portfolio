@@ -1,0 +1,117 @@
+/*
+ * Effects that follow the scroll without any JavaScript. Browsers that cannot link an animation
+ * to the scroll show the finished state, and so does reduced motion.
+ */
+
+/* How much of a line is drawn, and how thick it is. Registered, so they can change smoothly. */
+@property --line-drawn {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 100%;
+}
+
+@property --line-thickness {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+/*
+ * The underline of links. It sweeps in from the left on hover and leaves to the right.
+ * The gradient is a single flat colour: it is the only way to draw a line that follows the text over several lines.
+ */
+.link-line {
+  padding-bottom: 0.25em;
+  background-image: linear-gradient(var(--raw-accent-text), var(--raw-accent-text));
+  background-repeat: no-repeat;
+  background-position: 100% calc(100% - 0.17em);
+  background-size: 0% 2px;
+  transition: background-size var(--duration-change) var(--ease-standard);
+}
+
+:focus-visible > .link-line {
+  background-position-x: 0;
+  background-size: 100% 2px;
+}
+
+@media (hover: hover) {
+  :hover > .link-line {
+    background-position-x: 0;
+    background-size: 100% 2px;
+  }
+}
+
+/* The large email address. A lime line is drawn over a grey one while scrolling, and grows thicker on hover. */
+.link-line-large {
+  --line-thickness: 0.05em;
+  padding-bottom: 0.1em;
+  background-image:
+    linear-gradient(var(--raw-accent-text), var(--raw-accent-text)),
+    linear-gradient(var(--raw-border-strong), var(--raw-border-strong));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size:
+    var(--line-drawn) var(--line-thickness),
+    100% 1px;
+  transition: --line-thickness var(--duration-feedback) var(--ease-standard);
+}
+
+:focus-visible > .link-line-large {
+  --line-thickness: 0.09em;
+}
+
+@media (hover: hover) {
+  :hover > .link-line-large {
+    --line-thickness: 0.09em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-line {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* The hero's picture falls a little behind the text. Only where the two are side by side. */
+    @media (width >= 64rem) {
+      .drift {
+        animation: drift linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100vh;
+      }
+    }
+
+    /* Squares fill in row by row, and from left to right. Their edges are always there. */
+    .fill-in {
+      animation: fill-in var(--ease-standard) both;
+      animation-timeline: view();
+      animation-range: cover calc(6% + var(--column) * 2%) cover calc(18% + var(--column) * 2%);
+    }
+
+    .link-line-large {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 24%;
+    }
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateY(4.5rem);
+  }
+}
+
+@keyframes fill-in {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes draw {
+  from {
+    --line-drawn: 0%;
+  }
+}

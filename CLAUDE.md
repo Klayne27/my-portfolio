@@ -64,7 +64,7 @@ For everything a visitor reads:
 
 ## Stack
 
-React, Vite, JavaScript, Tailwind CSS 4, React Router DOM, Framer Motion, React Tooltip, and Lenis for smooth scrolling (from task R5). Reasons are in BLUEPRINT.md section 8.
+React, Vite, JavaScript, Tailwind CSS 4, React Router DOM, Framer Motion, React Tooltip, and Lenis for smooth scrolling. Reasons are in BLUEPRINT.md section 8.
 
 No GSAP, Zustand, Immer, TypeScript, icon library or PWA package without a new approved decision.
 

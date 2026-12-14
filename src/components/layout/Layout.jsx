@@ -9,8 +9,9 @@ import Tooltips from './Tooltips.jsx'
 // or section from starting at another one's saved scroll position.
 const getScrollKey = ({ key, pathname, search, hash }) => `${pathname}${search}${hash}:${key}`
 
-// Only an extra, so if it cannot load the page carries on without it.
+// Only extras, so if one cannot load the page carries on without it.
 const CursorTag = lazy(() => import('./CursorTag.jsx').catch(() => ({ default: () => null })))
+const SmoothScroll = lazy(() => import('./SmoothScroll.jsx').catch(() => ({ default: () => null })))
 
 export default function Layout() {
   const hasMouse = useMediaQuery('(hover: hover) and (pointer: fine)')
@@ -53,6 +54,7 @@ export default function Layout() {
       {hasMouse && allowsMotion && (
         <Suspense fallback={null}>
           <CursorTag />
+          <SmoothScroll />
         </Suspense>
       )}
     </div>
