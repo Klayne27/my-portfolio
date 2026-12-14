@@ -132,7 +132,7 @@ Provided or confirmed by Wayne for publishing. All responded on 2026-12-13.
 
 | Label | Link |
 |---|---|
-| Email | `weavonklayne@gmail.com` |
+| Email | `kleavonwayne6270@gmail.com` |
 | GitHub | `https://github.com/Klayne27` |
 | YouTube | `https://www.youtube.com/@wayne_austria` |
 | Facebook | `https://www.facebook.com/kleavonwayne.dufourt` |
