@@ -1,46 +1,91 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useCallback, useRef, useState } from 'react'
 import { about } from '../../data/site.js'
+import { useMediaQuery } from '../../hooks/useMediaQuery.js'
+import PhotoPrint from './PhotoPrint.jsx'
+import { useLanyardPlace } from './useLanyardPlace.js'
 
-// Loaded separately to keep the first load small. Its space is held by `photo-place`, so nothing moves when it arrives.
-const PhotoCard = lazy(() => import('./PhotoCard.jsx').catch(() => ({ default: () => null })))
+const PhotoLanyard = lazy(() => import('./PhotoLanyard.jsx').catch(() => ({ default: Failed })))
 
-/* A one-line intro, then the About text. The photo card starts beside the first and stops beside the second. */
+/* Shown when the lanyard's code does not arrive. */
+function Failed({ className, isDecoration }) {
+  return isDecoration ? null : (
+    <div className={`grid place-items-center ${className}`}>
+      <PhotoPrint />
+    </div>
+  )
+}
+
+/*
+ * A one-line intro, then the About text. On wide windows the lanyard hangs beside the intro first. On the way down
+ * it falls, and drops in again beside the About text. Phones only have the second one, between the two texts.
+ */
 export default function About() {
+  const introRef = useRef(null)
+  const aboutRef = useRef(null)
+  const { isWanted, place } = useLanyardPlace(introRef, aboutRef)
+  const isWide = useMediaQuery('(width >= 48rem)')
+  const moves = useMediaQuery('(prefers-reduced-motion: no-preference)')
+  const [hasFailed, setHasFailed] = useState(false)
+  const fail = useCallback(() => setHasFailed(true), [])
+  const isStill = !moves || hasFailed
+
   return (
     <div className="meet overflow-x-clip">
-      <div className="page-container relative">
-        <div className="flex items-center pt-section tablet:h-(--intro-height) tablet:motion-safe:pt-0">
+      <div ref={introRef} className="relative flex items-center py-section tablet:motion-safe:h-(--intro-height) tablet:motion-safe:py-0">
+        <div className="page-container">
           <p className="max-w-[7em] text-hero">
             {about.intro} <span className="highlight whitespace-nowrap">{about.introMark}</span>
           </p>
         </div>
-
-        {/* Beside the photo card while it crosses the page. Only where there is room for it. */}
-        <p className="code-note text-hero whitespace-nowrap ">
-          <span aria-hidden="true" style={{ '--from': '-0.35em' }} className="code-brace highlight">
-            {'{'}
-          </span>{' '}
-          {about.braces}{' '}
-          <span aria-hidden="true" style={{ '--from': '0.35em' }} className="code-brace highlight">
-            {'}'}
-          </span>
-        </p>
-
-        <section
-          id="about"
-          tabIndex={-1}
-          aria-labelledby="about-title"
-          className="mt-12 grid gap-x-6 pb-section outline-none tablet:mt-(--intro-gap,0px) tablet:scroll-mt-12 tablet:grid-cols-12 motion-reduce:pt-10"
-        >
-          <div className="tablet:col-span-4">
-            <div className="photo-place relative mx-auto w-(--card-width) tablet:mx-0">
-              <Suspense fallback={null}>
-                <PhotoCard />
-              </Suspense>
-            </div>
-            <p className="mt-6 max-w-[16em] border-t-2 border-accent-text pt-3 text-text-secondary">{about.note}</p>
+        {isWide && isWanted && !isStill && (
+          <div aria-hidden="true">
+            <Suspense fallback={null}>
+              <PhotoLanyard
+                isDecoration
+                held={place === 'intro'}
+                anchor={0.55}
+                onFail={fail}
+                className="absolute inset-y-0 right-0 w-[56%]"
+              />
+            </Suspense>
           </div>
-          <div className="mt-12 tablet:col-span-7 tablet:col-start-6 tablet:mt-0 laptop:col-span-6 laptop:col-start-6">
+        )}
+      </div>
+
+      <section
+        id="about"
+        ref={aboutRef}
+        tabIndex={-1}
+        aria-labelledby="about-title"
+        className="relative border-t border-border outline-none tablet:motion-safe:min-h-(--hang-height)"
+      >
+        <div
+          role={isStill ? undefined : 'img'}
+          aria-label={isStill ? undefined : about.photoAlt}
+          className={
+            isStill
+              ? 'page-container pt-section tablet:absolute tablet:w-[41%] tablet:max-w-none'
+              : 'h-(--hang-height) tablet:absolute tablet:inset-y-0 tablet:left-0 tablet:w-[41%]'
+          }
+        >
+          {isStill ? (
+            <PhotoPrint />
+          ) : (
+            isWanted && (
+              <Suspense fallback={null}>
+                <PhotoLanyard
+                  held={place === 'about'}
+                  anchor={isWide ? 0.52 : 0.5}
+                  onFail={fail}
+                  className="size-full"
+                />
+              </Suspense>
+            )
+          )}
+        </div>
+
+        <div className="page-container grid gap-x-6 pt-6 pb-section tablet:grid-cols-12 tablet:pt-section">
+          <div className="tablet:col-span-7 tablet:col-start-6 laptop:col-span-6 laptop:col-start-6">
             <h2 id="about-title" className="text-heading">
               {about.title}
             </h2>
@@ -51,9 +96,19 @@ export default function About() {
                 </p>
               ))}
             </div>
+            <p className="mt-8 max-w-[16em] border-t-2 border-accent-text pt-3 text-text-secondary">{about.note}</p>
+            <p className="code-note mt-12 text-hero whitespace-nowrap">
+              <span aria-hidden="true" style={{ '--from': '-0.35em' }} className="code-brace highlight">
+                {'{'}
+              </span>{' '}
+              {about.braces}{' '}
+              <span aria-hidden="true" style={{ '--from': '0.35em' }} className="code-brace highlight">
+                {'}'}
+              </span>
+            </p>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </div>
   )
 }

@@ -75,6 +75,7 @@ export const about = {
   // Stands in curly braces beside the photo card, on wide windows.
   braces: 'still learning',
   photoName: 'Wayne Austria',
+  photoRole: 'Self-taught developer',
   photoAlt: 'A black and white photo of Wayne at a table, looking off to the right.',
   title: 'About',
   paragraphs: [

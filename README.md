@@ -11,7 +11,7 @@ The personal website of Wayne Austria, a self-taught developer who mostly makes 
 - An introduction with my name as five keyboard keys. Each letter shows a short line about me
 - A slow strip of logos of the tools I work with. It can be held, dragged or paused
 - A ring of six curved project screens that turns as you scroll. It also works with buttons, the keyboard and swipes, and becomes a plain list with reduced motion
-- An intro with a photo card. On larger screens it travels down the page as you scroll, turns over, and stops beside the about text. On phones it flips all the way round as it scrolls into view
+- My photo on a 3D lanyard that can be dragged and turned over. On larger screens it falls from the intro and drops in beside the about text
 - A section for Klayne, the biggest project, with three screens to switch between
 - A table of which tools each project uses. On phones, pick a project to see its tools
 - A page for each of the six projects. Scrolling down moves a row of full-height screens sideways, and the story follows below it. On phones, and with reduced motion, the screens are stacked
@@ -28,7 +28,7 @@ The personal website of Wayne Austria, a self-taught developer who mostly makes 
 
 ## Technologies
 
-**In use:** React 19, Vite 8, JavaScript, Tailwind CSS 4, React Router DOM 7, Framer Motion 15, React Tooltip 6, Lenis 1.3, qrcode.react 4, ESLint, and the Schibsted Grotesk and Newsreader fonts.
+**In use:** React 19, Vite 8, JavaScript, Tailwind CSS 4, React Router DOM 7, Framer Motion 15, React Tooltip 6, Lenis 1.3, qrcode.react 4, three.js, ESLint, and the Schibsted Grotesk and Newsreader fonts.
 
 ## Setup
 
@@ -73,6 +73,7 @@ src/context/       theme and colour state
 src/data/          all project content, section copy and links
 src/hooks/         shared React hooks
 src/lib/           shared animation values
+src/vendor/        the Lanyard component from React Bits, with its licence
 src/styles/        colours, type and base styles
 build/             writes one HTML file per page when the site is built
 public/            files served as they are, including screenshots, icons and share images
@@ -85,6 +86,10 @@ README.md          this file
 ```
 
 The planned source structure is in [BLUEPRINT.md](BLUEPRINT.md#8-architecture).
+
+## Credits
+
+The lanyard is [Lanyard from React Bits](https://reactbits.dev/components/lanyard) by David Haz, with small changes. The logos come from [Simple Icons](https://simpleicons.org).
 
 ## Future plans
 

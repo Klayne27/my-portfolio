@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phases A to G and R, and tasks L1, L2 and L4, are done and approved. The site is live on Vercel. L3 (name in the header, colours) and L5 (planner screen, QR code) are built and verified, waiting for Wayne's review.
+**Current stage:** Phases A to G and R, and tasks L1, L2 and L4, are done and approved. The site is live on Vercel. L3 (name in the header, colours), L5 (planner screen, QR code) and L6 (lanyard) are built and verified, waiting for Wayne's review.
 
 Sections 4 to 9 describe the current site.
 
@@ -86,7 +86,7 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D49 | The ring is made with CSS 3D and Framer Motion, without a new library | Wayne allowed a well-known library if one fits. No carousel library draws a curved ring. Three.js could, but it adds at least 135 kB to a 148 kB site, and the CSS version looks the same | Approved |
 | D50 | Order of the home page: hero, About, Klayne as the featured project, the ring, Tools, Contact. "Work" in the header leads to Klayne | Wayne's choice | Approved |
 | D51 | Klayne gets its own section with the three scenes from the old Selected work, and stays on the ring too, which is now called "All projects" | Wayne's biggest project. The section and the ring show different screens of it | Approved |
-| D52 | A photo of Wayne, made into a card, starts beside an intro line and travels down to its place beside the About text. It crosses the page, turns over once and straightens | Wayne's idea and photo. It replaces the margin note effect planned in D42 | Approved |
+| D52 | A photo of Wayne, made into a card, starts beside an intro line and travels down to its place beside the About text. It crosses the page, turns over once and straightens | Wayne's idea and photo. It replaces the margin note effect planned in D42 | Replaced by D70 |
 | D53 | Chassets comes before B2B Billiards everywhere | Wayne changed the order in `projects.js` and `pages.js` | Approved |
 | D54 | The hero, Tools and Contact effects are CSS animations tied to the scroll, not JavaScript | Adds nothing to the first load and nothing for the processor. Browsers without this feature show the finished state, so nothing is lost | Approved |
 | D55 | The hero shows Wayne's name as five keyboard keys, with no projects in it. It replaces the project sentence (D9, D25 to D27), which is commented out in `HomePage.jsx` and keeps its files | Wayne found the projects repetitive in every section, and left the idea to Claude. It leads into "away from the keyboard" | Approved |
@@ -96,14 +96,16 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D59 | Vercel hosts the site, using the settings in `vercel.json`. `cleanUrls` lets `/work/klayne` open `work/klayne.html`. `netlify.toml` is deleted | Wayne deployed it there | Approved |
 | D60 | A loading screen shows once per visit: the name typed on five small keys. It ends when the name is typed and the page and its fonts are ready, and after 6 seconds at the latest. An exception to the rule against loading screens | Asked for by Wayne | Approved |
 | D61 | Faint skeleton lines of code lie behind the home page, and the ones near the mouse light up. Only the lines change colour, so there is no glow. The soft edge of the lit area is the one gradient | Wayne's idea | Approved |
-| D62 | On phones the photo card flips all the way round once while it scrolls into view. On wide windows "{ still learning }" stands in the half the card leaves empty | Wayne found the phone version weak and the wide one empty, and left both to Claude | Approved |
+| D62 | On phones the photo card flips all the way round once while it scrolls into view. On wide windows "{ still learning }" stands in the half the card leaves empty | Wayne found the phone version weak and the wide one empty, and left both to Claude | Replaced by D70 |
 | D63 | Visitors can switch between six colours: lime, crimson, ember orange, signal yellow, antique gold and navy. Each has a dark and a light version. Lime is the start, and the other five are Wayne's. This widens the rule that the site itself is only charcoal, off-white and lime | Wayne's idea, values and button words. "Start over", the label on the last colour, is Claude's | Approved. "Start over" waits for his review |
 | D64 | The header shows "W." and the full name rises beside it on hover or keyboard focus | Wayne's idea. The link is always read out with the full name, and the footer shows it on phones | Approved |
 | D65 | The featured project has no mat. Its screen sits on a plate like the keys in the hero, with the three names beside it. It opens with the home feed, under "Talk" | Wayne wanted the blue gone and the home feed shown, and left the look to Claude | Approved |
 | D66 | Klayne shows its home feed on the ring, and the ring no longer leans towards the pointer | Wayne's choice | Approved |
 | D67 | Links in the header land at once, also within the page. Gliding there was tried and taken out again | Wayne: passing the project ring on the way made it feel bad | Approved |
 | D68 | `qrcode.react` draws a QR code for the site in the contact section. It loads separately and is always dark on light | Wayne's choice of library. Many phones cannot read a light code on a dark background | Approved |
-| D69 | The photo card may pass over "{ still learning }" on wide windows while scrolling | Wayne set that timing and keeps it | Approved |
+| D69 | The photo card may pass over "{ still learning }" on wide windows while scrolling | Wayne set that timing and keeps it | Replaced by D70 |
+| D70 | The photo card is the Lanyard from React Bits, drawn in 3D with `three`. It hangs beside the intro, falls, and drops in again beside the About text | Wayne chose the component and left the execution to Claude. D49 turned `three` down for the ring because of its size, so here it only loads after the first sign of a visitor | Approved. The look waits for his review |
+| D71 | The component's code is in `src/vendor/`, with its licence and a list of what was changed. It may be used in this site, but not sold or shared on its own | Its licence is MIT with the Commons Clause | Approved |
 
 ## 2. Open questions
 
@@ -364,21 +366,21 @@ Heading: "All projects". Six curved screens stand on a ring in the middle of the
 
 ### Intro and About
 
-Both share one photo card, and sit right under the hero.
+Wayne's photo is a badge on a lanyard, drawn in 3D. It hangs from the line above a section, and there is only one at a time. Right under the hero.
 
-- **Intro:** "This is me, away from **the keyboard.**" in hero size, with the card beside it, tilted 5 degrees. It is about three quarters of a window tall from tablet up. On phones the card is under the line.
-- **On the way, from tablet up:** the card keeps its height in the window while the page moves past. It crosses to the left, turns over once (its back is lime with the W from the icon) and straightens. The turn takes almost the whole trip, and everything but the height glides after the scroll, so wheel steps never show (`spring.card`). It never covers any text.
-- **The note in braces:** "{ still learning }", in hero size, slides in from the right as the card leaves to the left, then the braces close around it. It is left out on phones and with reduced motion.
-- **On phones:** the card keeps its place under the line and flips all the way round once while it scrolls into view. It lands straight when it reaches the middle of the window.
-- **About:** the card stops in columns 1 to 4, with the text in columns 6 to 11. Wayne looks to the right, so he faces the words. On phones the card stops above the text.
-- Reduced motion: the card simply lies beside the text.
-- The card is a photo print: a 10px edge, a thin line, and his name under the photo. No shadow.
+- **Intro:** "This is me, away from **the keyboard.**" in hero size, with the lanyard at the right, from tablet up.
+- **Scrolling down:** once the About section reaches 70% of the window, the lanyard falls out of the intro. Half a second later it drops in at the left of the About text, bounces and swings. Scrolling back up does the same the other way.
+- **On phones:** there is one lanyard, between the two texts. It drops in when it scrolls into view.
+- **The badge:** photo, name and "Self-taught developer" on a light card, with "W." on the back. The back, the band and the small square follow the colour a visitor has chosen. `badge.js` draws them.
+- It can be dragged, and a press turns it over. A finger moving up or down on it still scrolls the page. It stops drawing once it hangs still.
+- **The note in braces:** "{ still learning }", in hero size, ends the About text. It slides in from the right and the braces close around it. Left out on phones.
+- **Reduced motion, no WebGL, or code that does not load:** the photo as a still card beside the text.
 
 > I taught myself to code by building things I wanted to use. In June 2025 I started Klayne, a place to study with friends online. I worked on it every day, stopped for six months, then came back and saw how much I had learned.
 >
 > Since then I've kept making things for people around me. I like the part where someone actually uses it.
 
-Under the card: "950 hours of focus time logged in my own app."
+Under the text: "950 hours of focus time logged in my own app."
 
 ### Featured project
 
@@ -430,8 +432,8 @@ The same four parts for every project:
 | Tooltips | Theme switch and the squares in the tools table | Not needed to understand anything | No movement |
 | Project ring | Turns as the page scrolls. The front screen grows by 2.5% under the pointer | Same, and it can be swiped | A plain list |
 | Project name | Lights up from left to right as its screen arrives | Same | Always lit |
-| Photo card | Travels from the intro to the About text while scrolling, and turns over once | Flips all the way round once while it scrolls into view | Lies still beside the text |
-| Note in braces | The words slide in as the card leaves, then the braces close around them | Left out on phones | Left out |
+| Lanyard | Drops in, swings and bounces. Falls out of the intro and drops in beside the About text. Drag it, or press it to turn it over | Same, in one place. Drag sideways, scroll over it freely | A still photo card |
+| Note in braces | The words slide in from the right, then the braces close around them | Left out on phones | Stands still |
 | Loading screen | The name is typed once, then the keys fade and the site fades in over 850ms | Same | Still keys, no fade |
 | Code background | Bars near the pointer light up and trail it a little | Faint bars only | Lights up without trailing |
 | Featured screen | Grows into place while scrolling. Its three names choose the screen | Tap a name | Stays the same size |
@@ -469,6 +471,7 @@ The same four parts for every project:
 | Smooth scrolling | `lenis` 1.3, 6.4 kB compressed | The library dhk uses. Loaded separately (D43) |
 | Tooltips | `react-tooltip` 6 | Preferred |
 | QR code | `qrcode.react` 4, 6 kB compressed | Wayne's choice. Loaded separately (D68) |
+| Lanyard | `three` 0.187, 152 kB compressed with the component | See D70. Loaded separately |
 | Fonts | `@fontsource-variable/schibsted-grotesk`, `@fontsource-variable/newsreader` | Served from the site itself |
 | Icons | A few local SVG components | Too few to need a library |
 | Hosting | Vercel, set up in `vercel.json` | See D59 |
@@ -516,6 +519,7 @@ src/
   context/      ThemeProvider.jsx, themeContext.js
   hooks/        useTheme.js, useMediaQuery.js, usePageMeta.js
   lib/          motion.js, gallery.js, carousel.js, heroSizes.js
+  vendor/       Lanyard from React Bits, with its licence
   components/
     layout/     Layout, Header, HomeLink, ScrollProgress, CursorTag, SmoothScroll (these three loaded separately), Tooltips, Footer, PageError
     ui/         ThemeSwitch, PaletteButton, TextLink, Button, ProjectMat, Screenshot, Swap, CopyButton
@@ -525,7 +529,7 @@ src/
     logos/      LogoStrip, MovingLogos (loaded separately), Logos
     tools/      ToolsTable, ToolsPicker (phones)
     contact/    Contact, SiteCode (loaded separately)
-    about/      About, PhotoCard (loaded separately)
+    about/      About, PhotoPrint, useLanyardPlace, PhotoLanyard and badge (these two loaded separately)
     featured/   FeaturedProject
     projects/   Projects, ProjectRing, RingScreens (loaded separately), ProjectText, ProjectList
     project/    ProjectGallery, ProjectIntro, ProjectFacts, NextProject
@@ -554,7 +558,7 @@ App
         CodeLines
         NameKeys
         LogoStrip > MovingLogos > Logos
-        About > PhotoCard
+        About > PhotoLanyard > Lanyard, or PhotoPrint
         FeaturedProject
         Projects > ProjectRing > RingScreens, ProjectText
         Projects > ProjectList > ProjectText (reduced motion and short windows)
@@ -719,6 +723,7 @@ Asked for by Wayne before launch. Built after G2 and before G3. The order keeps 
 - [x] **L3. Name in the header, and colours to choose from.** Asked for by Wayne. *Needs: L2.* Accept: every colour works in dark and light, and is remembered.
 - [x] **L4. Featured project and ring.** Asked for by Wayne. *Needs: L3.* Accept: Wayne approves the new look of the featured project.
 - [x] **L5. Planner screen and QR code.** Asked for by Wayne. *Needs: L4.* Accept: Wayne approves the new picture, and the code can be read in every colour.
+- [x] **L6. Lanyard.** Asked for by Wayne. *Needs: L5.* Accept: Wayne approves the look, and the first load stays under its limit.
 
 ### Phase H: Optional
 
@@ -794,3 +799,4 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-14 | L4, featured project and ring | 244 new checks pass at six widths from 320 to 1600px, in both themes, with and without reduced motion: the pictures, choosing by mouse and touch, nothing overlaps, the ring does not tilt, the front screen still grows, and axe. The 172 checks for L3 and the 327 for L1 pass. For L2, 89 pass and 5 fail, all for the card passing over the note in braces, which follows from the timing Wayne set. First-load JavaScript is 149.1 kB compressed of 150 kB |
 | 2026-12-14 | L5, planner screen, gliding links and QR code | The picture comes from a fresh copy of the public code, with invented progress that adds up to the numbers on the other planner screens. Only that one answer was made up, so no database was needed. Its header, which has a name in it, is cropped out. 128 new checks pass: every header link and the name land in the right place on a phone and a laptop, back is still instant, reduced motion jumps, a wheel glide does not get in the way, and the QR code was read from screenshots in all six colours and both themes. Fixed on the way: the end of an earlier scroll could cancel the next glide. The 244 checks for L4, 172 for L3 and 327 for L1 pass. Of the 94 for L2, 5 fail because of D69, and one failed once: the light behind the page had not loaded yet when the test moved the mouse. It then passed 20 times out of 20. First-load JavaScript is 149.4 kB compressed of 150 kB |
 | 2026-12-14 | L5, adjustments | Asked for by Wayne. Links within the page land at once again, and `lib/glide.js` is gone. The email address is slightly smaller on phones, so it stays on one line. 25 checks pass: the address on one line at 13 widths from 320 to 1600px, and every header link and the name landing at once in the right place at three widths. First-load JavaScript is 149.4 kB compressed of 150 kB |
+| 2026-12-14 | L6, lanyard | Replaces the photo card and its scroll animation. On a 1280 x 720 window the two sections went from 2.1 to 1.9 windows tall. 77 new checks pass at seven sizes from 320 to 1920px: it hangs inside its space, drag, press, colours, quick scrolling back and forth, a finger scrolling over it, axe, no layout shift, and the still card with reduced motion, without WebGL and with blocked code. Changed in the component: dropping in and falling out, scrolling by touch, and stopping when still, which it never did. The 172 checks for L3, 244 for L4 and 327 for L1 pass. The old card checks no longer apply. Nothing of it loads before a visitor moves, scrolls or types. First-load JavaScript is 149.9 kB compressed of 150 kB. Lighthouse and a real phone still have to be checked |

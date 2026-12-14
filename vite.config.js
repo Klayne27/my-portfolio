@@ -25,4 +25,6 @@ function preloadMainFont() {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), preloadMainFont(), pageFiles()],
+  // The lanyard's 3D code is about 600 kB before compression. It only loads once a visitor does something.
+  build: { chunkSizeWarningLimit: 650 },
 })
