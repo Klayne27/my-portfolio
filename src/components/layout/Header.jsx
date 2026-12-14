@@ -8,8 +8,8 @@ import { projectPage } from '../../data/site.js'
 import ScrollProgress from './ScrollProgress.jsx'
 
 const navigation = [
-  { label: 'Work', to: '/#work' },
   { label: 'About', to: '/#about' },
+  { label: 'Work', to: '/#work' },
   { label: 'Contact', to: '/#contact' },
 ]
 

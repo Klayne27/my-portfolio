@@ -8,7 +8,8 @@ The personal website of Wayne Austria, a self-taught developer who mostly makes 
 
 - An interactive introduction. Pressing the sentence moves through four projects and their screenshots
 - A ring of six curved project screens that turns as you scroll. It also works with buttons, the keyboard and swipes, and becomes a plain list with reduced motion
-- A short about section
+- An intro with a photo card that travels down the page as you scroll, turns over, and stops beside the about text
+- A section for Klayne, the biggest project, with three screens to switch between
 - A table of which tools each project uses
 - A page for each of the six projects. Scrolling down moves a row of full-height screens sideways, and the story follows below it. On phones, and with reduced motion, the screens are stacked
 - Contact links, with a button that copies the email address

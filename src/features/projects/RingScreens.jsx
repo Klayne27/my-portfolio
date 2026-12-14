@@ -1,5 +1,6 @@
 import { memo } from 'react'
 import { Link } from 'react-router-dom'
+import { projects } from '../../data/projects.js'
 import { STRIP_ANGLE, STRIPS } from '../../lib/carousel.js'
 
 const strips = Array.from({ length: STRIPS }, (_, index) => index)
@@ -28,8 +29,8 @@ function getPictures({ slug, views }) {
 }
 
 /* Kept apart and remembered, so turning the ring never redraws the strips. */
-const Strips = memo(function Strips({ project, hasPictures }) {
-  const pictures = hasPictures ? getPictures(project) : []
+const Strips = memo(function Strips({ project }) {
+  const pictures = getPictures(project)
   const each = (write) => pictures.map(write).join(', ')
 
   return strips.map((index) => (
@@ -52,7 +53,7 @@ const Strips = memo(function Strips({ project, hasPictures }) {
  * One project on the ring. It repeats the link beside the project's name for people who use a mouse or touch,
  * so keyboards and screen readers skip it.
  */
-export default function RingScreen({ project, angle, isFront, hasPictures, onClick }) {
+function RingScreen({ project, angle, isFront, onClick }) {
   return (
     <Link
       to={project.links.story}
@@ -69,7 +70,20 @@ export default function RingScreen({ project, angle, isFront, hasPictures, onCli
         '--project-line': project.mat.line ?? 'var(--raw-frame)',
       }}
     >
-      <Strips project={project} hasPictures={hasPictures} />
+      <Strips project={project} />
     </Link>
   )
+}
+
+/* Everything on the ring. It loads separately, because the names and links beside it work without it. */
+export default function RingScreens({ front, onPress }) {
+  return projects.map((project, index) => (
+    <RingScreen
+      key={project.slug}
+      project={project}
+      angle={(index * 360) / projects.length}
+      isFront={index === front}
+      onClick={(event) => onPress(event, index)}
+    />
+  ))
 }

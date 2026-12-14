@@ -25,7 +25,7 @@ export const cursorLabels = {
 export const themeTips = { dark: 'Switch to light', light: 'Switch to dark' }
 
 export const projectsSection = {
-  title: 'Projects',
+  title: 'All projects',
   link: 'See the project',
   previous: 'Previous',
   next: 'Next',
@@ -34,7 +34,26 @@ export const projectsSection = {
 // Shown next to the name, so nobody takes these for finished work for a client.
 export const conceptLabels = { 'b2b-billiards': 'Concept for a real hall in Caloocan' }
 
+// The project with its own section on the home page. Each scene's `view` is a screen from projects.js.
+export const featured = {
+  slug: 'klayne',
+  title: 'Featured project',
+  text: 'It’s my biggest project. I worked on it alone, ten hours a day, for about six months.',
+  scenes: [
+    { id: 'study', view: 'live-sessions', title: 'Study together', text: 'Start a timer and see who else is at it.' },
+    { id: 'talk', view: 'group-chat', title: 'Talk', text: 'Posts, group chats, and a room for everyone.' },
+    { id: 'level-up', view: 'wardrobe', title: 'Level up', text: 'Hours turn into levels, badges and new looks.' },
+  ],
+  storyLink: 'Read the story',
+  liveLink: 'Visit Klayne',
+}
+
 export const about = {
+  // The large line above the section. The second part is marked in lime.
+  intro: 'This is me, away from',
+  introMark: 'the keyboard.',
+  photoName: 'Wayne Austria',
+  photoAlt: 'A black and white photo of Wayne at a table, looking off to the right.',
   title: 'About',
   paragraphs: [
     'I taught myself to code by building things I wanted to use. In June 2025 I started Klayne, a place to study with friends online. I worked on it every day, stopped for six months, then came back and saw how much I had learned.',

@@ -1,0 +1,50 @@
+/*
+ * The intro and the About section share one photo card. It lies beside the About text, and --travel and --across
+ * are how far above and to the right of that place it starts. All from CSS, so nothing jumps while the page loads.
+ */
+.meet {
+  --card-width: min(19rem, 72vw);
+  /* A 627 by 898 photo, a 10px edge, and the strip with the name. */
+  --card-height: calc((var(--card-width) - 22px) * 1.4322 + 22px + 2.5rem);
+}
+
+/* The same conditions as WIDE in features/about/PhotoCard.jsx, apart from motion. */
+@media (width >= 48rem) {
+  .meet {
+    --card-width: min(22rem, 25vw, 38svh);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .meet {
+    --travel: 7rem;
+    /* Leaves room for the corners, because the card starts tilted and a little larger. */
+    --across: calc(100vw - 2 * var(--page-gutter) - var(--card-width) - 2rem);
+    /* Room for the card to pass between the two texts. */
+    --intro-gap: calc(var(--travel) + 2rem);
+  }
+
+  @media (width >= 48rem) {
+    .meet {
+      --intro-height: max(calc(100svh - var(--header-height)), calc(var(--card-height) * 1.2));
+      --intro-gap: 48svh;
+      --travel: calc(var(--intro-height) / 2 + var(--intro-gap) + var(--card-height) / 2);
+      --across: calc(min(100vw, var(--container-page)) - 2 * var(--page-gutter) - var(--card-width) - 5vw);
+    }
+  }
+}
+
+.photo-card,
+.photo-card-turn {
+  transform-style: preserve-3d;
+}
+
+.photo-card-side {
+  backface-visibility: hidden;
+}
+
+.photo-card-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}

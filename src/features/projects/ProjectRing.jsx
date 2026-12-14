@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { m, useMotionTemplate, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion'
 import { projects } from '../../data/projects.js'
 import { projectsSection } from '../../data/site.js'
 import { STRIP_ANGLE, STRIPS } from '../../lib/carousel.js'
 import { spring } from '../../lib/motion.js'
 import ProjectText from './ProjectText.jsx'
-import RingScreen from './RingScreen.jsx'
+
+// If it cannot load, the names, links and buttons carry on without it.
+const RingScreens = lazy(() => import('./RingScreens.jsx').catch(() => ({ default: () => null })))
 
 const LAST = projects.length - 1
 const TURN = 360 / projects.length
@@ -43,7 +45,7 @@ export default function ProjectRing() {
   const [announced, setAnnounced] = useState('')
   const [isPageLoaded, setIsPageLoaded] = useState(() => document.readyState === 'complete')
 
-  // The ring is just below the first screen, so its pictures wait until that one is finished.
+  // The ring is just below the first screen, so it waits until that one is finished.
   useEffect(() => {
     if (isPageLoaded) return
     const onLoad = () => setIsPageLoaded(true)
@@ -104,7 +106,7 @@ export default function ProjectRing() {
       ))}
 
       <div className="sticky top-(--header-height) flex h-(--stage-height) flex-col justify-center overflow-clip">
-        <h2 id="work-title" className="page-container text-title">
+        <h2 id="projects-title" className="page-container text-title">
           {projectsSection.title}
         </h2>
 
@@ -124,16 +126,11 @@ export default function ProjectRing() {
           onPointerUp={endSwipe}
         >
           <m.div className="carousel-ring" style={{ transform }}>
-            {projects.map((project, index) => (
-              <RingScreen
-                key={project.slug}
-                project={project}
-                angle={index * TURN}
-                isFront={index === front}
-                hasPictures={isPageLoaded}
-                onClick={(event) => pressScreen(event, index)}
-              />
-            ))}
+            {isPageLoaded && (
+              <Suspense fallback={null}>
+                <RingScreens front={front} onPress={pressScreen} />
+              </Suspense>
+            )}
           </m.div>
         </div>
 

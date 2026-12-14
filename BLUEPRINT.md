@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phases A to F, G1, G2 and R1 to R3 are done and approved. R4 is built and verified, waiting for Wayne's review. Next task: R5, not started. G3 (deploy) is prepared and waits for Phase R.
+**Current stage:** Phases A to F, G1, G2 and R1 to R4 are done and approved. R4b is built and verified, waiting for Wayne's review. Next task: R5, not started. G3 (deploy) is prepared and waits for Phase R.
 
 **Until Phase R is built, sections 4 to 9 describe the goal, not the current site.** Parts that are still to be built are marked "Phase R".
 
@@ -83,7 +83,11 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D46 | B2B Billiards stays, and says plainly that it is an unfinished demo. It gets a "What I'd change" about the payment step, and no link to the live demo | Wayne let Claude decide. Stopping double bookings is the best engineering story on the site, and what hurt it was looking like finished work. | Approved |
 | D47 | The words for Chassets, Ourverse, the bar exam planner and Albion in `src/data/stories.js` are drafts | Wayne asked for generic text now and will revise it | Approved as drafts |
 | D48 | The projects are shown on a ring of six curved screens that turns as the visitor scrolls, like the one on valentin-chevalier.com. It replaces the wall | Wayne's choice. D44 applies here too: the look and behaviour are followed, with our own code, words, colours and fonts | Approved |
-| D49 | The ring is made with CSS 3D and Framer Motion, without a new library | Wayne allowed a well-known library if one fits. No carousel library draws a curved ring. Three.js could, but it adds at least 135 kB to a 148 kB site, and the CSS version looks the same | Proposed with R4 |
+| D49 | The ring is made with CSS 3D and Framer Motion, without a new library | Wayne allowed a well-known library if one fits. No carousel library draws a curved ring. Three.js could, but it adds at least 135 kB to a 148 kB site, and the CSS version looks the same | Approved |
+| D50 | Order of the home page: hero, About, Klayne as the featured project, the ring, Tools, Contact. "Work" in the header leads to Klayne | Wayne's choice | Approved |
+| D51 | Klayne gets its own section with the three scenes from the old Selected work, and stays on the ring too, which is now called "All projects" | Wayne's biggest project. The section and the ring show different screens of it | Section approved. Keeping it on the ring is proposed with R4b |
+| D52 | A photo of Wayne, made into a card, starts beside an intro line and travels down to its place beside the About text. It crosses the page, turns over once and straightens | Wayne's idea and photo. It replaces the margin note effect planned in D42 | Idea approved. The intro line and the turn are proposed with R4b |
+| D53 | Chassets comes before B2B Billiards everywhere | Wayne changed the order in `projects.js` and `pages.js` | Approved |
 
 ## 2. Open questions
 
@@ -133,7 +137,7 @@ Provided or confirmed by Wayne for publishing. All responded on 2026-12-13.
 
 From each project's package files.
 
-| Tool | Klayne | B2B | Chassets | Ourverse | Bar planner | Albion |
+| Tool | Klayne | Chassets | B2B | Ourverse | Bar planner | Albion |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|
 | JavaScript | x | x | x | x | x | x |
 | React | x | x | x | x | x | x |
@@ -143,8 +147,8 @@ From each project's package files.
 | MongoDB | x | x | x | x | x | |
 | Cloudinary | x | x | x | x | | |
 | Framer Motion | | x | x | x | x | |
-| Zustand | x | | x | x | x | |
-| Recharts | x | | x | | x | |
+| Zustand | x | x | | x | x | |
+| Recharts | x | x | | | x | |
 | Socket.IO | x | | | x | | |
 | Firebase | x | | | | | |
 | Redux Toolkit | | | | | | x |
@@ -298,11 +302,11 @@ The two marked parts are one button. Pressing it moves to the next project, chan
 - Space for the longest sentence is reserved so nothing below moves.
 - Phase R: the preview moves slower than the text as the page scrolls away.
 
-### Projects
+### All projects
 
-Heading: "Projects". Six curved screens stand on a ring in the middle of the window. The section stays in place while the visitor scrolls, and the ring turns one project for every 70% of a window height.
+Heading: "All projects". Six curved screens stand on a ring in the middle of the window. The section stays in place while the visitor scrolls, and the ring turns one project for every 70% of a window height.
 
-- Order: Klayne, B2B Billiards, Chassets, Ourverse, bar exam planner, Albion.
+- Order: Klayne, Chassets, B2B Billiards, Ourverse, bar exam planner, Albion.
 - Each screen is the project's mat with its first picture, or its first three for phone apps. The far side shows the backs of the screens, mirrored.
 - Under the ring: the name in hero size, the project's opening line, the year, "Shown with demo data" where it applies, and "See the project". B2B Billiards also keeps "Concept for a real hall in Caloocan" there.
 - The name lights up from left to right as its screen arrives. Before that it is muted, never hidden.
@@ -318,15 +322,27 @@ Heading: "Projects". Six curved screens stand on a ring in the middle of the win
 
 `/#project-<slug>` leads to one project on the ring. "Close" on a project page uses it.
 
-### About
+### Intro and About
 
-Text in columns 5 to 10, with a margin note on the left. On mobile and tablet the note follows the text. Phase R: on laptop and desktop the note travels down beside the text while scrolling.
+Both share one photo card, and sit right under the hero.
+
+- **Intro:** "This is me, away from **the keyboard.**" in hero size, with the card beside it, tilted 5 degrees. It fills the window from tablet up. On phones the card is under the line.
+- **On the way:** the card keeps its height in the window while the page moves past. It crosses to the left, turns over once (its back is lime with the W from the icon) and straightens. It never covers any text.
+- **About:** the card stops in columns 1 to 4, with the text in columns 6 to 11. Wayne looks to the right, so he faces the words. On phones the card stops above the text.
+- Reduced motion: the card simply lies beside the text.
+- The card is a photo print: a 10px edge, a thin line, and his name under the photo. No shadow.
 
 > I taught myself to code by building things I wanted to use. In June 2025 I started Klayne, a place to study with friends online. I worked on it every day, stopped for six months, then came back and saw how much I had learned.
 >
 > Since then I've kept making things for people around me. I like the part where someone actually uses it.
 
-Margin note: "590 hours of focus time logged in my own app."
+Under the card: "590 hours of focus time logged in my own app."
+
+### Featured project
+
+Klayne, with the heading "Featured project". Name in hero size, its summary, and "It's my biggest project. I worked on it alone, ten hours a day, for about six months." Links: Read the story, Visit Klayne.
+
+Below it, one wide screen on a mat that fills the full width of the page. It rises into place while scrolling. Three names under it choose what it shows, by hover, focus or tap: Study together, Talk, Level up. On laptops the screen and the three names fit in the window together.
 
 ### Tools
 
@@ -368,6 +384,8 @@ The same four parts for every project:
 | Tooltips | Theme switch and the squares in the tools table | Not needed to understand anything | No movement |
 | Project ring | Turns as the page scrolls. Leans up to 5 degrees towards the pointer, and the front screen grows by 2.5% | Same, and it can be swiped. No lean | A plain list |
 | Project name | Lights up from left to right as its screen arrives | Same | Always lit |
+| Photo card | Travels from the intro to the About text while scrolling, and turns over once | Same, over a shorter distance | Lies still beside the text |
+| Featured screen | Rises into place while scrolling. Its three names choose the screen | Tap a name | No rise |
 | Scroll drift (Phase R) | The hero preview moves a little slower than the page | Same | Off |
 | Sideways gallery | The row moves sideways as the visitor scrolls down | Vertical stack | Vertical stack |
 | Smooth scrolling (Phase R) | The page glides after the mouse wheel | Off, phones do this themselves | Off |
@@ -434,10 +452,11 @@ public/
   icon.svg, icon-96.png, apple-touch-icon.png
   share/        link preview images, 1200 x 630
   projects/<slug>/
+  about/        Wayne's photo in two sizes
 src/
   main.jsx
   App.jsx
-  styles/       index.css, tokens.css, base.css, transitions.css, gallery.css, carousel.css
+  styles/       index.css, tokens.css, base.css, transitions.css, gallery.css, carousel.css, meet.css
   data/         projects.js, tools.js, links.js, site.js (section copy), pages.js (titles, descriptions, live address), stories.js (drafts)
   context/      ThemeProvider.jsx, themeContext.js
   hooks/        useTheme.js, useMediaQuery.js, usePageMeta.js
@@ -446,8 +465,10 @@ src/
     layout/     Layout, Header, ScrollProgress, CursorTag, Tooltips, Footer, PageError
     ui/         ThemeSwitch, TextLink, Button, ProjectMat, Screenshot, Swap, CopyButton
   features/
-    hero/  about/  tools/  contact/
-    projects/   Projects, ProjectRing, RingScreen, ProjectText, ProjectList
+    hero/  tools/  contact/
+    about/      About, PhotoCard
+    featured/   FeaturedProject
+    projects/   Projects, ProjectRing, RingScreens (loaded separately), ProjectText, ProjectList
     project/    ProjectGallery, ProjectIntro, ProjectFacts, NextProject
     story/      KlayneStory, B2BStory, ShortStory, and their parts: StorySection, StoryParts, StoryClosing, StoryNote
   pages/        HomePage, ProjectPage, NotFoundPage
@@ -473,9 +494,10 @@ App
     Pages, with the crossfade from the browser's View Transitions
       HomePage
         Hero > HeroSentence, HeroPreview
-        Projects > ProjectRing > RingScreen, ProjectText
+        About > PhotoCard
+        FeaturedProject
+        Projects > ProjectRing > RingScreens, ProjectText
         Projects > ProjectList > ProjectText (reduced motion and short windows)
-        About
         ToolsTable
         Contact > CopyButton
       ProjectPage (loaded separately) > ProjectGallery > ProjectIntro
@@ -523,10 +545,10 @@ This is the one place in JavaScript where hex values are allowed.
 | Project | # | Screen | Size | Used in |
 |---|---|---|---|---|
 | Klayne | K1 | Focus timer, running, with a task | Desktop | Hero, ring, page |
-| | K2 | Live sessions with five people studying | Desktop | Page |
-| | K3 | Group chat with replies and reactions | Desktop | Page |
+| | K2 | Live sessions with five people studying | Desktop | Featured project, page |
+| | K3 | Group chat with replies and reactions | Desktop | Featured project, page |
 | | K4 | Study leaderboard | Desktop | Page |
-| | K5 | Wardrobe | Desktop | Page |
+| | K5 | Wardrobe | Desktop | Featured project, page |
 | | K6 | Daily Wordle, solved | Desktop | Page |
 | B2B Billiards | B1 | Booking grid with some hours taken | Desktop | Hero, ring, page |
 | | B2 | Payment step with the countdown | Phone | Page |
@@ -614,7 +636,8 @@ Asked for by Wayne before launch. Built after G2 and before G3. The order keeps 
 - [x] **R2. Project page.** Opening panel, sideways gallery, story, close link and next project. Klayne, B2B Billiards, Chassets, Ourverse and the bar exam planner, each with all its screens, a title, a description and a share image. Wayne moved the last three here from R3. *Needs: R1.* Accept: both stories keep every approved word. Works by wheel, keyboard and touch.
 - [x] **R3. Albion page.** With a story, a title, a description and a share image. *Needs: R2.* Accept: Wayne approves the new words. Privacy rules are met.
 - [x] **R4. Project ring.** Was the project wall until D48. Selected work and the explorer are removed. *Needs: R3.* Accept: every project is reachable by mouse, keyboard and touch.
-- [ ] **R5. Smooth scrolling and section effects.** `lenis`, hero, About, Tools, Contact and links. *Needs: R4.* Accept: every motion rule in section 7 is met.
+- [x] **R4b. Intro, photo card and featured project.** Asked for by Wayne before R5 (D50 to D52). *Needs: R4.* Accept: Wayne approves the new words, and the card covers no text on its way.
+- [ ] **R5. Smooth scrolling and section effects.** `lenis`, hero, Tools, Contact and links. About has its effect from R4b. *Needs: R4.* Accept: every motion rule in section 7 is met.
 - [ ] **R6. Recheck.** Accessibility, performance, link previews and the sitemap. *Needs: R5.* Accept: section 11 targets met again.
 
 ### Phase G: Launch
@@ -681,3 +704,4 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-13 | R2, project page | One shared page for five projects. Scrolling moves a full-height row of screens sideways, then the story follows. All 20 of their screens are used. Klayne and B2B Billiards keep every approved word, checked by a script. B2B Billiards now says it is unfinished (D46). Found and fixed while testing: the row ended up to 5px short. Tested in Chrome: 459 new checks pass at 360, 768, 1280 and 1600px in both themes, by wheel, keyboard and touch, with reduced motion and in a short window, and axe finds nothing. All earlier checks still pass. The page is its own 9.9 kB file. First-load JavaScript is 144.7 kB compressed of 150 kB |
 | 2026-12-14 | R3, Albion page | The sixth project page, with its three screens, a draft story checked against the app's source, a title, a description and a share image. "Next project" now loops through all six. Tested in Chrome: the page checks from R2 now cover all six pages, 545 in total, and all pass, as do all earlier checks. First-load JavaScript is 144.8 kB compressed of 150 kB |
 | 2026-12-14 | R4, project ring | Wayne changed the plan from a wall to a turning ring like valentin-chevalier.com (D48). Built with CSS 3D and Framer Motion, no new dependency (D49). Selected work and the explorer are gone, and Close returns to the same project. Tested in Chrome at 360, 390, 768, 1024, 1280 and 1600px in both themes, by wheel, buttons, keyboard, mouse and real swipes, with reduced motion and in short windows: 663 of 665 new checks pass, axe finds nothing, and nothing shifts. The two that fail measure smoothness with the processor slowed four times: about 40 frames a second, where the check asked for 50. At normal speed it runs at full speed. Measure again in R6, and on a real phone. All earlier checks pass after removing the parts that tested the old sections. First-load JavaScript is 148.3 kB compressed of 150 kB, so R5 has under 2 kB unless something loads separately |
+| 2026-12-14 | R4b, intro, photo card and featured project | New order for the home page (D50). Wayne's photo became a card that travels from the intro to the About text, and Klayne has its own section. The photo is saved in two sizes, 10 and 19 kB. Tested in Chrome at 320, 360, 390, 768, 1024, 1280, 1600 and 1920px in both themes: 435 new checks pass. They confirm the card covers no text on its way and stops exactly in its place, nothing shifts, and axe finds nothing. All earlier checks pass after updating them for the new order, except the two smoothness checks known from R4. The ring's screens now load separately. First-load JavaScript is 149.2 kB compressed of 150 kB, so R5 must load its effects separately or make room first |
