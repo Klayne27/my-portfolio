@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** L12 (resume link) is built and waiting for Wayne's review. Phases A to G and R, and tasks L1 to L6, are done and approved. The site is live on Vercel. L8 to L11 are done and approved.
+**Current stage:** L12 (resume link) and L13 (platform icons, LinkedIn) are built and waiting for Wayne's review. Phases A to G and R, and tasks L1 to L6, are done and approved. The site is live on Vercel. L8 to L11 are done and approved.
 
 Sections 4 to 9 describe the current site.
 
@@ -112,6 +112,7 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D75 | Links to a project's own site or code open in a new tab, with "opens in a new tab" for screen readers. Links within this site, the email and the contact links stay as they are | Wayne asked for it, so the portfolio stays open behind the project | Approved |
 | D76 | Below tablet width the QR code is left out, and its code is not loaded. On phones the lanyard hangs between the internship line and the story, and the story starts a little higher so the space under the card is not empty. The planner's "All subjects" picture is back as its first picture, with `cover: 'countdown'` so the ring does not change | Asked for by Wayne. A phone has no use for a code to open the site on a phone, and the photo is seen before the long text | Approved |
 | D77 | Wayne's resume is published as `public/Kleavon-Wayne-Austria-Resume.pdf`, linked as "My resume (PDF)" beside "Email me" in the welcome, opening in a new tab. It shows his phone number and city, which Wayne approved publishing on 2026-12-15 | Wayne asked for a direct link for recruiters, and chose to publish the file as it is, phone included | Proposed |
+| D78 | The contact links are the platforms' marks instead of their names: GitHub, LinkedIn, YouTube, Facebook, Instagram and X. The shapes come from simpleicons.org (CC0) in `public/platforms.svg`, LinkedIn from version 8, the last that has it. Each name is read out to screen readers and shown as a tooltip with a mouse. No package is added | Asked for by Wayne, with his LinkedIn profile. Same approach as D58 | Proposed |
 
 ## 2. Open questions
 
@@ -154,6 +155,7 @@ Provided or confirmed by Wayne for publishing. All responded on 2026-12-13.
 |---|---|
 | Email | `kleavonwayne6270@gmail.com` |
 | GitHub | `https://github.com/Klayne27` |
+| LinkedIn | `https://www.linkedin.com/in/wayne-austria-647691456/`, given by Wayne on 2026-12-15 |
 | YouTube | `https://www.youtube.com/@wayne_austria` |
 | Facebook | `https://www.facebook.com/kleavonwayne.dufourt` |
 | Instagram | `https://www.instagram.com/weavon_klayne/` |
@@ -378,7 +380,7 @@ Heading: "What I used, and where". The table from section 3, with lime squares f
 
 A QR code with the address of the site, and "Scan to open this site on a phone." beside it. It stands at the right on laptops and under the links on tablets. Phones do not show it (D76).
 
-The email address in large type, always on one line, with a copy button that changes to "Copied" for two seconds and announces it to screen readers. If the browser refuses, it says "Couldn't copy". Below it, a text list: GitHub, YouTube, Facebook, Instagram, X. There is no form. A lime line draws itself over a grey one under the email while scrolling, and thickens on hover.
+The email address in large type, always on one line, with a copy button that changes to "Copied" for two seconds and announces it to screen readers. If the browser refuses, it says "Couldn't copy". Below it, the platforms' marks in a row: GitHub, LinkedIn, YouTube, Facebook, Instagram, X (D78). Each is a 44px target, its name is read out, and a mouse shows it as a tooltip. There is no form. A lime line draws itself over a grey one under the email while scrolling, and thickens on hover.
 
 ### Project pages
 
@@ -487,6 +489,7 @@ build/
 public/
   icon.svg, icon-96.png, apple-touch-icon.png
   logos.svg     shapes for the logo strip
+  platforms.svg shapes for the contact links
   share/        link preview images, 1200 x 630
   projects/<slug>/
   about/        Wayne's photo in two sizes
@@ -710,6 +713,7 @@ Asked for by Wayne before launch. Built after G2 and before G3. The order keeps 
 - [x] **L10. More project pictures, and links in a new tab.** Asked for by Wayne. *Needs: L9.* Accept: Wayne approves the new pictures. Approved by Wayne on 2026-12-15.
 - [x] **L11. Planner home picture, no QR code on phones, lanyard on phones.** Asked for by Wayne. *Needs: L10.* Accept: Wayne approves the look on a phone. Approved by Wayne on 2026-12-15.
 - [x] **L12. Resume link.** Asked for by Wayne. *Needs: L11.* Accept: Wayne approves the link and the published file.
+- [x] **L13. Platform icons and LinkedIn.** Asked for by Wayne. *Needs: L12.* Accept: Wayne approves the icons.
 
 ### Phase H: Optional
 
@@ -798,3 +802,4 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-15 | L11 | Asked for by Wayne. The planner's "All subjects" screen (P4), the study home that shows every subject, is its first picture again from the existing files, with `cover: 'countdown'` brought back so the ring is unchanged. The QR code is not drawn below 48rem, so phones do not load it. On phones the lanyard's place is now inside the text column, between the internship line and the story; a shorter place was tried first, but the card shrinks with it, so the story is pulled up 7rem instead. Formatting: a default Prettier run changed the quotes in About and Contact; both were put back in the project's style, with only the real changes left. Tested in Chrome: 356 welcome checks pass at seven widths, both themes, with and without reduced motion. 42 new checks pass at 320 to 1280px: the photo or still card sits between the internship line and the story on phones, the lanyard is full width, no QR code on phones and one from tablet up, no sideways scrolling, and the planner page shows four pictures with All subjects first. The ring cover was checked in the data. First-load JavaScript is 149.6 kB compressed of 150 kB |
 | 2026-12-15 | L10 and L11, approved | Wayne approved both, with D75 and D76 |
 | 2026-12-15 | L12 | Asked for by Wayne. His own resume PDF is copied unchanged to `public/Kleavon-Wayne-Austria-Resume.pdf`, and "My resume (PDF)" sits after "Email me" in the welcome, using `newTab`. The file and link text live in `about` in `site.js`. Wayne approved publishing the phone number and city in it. Tested in Chrome at 390 and 1280px: the file is served as a PDF of the right size, the link is visible, says "opens in a new tab" to screen readers, and a click opens the PDF in a new tab while the home page stays. Lint and build pass. First-load JavaScript is 149.7 kB compressed of 150 kB |
+| 2026-12-15 | L13 | Asked for by Wayne. LinkedIn is added to `links.js` after GitHub. The contact links show each platform's mark from `public/platforms.svg`, with the name as hidden text and as the page's one tooltip. The footer's GitHub link stays as text. Tested in Chrome at 360 and 1280px in both themes: 26 checks pass, covering all six links in order with the right addresses, 44px targets, every icon drawn, the sprite holding all six shapes, the LinkedIn tooltip on hover, axe on the contact section, and no errors or missing files. Lint and build pass. First-load JavaScript is 149.7 kB compressed of 150 kB |

@@ -15,7 +15,7 @@ The personal website of Wayne Austria, a self-taught developer who mostly makes 
 - A section for Klayne, the biggest project, with three screens to switch between
 - A table of which tools each project uses. On phones, pick a project to see its tools
 - A page for each of the six projects. Scrolling down moves a row of full-height screens sideways, and the story follows below it. On phones, and with reduced motion, the screens are stacked
-- Contact links, with a button that copies the email address, and on larger screens a QR code that opens the site on a phone
+- Contact links shown as platform icons, with a button that copies the email address, and on larger screens a QR code that opens the site on a phone
 - Smooth scrolling with a mouse wheel, and small scroll effects in the tools table and the contact section
 - A line under the header that shows how far down the page you are
 - A small label beside the mouse cursor that says what a click does. The normal cursor always stays visible

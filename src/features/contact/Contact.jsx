@@ -32,11 +32,22 @@ export default function Contact() {
                 copiedLabel={contact.copied}
                 failedLabel={contact.failed}
               />
-              <ul className="flex flex-wrap gap-x-6">
-                {Object.values(links).map(({ label, url }) => (
-                  <li key={label}>
-                    <TextLink href={url} data-cursor="open" className="inline-block min-w-11 py-2.5">
-                      {label}
+              {/* Each platform by its mark. The name is read out, and shown on hover with a mouse. */}
+              <ul className="-mx-2.5 flex flex-wrap gap-x-2">
+                {Object.entries(links).map(([id, { label, url }]) => (
+                  <li key={id}>
+                    <TextLink
+                      href={url}
+                      variant="plain"
+                      data-cursor="open"
+                      data-tooltip-id="tip"
+                      data-tooltip-content={label}
+                      className="grid size-11 place-items-center text-text-secondary transition-colors duration-change hover:text-text-primary"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6">
+                        <use href={`/platforms.svg#${id}`} />
+                      </svg>
+                      <span className="sr-only">{label}</span>
                     </TextLink>
                   </li>
                 ))}
