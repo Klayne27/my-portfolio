@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phases A to G and R, and tasks L1 to L6, are done and approved. The site is live on Vercel. L8 to L11 are done and approved.
+**Current stage:** L12 (resume link) is built and waiting for Wayne's review. Phases A to G and R, and tasks L1 to L6, are done and approved. The site is live on Vercel. L8 to L11 are done and approved.
 
 Sections 4 to 9 describe the current site.
 
@@ -111,6 +111,7 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D74 | The lanyard loads as soon as the page has loaded, without waiting for the visitor, and drops in as the loading screen fades. The band shows one "W.". The loading screen is quicker. The About text gets a calmer lead size, a line of its own for the internship, and an "Email me" link | Asked for by Wayne, who is applying for internships. Loading after the page keeps it out of the first load, but it may now count in Lighthouse's performance score | Approved |
 | D75 | Links to a project's own site or code open in a new tab, with "opens in a new tab" for screen readers. Links within this site, the email and the contact links stay as they are | Wayne asked for it, so the portfolio stays open behind the project | Approved |
 | D76 | Below tablet width the QR code is left out, and its code is not loaded. On phones the lanyard hangs between the internship line and the story, and the story starts a little higher so the space under the card is not empty. The planner's "All subjects" picture is back as its first picture, with `cover: 'countdown'` so the ring does not change | Asked for by Wayne. A phone has no use for a code to open the site on a phone, and the photo is seen before the long text | Approved |
+| D77 | Wayne's resume is published as `public/Kleavon-Wayne-Austria-Resume.pdf`, linked as "My resume (PDF)" beside "Email me" in the welcome, opening in a new tab. It shows his phone number and city, which Wayne approved publishing on 2026-12-15 | Wayne asked for a direct link for recruiters, and chose to publish the file as it is, phone included | Proposed |
 
 ## 2. Open questions
 
@@ -157,6 +158,7 @@ Provided or confirmed by Wayne for publishing. All responded on 2026-12-13.
 | Facebook | `https://www.facebook.com/kleavonwayne.dufourt` |
 | Instagram | `https://www.instagram.com/weavon_klayne/` |
 | X | `https://x.com/coVertKlayne` |
+| Resume | `/Kleavon-Wayne-Austria-Resume.pdf` on this site. It includes his phone number and city, approved by Wayne for publishing on 2026-12-15 (D77) |
 
 ### Tools used where
 
@@ -324,7 +326,7 @@ The first section of the home page, with the id `about`. Words are in `about` in
 - **Lead:** "A Grade 12 student and self-taught developer. I work in React, Node.js and MongoDB." in the lead size, about 21em wide so it breaks after the first sentence.
 - **Internship:** "I'm looking for an internship where I can learn from a team. I study online, so I can start anytime and work from anywhere." on its own line, with a small square in the accent used for text, like the one on the badge.
 - **The story:** a line, then the two paragraphs below in the serif.
-- **Under the text:** "950 hours of focus time logged in Klayne, my own app.", the links "See the work" and "Email me", and "{ still learning }" in heading size, which is left out on phones. Nothing here moves with the scroll.
+- **Under the text:** "950 hours of focus time logged in Klayne, my own app.", the links "See the work", "Email me" and "My resume (PDF)" (D77), and "{ still learning }" in heading size, which is left out on phones. Nothing here moves with the scroll.
 - **Lanyard:** Wayne's photo as a badge on a lanyard, drawn in 3D. From tablet up it hangs in the middle of the right 41% of the section, from the header's line. It is drawn across the whole section, so it is not cut off when dragged over the text, but only the right 41% takes the pointer, so the text can still be selected. The card takes at most 60% of that width. On phones it hangs between the internship line and the story, across the full width, and the story starts 7rem higher so the space under the card is not empty. The story's text sits above the canvas there. It loads once the page has loaded, drops in as the loading screen fades if its place is in view, or later when it comes into view, and falls away when it leaves.
 - **The badge:** photo, name and "Student and developer" on a light card, with "W." on the back. The band's picture is long, with one "W." near the card, so only one shows. The back, the band and the small square follow the colour a visitor has chosen. `badge.js` draws them.
 - It can be dragged, and a press turns it over. A finger moving up or down on it still scrolls the page. It stops drawing once it hangs still.
@@ -707,6 +709,7 @@ Asked for by Wayne before launch. Built after G2 and before G3. The order keeps 
 - [x] **L9. Lanyard on load, quicker loading screen, About layout.** Asked for by Wayne. *Needs: L8.* Accept: Wayne approves the look, and the first load stays under its limit. Approved by Wayne on 2026-12-15.
 - [x] **L10. More project pictures, and links in a new tab.** Asked for by Wayne. *Needs: L9.* Accept: Wayne approves the new pictures. Approved by Wayne on 2026-12-15.
 - [x] **L11. Planner home picture, no QR code on phones, lanyard on phones.** Asked for by Wayne. *Needs: L10.* Accept: Wayne approves the look on a phone. Approved by Wayne on 2026-12-15.
+- [x] **L12. Resume link.** Asked for by Wayne. *Needs: L11.* Accept: Wayne approves the link and the published file.
 
 ### Phase H: Optional
 
@@ -794,3 +797,4 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-15 | L10 | Asked for by Wayne. Ourverse gets a calendar of plans and a timeline (O4, O5), and Chassets its spending breakdown (C5). They were captured as before: fresh copies of the public code, a temporary database, made-up keys, and the invented people Mika, June and Theo. The timeline's photos are four simple drawings made for the demo. The new pictures come after the others, so the ring does not change. The planner's home page was not captured, because it shows the real person's name, and the Ourverse home page shows two real first names; neither capture is kept. Links to a project's site or code now open in a new tab (D75), through a new `newTab` option on `TextLink`. Tested in Chrome: 30 checks pass on four project pages at 1280 and 390px, covering the new pictures, no broken pictures, every outside link opening in a new tab and a real click keeping the portfolio open. The galleries were looked at on desktop and phone. Lint and build pass. First-load JavaScript is 149.5 kB compressed of 150 kB |
 | 2026-12-15 | L11 | Asked for by Wayne. The planner's "All subjects" screen (P4), the study home that shows every subject, is its first picture again from the existing files, with `cover: 'countdown'` brought back so the ring is unchanged. The QR code is not drawn below 48rem, so phones do not load it. On phones the lanyard's place is now inside the text column, between the internship line and the story; a shorter place was tried first, but the card shrinks with it, so the story is pulled up 7rem instead. Formatting: a default Prettier run changed the quotes in About and Contact; both were put back in the project's style, with only the real changes left. Tested in Chrome: 356 welcome checks pass at seven widths, both themes, with and without reduced motion. 42 new checks pass at 320 to 1280px: the photo or still card sits between the internship line and the story on phones, the lanyard is full width, no QR code on phones and one from tablet up, no sideways scrolling, and the planner page shows four pictures with All subjects first. The ring cover was checked in the data. First-load JavaScript is 149.6 kB compressed of 150 kB |
 | 2026-12-15 | L10 and L11, approved | Wayne approved both, with D75 and D76 |
+| 2026-12-15 | L12 | Asked for by Wayne. His own resume PDF is copied unchanged to `public/Kleavon-Wayne-Austria-Resume.pdf`, and "My resume (PDF)" sits after "Email me" in the welcome, using `newTab`. The file and link text live in `about` in `site.js`. Wayne approved publishing the phone number and city in it. Tested in Chrome at 390 and 1280px: the file is served as a PDF of the right size, the link is visible, says "opens in a new tab" to screen readers, and a click opens the PDF in a new tab while the home page stays. Lint and build pass. First-load JavaScript is 149.7 kB compressed of 150 kB |

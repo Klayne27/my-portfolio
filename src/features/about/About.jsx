@@ -95,6 +95,9 @@ export default function About() {
             <TextLink href={`mailto:${email}`} className="py-2.5">
               {about.contactAction}
             </TextLink>
+            <TextLink href={about.resumeFile} newTab className="py-2.5">
+              {about.resumeAction}
+            </TextLink>
           </div>
           <p aria-hidden="true" className="code-note mt-10 text-heading whitespace-nowrap">
             <span className="highlight">{'{'}</span> {about.braces} <span className="highlight">{'}'}</span>
