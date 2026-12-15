@@ -107,7 +107,7 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D70 | The photo card is the Lanyard from React Bits, drawn in 3D with `three`. It hangs beside the intro, falls, and drops in again beside the About text | Wayne chose the component and left the execution to Claude. D49 turned `three` down for the ring because of its size, so here it only loads after the first sign of a visitor | Approved. Since D73 it hangs in one place, beside the welcome |
 | D71 | The component's code is in `src/vendor/`, with its licence and a list of what was changed. It may be used in this site, but not sold or shared on its own | Its licence is MIT with the Commons Clause | Approved |
 | D72 | The hero keys look like real keycaps: sloped sides, a smaller top, and a hole in a keyboard plate that they sink into. The sides are flat tones mixed from the theme's own colours, with no gradients or shadows | Wayne wanted them realistic, also when pressed. Flat tones keep the design rules and follow every colour | Replaced by D73 before review |
-| D73 | The hero and its name keys are gone, and so are the earlier hero's files. The home page opens with a welcome, "Hi, I'm Wayne. Welcome to my **portfolio.**", and the About text below it. A switch shows the text short or in full, and the short one is shown first. The lanyard hangs beside it | An employer Wayne knows found the hero unnecessary. Wayne chose the switch from three ideas, so people with little time get the short version | Approved. The look and words wait for his review |
+| D73 | The hero and its name keys are gone, and so are the earlier hero's files. The home page opens with a welcome, "Hi, I'm Wayne. Welcome to my **portfolio.**", and the About text below it as one story that starts with "A self-taught developer." The lanyard hangs beside it | An employer Wayne knows found the hero unnecessary. A switch between a short and a full text was tried first, and Wayne preferred one story. It does not mention the break from Klayne, because it read as if he had stopped coding | Approved. The look and words wait for his review |
 
 ## 2. Open questions
 
@@ -315,22 +315,20 @@ Only on the home page. Rows of flat bars, like code seen from far away, that scr
 The first section of the home page, with the id `about`. Words are in `about` in `site.js`.
 
 - **Heading:** "Hi, I'm Wayne. Welcome to my **portfolio.**" in hero size. Only the last word is marked.
-- **Length switch:** two buttons, "Short" and "The full story", in a group called "How much to read". Short is chosen first. The chosen text fades in over 240ms. What is below moves with it, because only the visitor's own press causes that.
-- **Short:** "Self-taught developer. I mostly make web apps for people I know. The biggest one is Klayne, a place to study with friends online."
-- **The full story:** the two About paragraphs below.
+- **The story:** "A self-taught developer. I learned to code by building things I wanted to use, and most of my web apps are made for people I know." in title size, then the two paragraphs below in the serif.
 - **Under the text:** "950 hours of focus time logged in my own app.", the link "See the work", and "{ still learning }" in heading size, which is left out on phones. Nothing here moves with the scroll.
-- **Lanyard:** Wayne's photo as a badge on a lanyard, drawn in 3D. From tablet up it hangs in the right 41% of the section, from the header's line. On phones it hangs under the text. It loads at the first sign of a visitor, drops in once its place is in view, and falls away when it leaves.
+- **Lanyard:** Wayne's photo as a badge on a lanyard, drawn in 3D. From tablet up it hangs in the middle of the right 41% of the section, from the header's line. It is drawn across the whole section, so it is not cut off when dragged over the text, but only the right 41% takes the pointer, so the text can still be selected. The card takes at most 60% of that width. On phones it hangs under the text. It loads at the first sign of a visitor, drops in once its place is in view, and falls away when it leaves.
 - **The badge:** photo, name and "Self-taught developer" on a light card, with "W." on the back. The back, the band and the small square follow the colour a visitor has chosen. `badge.js` draws them.
 - It can be dragged, and a press turns it over. A finger moving up or down on it still scrolls the page. It stops drawing once it hangs still.
 - **Reduced motion, no WebGL, or code that does not load:** the photo as a still card in the same place.
 
-> I taught myself to code by building things I wanted to use. In June 2025 I started Klayne, a place to study with friends online. I worked on it every day, stopped for five months, then came back and saw how much I had learned.
+> In June 2025 I started Klayne, a place to study with friends online. It began as a simple Twitter clone and became my biggest project. Later I rebuilt how its posts and comments work, using what I had learned on another project.
 >
-> Since then I've kept making things for people around me. I like the part where someone actually uses it.
+> I've also made a budget app, a study planner for the bar exam, a booking concept for a billiards hall, and a private app for two. I like the part where someone actually uses it.
 
 ### Logo strip
 
-Right under the welcome. Fifteen small logos with their names, in muted text, moving left at 28px a second. Holding stops it, dragging moves it, and after letting go it glides back to its own speed. Up and down still scrolls the page on phones. A button at the right end pauses it. Wayne commented the button out in commit 851cdfd. With reduced motion it is a plain list.
+Right under the welcome. Fifteen small logos with their names, in muted text, moving left at 28px a second. Holding stops it, dragging moves it, and after letting go it glides back to its own speed. Up and down still scrolls the page on phones. The pause button at the right end is commented out, as Wayne chose. With reduced motion it is a plain list.
 
 ### All projects
 
@@ -407,7 +405,6 @@ The same four parts for every project:
 | Loading screen | The name is typed once, then the keys fade and the site fades in over 850ms | Same | Still keys, no fade |
 | Code background | Bars near the pointer light up and trail it a little | Faint bars only | Lights up without trailing |
 | Featured screen | Grows into place while scrolling. Its three names choose the screen | Tap a name | Stays the same size |
-| About length | The chosen text fades in over 240ms | Same | 100ms fade |
 | Logo strip | Moves slowly. Hold, drag or pause it | Drag sideways | A list that lies still |
 | Tools squares | Fill in row by row while scrolling | Fill in when a project is chosen | Always full |
 | Email line | Draws itself while scrolling, thickens on hover | Draws itself | Always complete |
@@ -452,7 +449,7 @@ The same four parts for every project:
 |---|---|
 | Theme and colour | `ThemeProvider` context, and the `data-theme` and `data-palette` attributes |
 | Front project on the ring | The scroll position, so the scroll bar, buttons, links and Back always agree |
-| Length of the About text, chosen project in Tools, mobile menu | Local component state |
+| Chosen project in Tools, mobile menu | Local component state |
 | Cursor and scroll position | Motion values, so React does not re-render |
 
 Add Zustand or Immer only if this table stops being enough, and ask first.
@@ -499,7 +496,7 @@ src/
     logos/      LogoStrip, MovingLogos (loaded separately), Logos
     tools/      ToolsTable, ToolsPicker (phones)
     contact/    Contact, SiteCode (loaded separately)
-    about/      About, AboutLength, PhotoPrint, useLanyardDrop, PhotoLanyard and badge (these two loaded separately)
+    about/      About, PhotoPrint, useLanyardDrop, PhotoLanyard and badge (these two loaded separately)
     featured/   FeaturedProject
     projects/   Projects, ProjectRing, RingScreens (loaded separately), ProjectText, ProjectList
     project/    ProjectGallery, ProjectIntro, ProjectFacts, NextProject
@@ -526,7 +523,7 @@ App
     Pages, with the crossfade from the browser's View Transitions
       HomePage
         CodeLines
-        About > AboutLength, PhotoLanyard > Lanyard, or PhotoPrint
+        About > PhotoLanyard > Lanyard, or PhotoPrint
         LogoStrip > MovingLogos > Logos
         FeaturedProject
         Projects > ProjectRing > RingScreens, ProjectText
@@ -773,3 +770,4 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-14 | L6, live check | Wayne approved L3, L5 and L6. Lighthouse mobile on the live site: accessibility, best practices and SEO are 100 on all seven pages, and layout shift is 0. The computer ran about five times slower than at the L2 check for part of the test, so performance looked lower there: home 88, Albion 88, the planner 93, and the other four 98 to 100. With the simulated slowdown adjusted, home is 99 and Albion 100, median of five. The lanyard does not load during the test, so its cost is not in these scores |
 | 2026-12-14 | L7, keycaps in the hero | Only the keys' styles and markup changed. Tested in Chrome: 27 new checks pass, for the press, hover, hold, typing, reduced motion and all twelve colour versions with axe. They were also looked at from 320 to 1600px and in high contrast mode. Of the 326 L1 checks run, 324 pass. One measured a key while the tap still held it. The other is the logo strip not returning to its speed after a hold or throw, which comes from commit 851cdfd and not from this task. That commit also took out the pause button that D56 describes. First-load JavaScript is 149.9 kB compressed of 150 kB |
 | 2026-12-15 | L8, welcome instead of the hero | The name keys, the keycaps from L7, the earlier hero's three files, `heroSizes.js`, `keys.css`, the `hero` field of each project and the hero's scroll effect are deleted. The welcome and the About text are one section at the top, with a short and a full version. The lanyard hangs in one place, so the fall between two places is gone. The note in braces no longer moves with the scroll, because at the top of the page it could start half out of view. New share image for the home page. Tested in Chrome: 384 new checks pass at seven widths from 320 to 1920px, both themes, with and without reduced motion. They cover the heading, the switch by mouse, touch and keyboard, the lanyard waiting for a visitor and staying clear of the text, the still card without WebGL or with blocked code, the header link to About, layout shift and axe. The 172 colour checks pass. Of the 244 featured project checks, 24 fail: commit 851cdfd took out the chosen ring picture of Klayne and the planner, so the ring shows their first screen. The L1 checks were not run, because they are built around the keys. First-load JavaScript is 149.1 kB compressed of 150 kB |
+| 2026-12-15 | L8, adjustments | Asked for by Wayne. The logo strip goes back to its own speed after a hold or a throw again: the line was commented out together with the pause button, which stays out. The length switch is gone, and the About text is one story without the break. The badge is about a fifth smaller. The lanyard is drawn across the whole section, so dragging it over the text no longer cuts it off, and a new `grabClassName` and `fill` in the component keep the pointer and the card's size to the right 41%. Tested in Chrome: 328 checks for the welcome pass at seven widths in both themes, with and without reduced motion, and text under the lanyard can still be selected. The strip was measured with a mouse and a finger: about 28px a second again within three seconds of a hold or a throw. First-load JavaScript is 149.0 kB compressed of 150 kB |

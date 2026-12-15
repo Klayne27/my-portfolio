@@ -23,17 +23,6 @@
   }
 }
 
-/* The About text after switching its length. */
-.fade-in {
-  animation: fade-in var(--duration-change) var(--ease-standard);
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-}
-
 /* The edge of the lit area behind the home page. */
 .code-light {
   mask-image: radial-gradient(closest-side, black 20%, transparent);

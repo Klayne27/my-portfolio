@@ -4,7 +4,7 @@ import Lanyard from '../../vendor/Lanyard.jsx'
 import { drawBadge } from './badge.js'
 
 /* Wayne's photo on a lanyard. It can be dragged, and a press turns it over. `held` drops it in, or lets it fall. */
-export default function PhotoLanyard({ held, anchor, onFail, className }) {
+export default function PhotoLanyard({ held, anchor, onFail, className, grabClassName }) {
   const { theme, palette } = useTheme()
   const paperRef = useRef(null)
   const [badge, setBadge] = useState(null)
@@ -32,7 +32,8 @@ export default function PhotoLanyard({ held, anchor, onFail, className }) {
           strapColor={badge.accent}
           finish="matte"
           cornerRadius={0.12}
-          size={0.6}
+          size={0.42}
+          fill={0.6}
           strapLength={0.35}
           strapWidth={0.75}
           elasticity={1}
@@ -43,6 +44,7 @@ export default function PhotoLanyard({ held, anchor, onFail, className }) {
           anchor={anchor}
           held={held}
           onFail={onFail}
+          grabClassName={grabClassName}
         />
       )}
     </div>

@@ -54,8 +54,8 @@ export default function MovingLogos({ rowClass }) {
       // Averaged over a few frames, so one uneven frame does not throw the strip.
       state.speed += (step / seconds - state.speed) * 0.3
     } else {
-      // // const target = isPaused ? 0 : strip.speed
-      // state.speed += (target - state.speed) * (1 - Math.exp(-seconds / strip.settle))
+      // Back to its own speed after a hold or a throw. The pause button is switched off, so there is nothing else to aim for.
+      state.speed += (strip.speed - state.speed) * (1 - Math.exp(-seconds / strip.settle))
       step = state.speed * seconds
     }
 

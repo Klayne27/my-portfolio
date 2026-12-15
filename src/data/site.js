@@ -38,18 +38,17 @@ export const featured = {
   liveLink: 'Visit Klayne',
 }
 
-// The welcome at the top of the home page, with the About text in two lengths.
+// The welcome at the top of the home page, with the About text.
 export const about = {
   greeting: 'Hi, I’m Wayne.',
   // The second line of the heading. Its last word is marked in lime.
   welcome: 'Welcome to my',
   welcomeMark: 'portfolio.',
-  lengthsLabel: 'How much to read',
-  lengths: { short: 'Short', full: 'The full story' },
-  short: 'Self-taught developer. I mostly make web apps for people I know. The biggest one is Klayne, a place to study with friends online.',
+  // In a larger size, before the rest.
+  lead: 'A self-taught developer. I learned to code by building things I wanted to use, and most of my web apps are made for people I know.',
   paragraphs: [
-    'I taught myself to code by building things I wanted to use. In June 2025 I started Klayne, a place to study with friends online. I worked on it every day, stopped for five months, then came back and saw how much I had learned.',
-    'Since then I’ve kept making things for people around me. I like the part where someone actually uses it.',
+    'In June 2025 I started Klayne, a place to study with friends online. It began as a simple Twitter clone and became my biggest project. Later I rebuilt how its posts and comments work, using what I had learned on another project.',
+    'I’ve also made a budget app, a study planner for the bar exam, a booking concept for a billiards hall, and a private app for two. I like the part where someone actually uses it.',
   ],
   note: '950 hours of focus time logged in my own app.',
   // Stands in curly braces under the text, on wide windows.

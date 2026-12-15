@@ -7,6 +7,9 @@
  * - `onFail` is called when the browser has no WebGL.
  * - On touch screens the page can be scrolled with a finger on the card.
  * - Its two styles are Tailwind classes.
+ * - `grabClassName` adds an area that takes the pointer in place of the canvas. The canvas can then be larger than
+ *   that area, so the card is not cut off when it is dragged away, and lets the pointer through to what is under it.
+ * - `fill` is how much of the width the card may take at most, measured in that area if there is one.
  */
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
@@ -732,10 +735,13 @@ const Lanyard = ({
   held = true,
   maxPixelRatio = 2,
   onFail,
+  grabClassName,
+  fill = 0.72,
   className = '',
   style
 }) => {
   const containerRef = useRef(null);
+  const grabRef = useRef(null);
   const settingsRef = useRef(null);
   const applyRef = useRef(null);
 
@@ -758,6 +764,7 @@ const Lanyard = ({
     damping,
     elasticity,
     breeze,
+    fill,
     interactive,
     intro,
     held
@@ -786,6 +793,8 @@ const Lanyard = ({
     canvas.className = 'block size-full';
     canvas.setAttribute('aria-hidden', 'true');
     container.appendChild(canvas);
+    // Changed: what takes the pointer.
+    const target = grabRef.current || canvas;
 
     const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     const scene = new THREE.Scene();
@@ -933,7 +942,9 @@ const Lanyard = ({
       const s = settingsRef.current;
       const aspect = view.width / view.height;
       let viewHeight = layout.height / clamp(s.size, 0.15, 0.9);
-      const minimumWidth = layout.width / 0.72;
+      // Changed: measured in the grab area, which can be narrower than the canvas.
+      const grabShare = grabRef.current ? grabRef.current.clientWidth / view.width || 1 : 1;
+      const minimumWidth = layout.width / (s.fill * grabShare);
       if (viewHeight * aspect < minimumWidth) viewHeight = minimumWidth / aspect;
       const viewWidth = viewHeight * aspect;
       camera.aspect = aspect;
@@ -1237,7 +1248,7 @@ const Lanyard = ({
     };
 
     const setCursor = value => {
-      if (canvas.style.cursor !== value) canvas.style.cursor = value;
+      if (target.style.cursor !== value) target.style.cursor = value;
     };
 
     const flip = point => {
@@ -1265,7 +1276,7 @@ const Lanyard = ({
         target: hit.point.clone()
       };
       press = { x: event.clientX, y: event.clientY, time: performance.now(), point: hit.point.clone() };
-      canvas.setPointerCapture?.(event.pointerId);
+      target.setPointerCapture?.(event.pointerId);
       setCursor('grabbing');
       event.preventDefault();
       start();
@@ -1290,16 +1301,16 @@ const Lanyard = ({
       sim.grab = null;
       if (press && event.type === 'pointerup' && performance.now() - press.time < 450) flip(press.point);
       press = null;
-      canvas.releasePointerCapture?.(event.pointerId);
+      target.releasePointerCapture?.(event.pointerId);
       setCursor(hovering && event.pointerType !== 'touch' ? 'grab' : '');
       start();
     };
 
-    canvas.addEventListener('pointerdown', onPointerDown);
-    canvas.addEventListener('pointermove', onPointerMove);
-    canvas.addEventListener('pointerup', onPointerUp);
-    canvas.addEventListener('pointercancel', onPointerUp);
-    canvas.addEventListener('lostpointercapture', onPointerUp);
+    target.addEventListener('pointerdown', onPointerDown);
+    target.addEventListener('pointermove', onPointerMove);
+    target.addEventListener('pointerup', onPointerUp);
+    target.addEventListener('pointercancel', onPointerUp);
+    target.addEventListener('lostpointercapture', onPointerUp);
 
     const resize = () => {
       view.width = Math.max(1, container.clientWidth);
@@ -1332,11 +1343,11 @@ const Lanyard = ({
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
-      canvas.removeEventListener('pointerdown', onPointerDown);
-      canvas.removeEventListener('pointermove', onPointerMove);
-      canvas.removeEventListener('pointerup', onPointerUp);
-      canvas.removeEventListener('pointercancel', onPointerUp);
-      canvas.removeEventListener('lostpointercapture', onPointerUp);
+      target.removeEventListener('pointerdown', onPointerDown);
+      target.removeEventListener('pointermove', onPointerMove);
+      target.removeEventListener('pointerup', onPointerUp);
+      target.removeEventListener('pointercancel', onPointerUp);
+      target.removeEventListener('lostpointercapture', onPointerUp);
       [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach(mesh => mesh.geometry?.dispose());
       [frontMaterial, backMaterial, edgeMaterial, metalMaterial, bandMaterial].forEach(material => material.dispose());
       [frontTexture, backTexture, strapTexture, grain, weave].forEach(texture => texture.dispose());
@@ -1346,7 +1357,11 @@ const Lanyard = ({
     };
   }, []);
 
-  return <div ref={containerRef} className={`overflow-hidden ${className}`} style={style} />;
+  return (
+    <div ref={containerRef} className={`overflow-hidden ${className}`} style={style}>
+      {grabClassName && <div ref={grabRef} className={grabClassName} />}
+    </div>
+  );
 };
 
 export default Lanyard;

@@ -8,7 +8,7 @@ The personal website of Wayne Austria, a self-taught developer who mostly makes 
 
 - A short loading screen on the first page of a visit
 - Faint lines of code behind the home page that light up near the mouse
-- A welcome with a short or a full version of my story, and my photo on a 3D lanyard beside it that can be dragged and turned over
+- A welcome with my story, and my photo on a 3D lanyard beside it that can be dragged and turned over
 - A slow strip of logos of the tools I work with. It can be held or dragged
 - A ring of six curved project screens that turns as you scroll. It also works with buttons, the keyboard and swipes, and becomes a plain list with reduced motion
 - A section for Klayne, the biggest project, with three screens to switch between
