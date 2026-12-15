@@ -30,7 +30,7 @@ export const projectPages = {
   chassets: {
     path: '/work/chassets',
     title: `Chassets | ${siteName}`,
-    description: 'A budget app in Philippine pesos, made for two people. Accounts, budgets, bills and loans in one place.',
+    description: 'A budget app in Philippine pesos, made for myself. Accounts, budgets, bills and loans in one place.',
     image: { src: '/share/chassets.jpg', alt: 'Chassets, with a dashboard and a list of monthly budgets.' },
   },
     'b2b-billiards': {

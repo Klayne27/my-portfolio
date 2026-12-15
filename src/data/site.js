@@ -114,7 +114,7 @@ export const projectPage = {
   leads: {
     klayne: 'It started as a Twitter clone. It became a place to study together.',
     'b2b-billiards': 'Book a table from your phone, and find it free when you get there.',
-    chassets: 'A budget app for two people, with a PIN each.',
+    chassets: 'A budget app.',
     ourverse: 'A private place for two people.',
     'bar-exam-planner': 'A huge syllabus, turned into a checklist.',
     'albion-market': 'Real game prices, pretend money.',
