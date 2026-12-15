@@ -56,7 +56,6 @@ export const about = {
   braces: 'still learning',
   note: '950 hours of focus time logged in Klayne, my own app.',
   action: 'See the work',
-  contactAction: 'Email me',
   // Wayne's resume, in public/. He approved publishing the phone number in it (D77).
   resumeAction: 'My resume (PDF)',
   resumeFile: '/Kleavon-Wayne-Austria-Resume.pdf',
