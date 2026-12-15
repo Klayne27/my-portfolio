@@ -47,8 +47,8 @@ export const about = {
   // In a larger size, before the rest.
   lead: 'A self-taught developer. I learned to code by building things I wanted to use, and most of my web apps are made for people I know.',
   paragraphs: [
-    'In June 2025 I started Klayne, a place to study with friends online. It began as a simple Twitter clone and became my biggest project. Later I rebuilt how its posts and comments work, using what I had learned on another project.',
-    'I’ve also made a budget app, a study planner for the bar exam, a booking concept for a billiards hall, and a private app for two. I like the part where someone actually uses it.',
+    'In June 2025 I started Klayne, a place to study with friends online. I built all of it alone: posts, group chats with voice messages, live study sessions, and levels and badges for the hours people put in. At one point 20 people used it every day.',
+    'I’ve also built a budget app, a study planner for the bar exam, and a booking concept for a billiards hall. I like the part where someone actually uses what I made.',
   ],
   note: '950 hours of focus time logged in my own app.',
   // Stands in curly braces under the text, on wide windows.
