@@ -117,3 +117,6 @@ export const projectPage = {
     'albion-market': 'Real game prices, pretend money.',
   },
 }
+
+// Read out after links that open a project's site in a new tab.
+export const newTabHint = 'opens in a new tab'

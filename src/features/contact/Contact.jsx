@@ -3,11 +3,14 @@ import CopyButton from '../../components/ui/CopyButton.jsx'
 import TextLink from '../../components/ui/TextLink.jsx'
 import { email, links } from '../../data/links.js'
 import { contact } from '../../data/site.js'
+import { useMediaQuery } from '../../hooks/useMediaQuery.js'
 
 // Loaded separately. Its box has a fixed size, so nothing moves when it arrives.
 const SiteCode = lazy(() => import('./SiteCode.jsx').catch(() => ({ default: () => null })))
 
 export default function Contact() {
+  const isWide = useMediaQuery('(width >= 48rem)')
+
   return (
     <section id="contact" tabIndex={-1} aria-labelledby="contact-title" className="outline-none">
       <div className="page-container">
@@ -39,14 +42,19 @@ export default function Contact() {
                 ))}
               </ul>
             </div>
-            <figure className="flex items-end gap-4 laptop:flex-row-reverse">
-              <div className="size-32 shrink-0 overflow-hidden rounded-control border border-border-strong">
-                <Suspense fallback={null}>
-                  <SiteCode />
-                </Suspense>
-              </div>
-              <figcaption className="max-w-[10em] text-small text-text-muted laptop:text-right">{contact.code}</figcaption>
-            </figure>
+            {/* Only from tablet up. A phone has no use for a code to open the site on a phone. */}
+            {isWide && (
+              <figure className="flex items-end gap-4 laptop:flex-row-reverse">
+                <div className="size-32 shrink-0 overflow-hidden rounded-control border border-border-strong">
+                  <Suspense fallback={null}>
+                    <SiteCode />
+                  </Suspense>
+                </div>
+                <figcaption className="max-w-[10em] text-small text-text-muted laptop:text-right">
+                  {contact.code}
+                </figcaption>
+              </figure>
+            )}
           </div>
         </div>
       </div>

@@ -37,7 +37,7 @@ export default function FeaturedProject() {
               <TextLink to={project.links.story} data-cursor="view" className="py-2.5">
                 {featured.storyLink}
               </TextLink>
-              <TextLink href={project.links.live} data-cursor="open" className="py-2.5">
+              <TextLink href={project.links.live} newTab data-cursor="open" className="py-2.5">
                 {featured.liveLink}
               </TextLink>
             </p>

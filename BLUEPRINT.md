@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phases A to G and R, and tasks L1 to L6, are done and approved. The site is live on Vercel. L8 (welcome instead of the hero) and L9 (lanyard on load, quicker loading screen, About layout) are done and approved.
+**Current stage:** Phases A to G and R, and tasks L1 to L6, are done and approved. The site is live on Vercel. L8 to L11 are done and approved.
 
 Sections 4 to 9 describe the current site.
 
@@ -109,6 +109,8 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D72 | The hero keys look like real keycaps: sloped sides, a smaller top, and a hole in a keyboard plate that they sink into. The sides are flat tones mixed from the theme's own colours, with no gradients or shadows | Wayne wanted them realistic, also when pressed. Flat tones keep the design rules and follow every colour | Replaced by D73 before review |
 | D73 | The hero and its name keys are gone, and so are the earlier hero's files. The home page opens with a welcome, "Hi, I'm Wayne. Welcome to my **portfolio.**", and the About text below it as one story that starts with "A self-taught developer." The lanyard hangs beside it | An employer Wayne knows found the hero unnecessary. A switch between a short and a full text was tried first, and Wayne preferred one story. It does not mention the break from Klayne, because it read as if he had stopped coding | Approved, including the look and words (2026-12-15) |
 | D74 | The lanyard loads as soon as the page has loaded, without waiting for the visitor, and drops in as the loading screen fades. The band shows one "W.". The loading screen is quicker. The About text gets a calmer lead size, a line of its own for the internship, and an "Email me" link | Asked for by Wayne, who is applying for internships. Loading after the page keeps it out of the first load, but it may now count in Lighthouse's performance score | Approved |
+| D75 | Links to a project's own site or code open in a new tab, with "opens in a new tab" for screen readers. Links within this site, the email and the contact links stay as they are | Wayne asked for it, so the portfolio stays open behind the project | Approved |
+| D76 | Below tablet width the QR code is left out, and its code is not loaded. On phones the lanyard hangs between the internship line and the story, and the story starts a little higher so the space under the card is not empty. The planner's "All subjects" picture is back as its first picture, with `cover: 'countdown'` so the ring does not change | Asked for by Wayne. A phone has no use for a code to open the site on a phone, and the photo is seen before the long text | Approved |
 
 ## 2. Open questions
 
@@ -323,7 +325,7 @@ The first section of the home page, with the id `about`. Words are in `about` in
 - **Internship:** "I'm looking for an internship where I can learn from a team. I study online, so I can start anytime and work from anywhere." on its own line, with a small square in the accent used for text, like the one on the badge.
 - **The story:** a line, then the two paragraphs below in the serif.
 - **Under the text:** "950 hours of focus time logged in Klayne, my own app.", the links "See the work" and "Email me", and "{ still learning }" in heading size, which is left out on phones. Nothing here moves with the scroll.
-- **Lanyard:** Wayne's photo as a badge on a lanyard, drawn in 3D. From tablet up it hangs in the middle of the right 41% of the section, from the header's line. It is drawn across the whole section, so it is not cut off when dragged over the text, but only the right 41% takes the pointer, so the text can still be selected. The card takes at most 60% of that width. On phones it hangs under the text. It loads once the page has loaded, drops in as the loading screen fades if its place is in view, or later when it comes into view, and falls away when it leaves.
+- **Lanyard:** Wayne's photo as a badge on a lanyard, drawn in 3D. From tablet up it hangs in the middle of the right 41% of the section, from the header's line. It is drawn across the whole section, so it is not cut off when dragged over the text, but only the right 41% takes the pointer, so the text can still be selected. The card takes at most 60% of that width. On phones it hangs between the internship line and the story, across the full width, and the story starts 7rem higher so the space under the card is not empty. The story's text sits above the canvas there. It loads once the page has loaded, drops in as the loading screen fades if its place is in view, or later when it comes into view, and falls away when it leaves.
 - **The badge:** photo, name and "Student and developer" on a light card, with "W." on the back. The band's picture is long, with one "W." near the card, so only one shows. The back, the band and the small square follow the colour a visitor has chosen. `badge.js` draws them.
 - It can be dragged, and a press turns it over. A finger moving up or down on it still scrolls the page. It stops drawing once it hangs still.
 - **Reduced motion, no WebGL, or code that does not load:** the photo as a still card in the same place.
@@ -372,7 +374,7 @@ Heading: "What I used, and where". The table from section 3, with lime squares f
 
 > Have something in mind? Write to me.
 
-A QR code with the address of the site, and "Scan to open this site on a phone." beside it. It stands at the right on laptops, and under the links on phones and tablets.
+A QR code with the address of the site, and "Scan to open this site on a phone." beside it. It stands at the right on laptops and under the links on tablets. Phones do not show it (D76).
 
 The email address in large type, always on one line, with a copy button that changes to "Copied" for two seconds and announces it to screen readers. If the browser refuses, it says "Couldn't copy". Below it, a text list: GitHub, YouTube, Facebook, Instagram, X. There is no form. A lime line draws itself over a grey one under the email while scrolling, and thickens on hover.
 
@@ -598,18 +600,21 @@ This is the one place in JavaScript where hex values are allowed.
 | | C2 | Budgets, one of them nearly used up | Phone | Ring, page |
 | | C3 | Calendar | Phone | Ring, page |
 | | C4 | Dashboard in another colour theme | Phone | Page |
+| | C5 | Spending breakdown on the transactions screen (L10) | Phone | Page |
 | Ourverse | O1 | Photo strip editor | Phone | Ring, page |
 | | O2 | Sealed letter | Phone | Ring, page |
 | | O3 | Bucket list | Phone | Ring, page |
+| | O4 | Calendar of shared plans (L10) | Phone | Page |
+| | O5 | Timeline of shared moments, with drawings (L10) | Phone | Page |
 | Bar exam planner | P1 | Countdown and daily pace | Desktop | Ring, page |
 | | P2 | One subject opened to single topics | Desktop | Page |
 | | P3 | Flashcard | Desktop | Page |
-| | P4 | All six subjects with their progress | Desktop | Page, first |
+| | P4 | All six subjects with their progress | Desktop | Page, first. Taken out by Wayne in 851cdfd and put back in L11 |
 | Albion market simulator | A1 | Market list | Desktop | Ring, page |
 | | A2 | Selling from the inventory | Desktop | Page |
 | | A3 | Inventory after a few purchases | Desktop | Page |
 
-The B2B home page is left out because its background photo shows a real person.
+The B2B home page is left out because its background photo shows a real person. The bar exam planner's home page is left out too (L10): its heading is the real person's name, with milestones from their life, and hiding them would mean changing the app. The Ourverse home page is left out because its header shows two real first names.
 
 Changes from the approved list: Ourverse is a phone-shaped app even on wide screens, so it was captured as a phone. A2 shows selling, because the real buy window still contains "Lorem ipsum" placeholder text.
 
@@ -700,6 +705,8 @@ Asked for by Wayne before launch. Built after G2 and before G3. The order keeps 
 - [x] **L7. Keycaps in the hero.** Asked for by Wayne. *Needs: L6.* Replaced by L8 before review.
 - [x] **L8. Welcome instead of the hero.** Asked for by Wayne. *Needs: L7.* Accept: Wayne approves the look and the words. Approved by Wayne on 2026-12-15.
 - [x] **L9. Lanyard on load, quicker loading screen, About layout.** Asked for by Wayne. *Needs: L8.* Accept: Wayne approves the look, and the first load stays under its limit. Approved by Wayne on 2026-12-15.
+- [x] **L10. More project pictures, and links in a new tab.** Asked for by Wayne. *Needs: L9.* Accept: Wayne approves the new pictures. Approved by Wayne on 2026-12-15.
+- [x] **L11. Planner home picture, no QR code on phones, lanyard on phones.** Asked for by Wayne. *Needs: L10.* Accept: Wayne approves the look on a phone. Approved by Wayne on 2026-12-15.
 
 ### Phase H: Optional
 
@@ -784,3 +791,6 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-15 | L9 | Asked for by Wayne. The lanyard loads after the page's load event and drops in as the loading screen fades, with no input needed. The band's picture is three times longer with one "W." near the card, so one shows instead of two. The loading screen types faster (110ms a letter instead of 180ms), pauses 120ms instead of 250ms and fades in about half a second, so it ends about 0.9 seconds sooner. The About text has a new lead size, the internship on its own line, the greeting on its own line in a quieter colour, a line above the story, and an "Email me" link from Wayne's new `contactAction`. Wayne's own words are kept. Tested in Chrome: 356 checks for the welcome pass at seven widths in both themes, with and without reduced motion, including the lanyard arriving without input, the email link, the still card fallbacks, layout shift and axe. Dragging works and the heading can still be selected. The heading is three lines from 768 to 1920px. Lighthouse was not run. First-load JavaScript is 149.2 kB compressed of 150 kB |
 | 2026-12-15 | L9, wording | Asked for by Wayne. He confirmed 20 daily users, Grade 12 online, and that he can start anytime and work from anywhere; section 3 records all three. The Klayne paragraph says it outgrew its first design instead of naming comments and posts. The booking test is back in the second paragraph. The internship line adds when and where he can work. New share image for the home page with the new heading, and its alt text. Tested in Chrome: the 356 welcome checks pass again. First-load JavaScript is 149.3 kB compressed of 150 kB |
 | 2026-12-15 | L8 and L9, approved | Wayne approved both. The second About paragraph is now about how he works: feedback from the people he builds for, and the booking test. Wayne chose this version and confirmed its claim. Lint and build pass |
+| 2026-12-15 | L10 | Asked for by Wayne. Ourverse gets a calendar of plans and a timeline (O4, O5), and Chassets its spending breakdown (C5). They were captured as before: fresh copies of the public code, a temporary database, made-up keys, and the invented people Mika, June and Theo. The timeline's photos are four simple drawings made for the demo. The new pictures come after the others, so the ring does not change. The planner's home page was not captured, because it shows the real person's name, and the Ourverse home page shows two real first names; neither capture is kept. Links to a project's site or code now open in a new tab (D75), through a new `newTab` option on `TextLink`. Tested in Chrome: 30 checks pass on four project pages at 1280 and 390px, covering the new pictures, no broken pictures, every outside link opening in a new tab and a real click keeping the portfolio open. The galleries were looked at on desktop and phone. Lint and build pass. First-load JavaScript is 149.5 kB compressed of 150 kB |
+| 2026-12-15 | L11 | Asked for by Wayne. The planner's "All subjects" screen (P4), the study home that shows every subject, is its first picture again from the existing files, with `cover: 'countdown'` brought back so the ring is unchanged. The QR code is not drawn below 48rem, so phones do not load it. On phones the lanyard's place is now inside the text column, between the internship line and the story; a shorter place was tried first, but the card shrinks with it, so the story is pulled up 7rem instead. Formatting: a default Prettier run changed the quotes in About and Contact; both were put back in the project's style, with only the real changes left. Tested in Chrome: 356 welcome checks pass at seven widths, both themes, with and without reduced motion. 42 new checks pass at 320 to 1280px: the photo or still card sits between the internship line and the story on phones, the lanyard is full width, no QR code on phones and one from tablet up, no sideways scrolling, and the planner page shows four pictures with All subjects first. The ring cover was checked in the data. First-load JavaScript is 149.6 kB compressed of 150 kB |
+| 2026-12-15 | L10 and L11, approved | Wayne approved both, with D75 and D76 |

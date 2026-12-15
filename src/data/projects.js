@@ -14,6 +14,7 @@ export const audiences = [
  * views    screenshots in public/projects/<slug>/<id>-<width>.avif and .webp.
  *          Desktop ones are 800 and 1600px wide (16:10). `device: 'phone'` ones are 390 and 780px (390:844).
  *          `focus` is where to centre a square crop, from 0% (left) to 100% (right). Without it, show it whole.
+ * cover    the screenshot shown among all projects on the home page. Without it, the first one in views.
  * demoData true when screenshots show invented people and numbers. Pages must say so.
  * links    live site, source code, and the story page on this site.
  */
@@ -143,6 +144,12 @@ export const projects = [
         alt: 'The same dashboard in the mint green theme.',
         device: 'phone',
       },
+      {
+        id: 'transactions',
+        label: 'Spending',
+        alt: 'This month’s spending as a ring chart. Rent takes half, and every category is listed below with its share.',
+        device: 'phone',
+      },
     ],
     links: {
       live: 'https://chassets.netlify.app',
@@ -241,6 +248,18 @@ export const projects = [
         alt: 'A bucket list of three ideas that both people have liked.',
         device: 'phone',
       },
+      {
+        id: 'calendar',
+        label: 'Calendar',
+        alt: 'A shared calendar of upcoming plans, such as a pottery class and dinner at a noodle place.',
+        device: 'phone',
+      },
+      {
+        id: 'timeline',
+        label: 'Timeline',
+        alt: 'A timeline of shared moments, each with a date, a short note and a drawing.',
+        device: 'phone',
+      },
     ],
     links: { live: null, code: null, story: '/work/ourverse' },
   },
@@ -264,7 +283,13 @@ export const projects = [
     state: 'Private, shown here with demo content',
     mat: { background: '#0a1628', line: '#c9a84c' },
     demoData: true,
+    cover: 'countdown',
     views: [
+      {
+        id: 'subjects',
+        label: 'All subjects',
+        alt: 'Six law subjects shown as folders, each with a ring for its progress. Criminal Law is at 50.6 percent, and Remedial Law at 8.8.',
+      },
       {
         id: 'countdown',
         label: 'Countdown and pace',

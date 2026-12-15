@@ -21,16 +21,50 @@ function Failed({ className }) {
  * The top of the home page: a welcome, the About text, and the lanyard with Wayne's photo. On wide windows it hangs
  * beside the text from the header's line, and is drawn across the whole section so dragging it over the text does
  * not cut it off. Only the right side takes the pointer, so the text can still be selected. On phones it hangs
- * under the text.
+ * between the internship line and the story, so it is seen before the long text.
  */
 export default function About() {
   const placeRef = useRef(null)
-  const { isWanted, isHeld } = useLanyardDrop(placeRef)
   const isWide = useMediaQuery('(width >= 48rem)')
+  const { isWanted, isHeld } = useLanyardDrop(placeRef, isWide)
   const moves = useMediaQuery('(prefers-reduced-motion: no-preference)')
   const [hasFailed, setHasFailed] = useState(false)
   const fail = useCallback(() => setHasFailed(true), [])
   const isStill = !moves || hasFailed
+
+  const lanyard = !isStill && isWanted && (
+    <Suspense fallback={null}>
+      <PhotoLanyard
+        held={isHeld}
+        // The middle of the right 41% on wide windows.
+        anchor={isWide ? 0.795 : 0.5}
+        onFail={fail}
+        className={isWide ? 'pointer-events-none absolute inset-0' : 'absolute inset-0'}
+        grabClassName={isWide ? 'pointer-events-auto absolute inset-y-0 right-0 w-[41%]' : 'absolute inset-0'}
+      />
+    </Suspense>
+  )
+
+  // Where the photo hangs. It is in the text on phones, and beside it on wider windows.
+  const place = (
+    <div
+      ref={placeRef}
+      role={isStill ? undefined : 'img'}
+      aria-label={isStill ? undefined : about.photoAlt}
+      className={
+        isWide
+          ? isStill
+            ? 'absolute top-16 right-0 w-[41%] laptop:top-20'
+            : 'absolute inset-y-0 right-0 w-[41%]'
+          : isStill
+            ? 'mt-10'
+            : 'relative -mx-gutter mt-6 -mb-28 h-(--hang-height)'
+      }
+    >
+      {isStill && <PhotoPrint />}
+      {!isWide && lanyard}
+    </div>
+  )
 
   return (
     <section id="about" aria-labelledby="about-title" className="meet relative overflow-x-clip">
@@ -45,7 +79,8 @@ export default function About() {
             <span aria-hidden="true" className="size-2.5 shrink-0 bg-accent-text" />
             {about.status}
           </p>
-          <div className="mt-10 space-y-5 border-t border-border pt-8 font-serif text-story">
+          {!isWide && place}
+          <div className="relative mt-10 space-y-5 border-t border-border pt-8 font-serif text-story">
             {about.paragraphs.map((paragraph) => (
               <p key={paragraph} className="measure-story">
                 {paragraph}
@@ -67,30 +102,8 @@ export default function About() {
         </div>
       </div>
 
-      <div
-        ref={placeRef}
-        role={isStill ? undefined : 'img'}
-        aria-label={isStill ? undefined : about.photoAlt}
-        className={
-          isStill
-            ? 'page-container pb-section tablet:absolute tablet:top-16 tablet:right-0 tablet:w-[41%] tablet:pb-0 laptop:top-20'
-            : 'h-(--hang-height) tablet:absolute tablet:inset-y-0 tablet:right-0 tablet:h-auto tablet:w-[41%]'
-        }
-      >
-        {isStill && <PhotoPrint />}
-      </div>
-      {!isStill && isWanted && (
-        <Suspense fallback={null}>
-          <PhotoLanyard
-            held={isHeld}
-            // The middle of the right 41% on wide windows.
-            anchor={isWide ? 0.795 : 0.5}
-            onFail={fail}
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-(--hang-height) tablet:top-0 tablet:h-auto"
-            grabClassName="pointer-events-auto absolute inset-0 tablet:left-auto tablet:w-[41%]"
-          />
-        </Suspense>
-      )}
+      {isWide && place}
+      {isWide && lanyard}
     </section>
   )
 }

@@ -1,4 +1,5 @@
 import { Link, useLocation, useResolvedPath } from 'react-router-dom'
+import { newTabHint } from '../../data/site.js'
 
 const styles = {
   default: 'underline decoration-accent-text decoration-1 underline-offset-4',
@@ -20,9 +21,21 @@ function PageLink({ to, ...props }) {
   return <Link to={to} viewTransition={isOtherPage} {...props} />
 }
 
-/* Use `to` for pages on this site and `href` for everything else. */
-export default function TextLink({ to, href, variant = 'default', className = '', children, ...props }) {
-  const content = lines[variant] ? <span className={lines[variant]}>{children}</span> : children
+/*
+ * Use `to` for pages on this site and `href` for everything else. `newTab` keeps this site open behind a project's
+ * own site, and says so to screen readers.
+ */
+export default function TextLink({ to, href, newTab = false, variant = 'default', className = '', children, ...props }) {
+  const label = lines[variant] ? <span className={lines[variant]}>{children}</span> : children
+  const content = newTab ? (
+    <>
+      {label}
+      <span className="sr-only"> ({newTabHint})</span>
+    </>
+  ) : (
+    label
+  )
+  const tab = newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {}
   const classes = `rounded-frame ${styles[variant]} ${className}`
 
   return to ? (
@@ -30,7 +43,7 @@ export default function TextLink({ to, href, variant = 'default', className = ''
       {content}
     </PageLink>
   ) : (
-    <a href={href} className={classes} {...props}>
+    <a href={href} className={classes} {...tab} {...props}>
       {content}
     </a>
   )

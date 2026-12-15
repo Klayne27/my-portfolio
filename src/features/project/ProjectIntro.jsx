@@ -16,12 +16,12 @@ export default function ProjectIntro({ project }) {
       <p className="mt-5 measure text-text-secondary">{summary}</p>
       <p className="mt-2 flex flex-wrap items-center gap-x-6">
         {links.live && (
-          <TextLink href={links.live} data-cursor="open" className="py-2.5 font-semibold">
+          <TextLink href={links.live} newTab data-cursor="open" className="py-2.5 font-semibold">
             {projectPage.liveLink}
           </TextLink>
         )}
         {links.code && (
-          <TextLink href={links.code} data-cursor="open" className="py-2.5 font-semibold">
+          <TextLink href={links.code} newTab data-cursor="open" className="py-2.5 font-semibold">
             {projectPage.codeLink}
           </TextLink>
         )}

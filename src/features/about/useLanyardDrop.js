@@ -5,9 +5,9 @@ const page = document.documentElement
 /*
  * `isWanted` turns true once the page has loaded, so the lanyard's code never slows down the page itself.
  * `isHeld` is true while its place is in view and the loading screen has gone, so it drops in as the page shows,
- * and falls away when it leaves.
+ * and falls away when it leaves. `layout` names where the place is drawn, so it is watched again when it moves.
  */
-export function useLanyardDrop(placeRef) {
+export function useLanyardDrop(placeRef, layout) {
   const [isWanted, setIsWanted] = useState(document.readyState === 'complete')
   const [isShown, setIsShown] = useState(page.dataset.loading !== '')
   const [isInView, setIsInView] = useState(false)
@@ -34,7 +34,8 @@ export function useLanyardDrop(placeRef) {
     })
     observer.observe(placeRef.current)
     return () => observer.disconnect()
-  }, [placeRef])
+    // The place moves to another element when the layout changes.
+  }, [placeRef, layout])
 
   return { isWanted, isHeld: isShown && isInView }
 }
