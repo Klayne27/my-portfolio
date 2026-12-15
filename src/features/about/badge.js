@@ -4,7 +4,10 @@ import { about } from '../../data/site.js'
 const CARD = { width: 1024, height: 1440 }
 const EDGE = 60
 const PHOTO = { top: 168, height: 1000 }
-const STRAP = { width: 560, height: 250 }
+// Long, so the band repeats it less than once and shows a single W.
+const STRAP = { width: 1680, height: 250 }
+// How far the W stands from the end that meets the card.
+const STRAP_MARK = 380
 
 const font = (size) => `600 ${size}px "Schibsted Grotesk Variable", sans-serif`
 
@@ -71,7 +74,7 @@ export async function drawBadge(paper) {
     ctx.font = font(150)
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
-    ctx.fillText('W.', STRAP.width / 2, STRAP.height / 2 + 8)
+    ctx.fillText('W.', STRAP.width - STRAP_MARK, STRAP.height / 2 + 8)
   })
 
   return { front, back, strap, accent, paper: color('surface-raised', light) }

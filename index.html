@@ -64,7 +64,7 @@
           if (isStill) return resolve()
           loader.addEventListener('animationend', function (event) {
             // A short pause, so the whole name can be read.
-            if (event.target.textContent === 'E') setTimeout(resolve, 250)
+            if (event.target.textContent === 'E') setTimeout(resolve, 120)
           })
         })
         var drawn = new Promise(function (resolve) {
@@ -86,7 +86,7 @@
               delete page.dataset.loading
               loader.remove()
             },
-            isStill ? 0 : 900,
+            isStill ? 0 : 520,
           )
         })
       })()

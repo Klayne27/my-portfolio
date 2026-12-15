@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useRef, useState } from 'react'
 import TextLink from '../../components/ui/TextLink.jsx'
+import { email } from '../../data/links.js'
 import { about } from '../../data/site.js'
 import { useMediaQuery } from '../../hooks/useMediaQuery.js'
 import PhotoPrint from './PhotoPrint.jsx'
@@ -35,21 +36,31 @@ export default function About() {
     <section id="about" aria-labelledby="about-title" className="meet relative overflow-x-clip">
       <div className="page-container grid gap-x-6 pt-10 pb-12 tablet:min-h-(--hang-height) tablet:grid-cols-12 tablet:pt-16 tablet:pb-section laptop:pt-20">
         <div className="tablet:col-span-7">
-          <h1 id="about-title" tabIndex={-1} className="text-hero outline-none">
-            {about.greeting} {about.welcome} <span className="highlight">{about.welcomeMark}</span>
+          <h1 id="about-title" tabIndex={-1} className="text-hero outline-none desktop:w-[115%]">
+            <span className="block text-text-secondary">{about.greeting}</span> {about.welcome}{' '}
+            <span className="highlight">{about.welcomeMark}</span>
           </h1>
-          <p className="mt-8 measure text-title">{about.lead}</p>
-          <div className="mt-6 space-y-5 font-serif text-story">
+          <p className="mt-7 max-w-[21em] text-lead">{about.lead}</p>
+          <p className="mt-5 flex items-baseline gap-3 text-text-secondary">
+            <span aria-hidden="true" className="size-2.5 shrink-0 bg-accent-text" />
+            {about.status}
+          </p>
+          <div className="mt-10 space-y-5 border-t border-border pt-8 font-serif text-story">
             {about.paragraphs.map((paragraph) => (
               <p key={paragraph} className="measure-story">
                 {paragraph}
               </p>
             ))}
           </div>
-          <p className="mt-8 max-w-[16em] border-t-2 border-accent-text pt-3 text-text-secondary">{about.note}</p>
-          <TextLink to="/#work" className="mt-6 inline-block py-2.5 font-semibold">
-            {about.action}
-          </TextLink>
+          {/* <p className="mt-10 max-w-[16em] border-t-2 border-accent-text pt-3 text-text-secondary">{about.note}</p> */}
+          <div className="mt-6 flex flex-wrap gap-x-8 font-semibold">
+            <TextLink to="/#work" className="py-2.5">
+              {about.action}
+            </TextLink>
+            <TextLink href={`mailto:${email}`} className="py-2.5">
+              {about.contactAction}
+            </TextLink>
+          </div>
           <p aria-hidden="true" className="code-note mt-10 text-heading whitespace-nowrap">
             <span className="highlight">{'{'}</span> {about.braces} <span className="highlight">{'}'}</span>
           </p>

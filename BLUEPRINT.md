@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phases A to G and R, and tasks L1 to L6, are done and approved. The site is live on Vercel. L8 (welcome instead of the hero) is built and waiting for Wayne's review.
+**Current stage:** Phases A to G and R, and tasks L1 to L6, are done and approved. The site is live on Vercel. L8 (welcome instead of the hero) and L9 (lanyard on load, quicker loading screen, About layout) are done and approved.
 
 Sections 4 to 9 describe the current site.
 
@@ -71,7 +71,7 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D34 | The page asks for the main font, and the first picture on the home and Klayne pages, before React starts. The picture's sizes are repeated in `index.html` and must match `HeroPreview.jsx` and `KlaynePage.jsx` | The first picture showed up to 2 seconds later without it | Approved. Since R2 the build adds this to every page, and the sizes are shared, so nothing has to be kept in step by hand |
 | D35 | In high contrast mode the lime fills stay, and the selected project uses the system's highlight colour | Without them the tools table looked empty and nothing showed what was selected | Approved |
 | D36 | A build script, `build/pageFiles.js`, writes one HTML file per page with its own title, description and share image, plus `404.html`, `robots.txt` and `sitemap.xml`. The catch-all `_redirects` rule is gone | Apps that show link previews do not run JavaScript. Unknown addresses now give a real 404 | Approved |
-| D37 | Each page has its own share image, with its project on its mat. The icon is a dark W on a lime square | Uses the same idea as the site, and stays readable in a browser tab | Approved. The home page image shows the name keys since D55 |
+| D37 | Each page has its own share image, with its project on its mat. The icon is a dark W on a lime square | Uses the same idea as the site, and stays readable in a browser tab | Approved. The home page image shows the welcome heading and the photo card since D73 |
 | D38 | Netlify builds the site from GitHub, using the settings in `netlify.toml` | Already used for other projects, it fills in the live address by itself, and nothing has to be typed in on its website | Replaced by D59 |
 | D39 | All six projects are shown as an edge-to-edge wall, which replaces Selected work and the explorer. The "made for" filters go away | One strong section instead of three that show the same work. Wayne's choice | The wall is replaced by D48. Removing Selected work, the explorer and the filters still stands |
 | D40 | Every project gets its own page | Wayne's choice. The wall needs somewhere to lead | Approved |
@@ -104,10 +104,11 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D67 | Links in the header land at once, also within the page. Gliding there was tried and taken out again | Wayne: passing the project ring on the way made it feel bad | Approved |
 | D68 | `qrcode.react` draws a QR code for the site in the contact section. It loads separately and is always dark on light | Wayne's choice of library. Many phones cannot read a light code on a dark background | Approved |
 | D69 | The photo card may pass over "{ still learning }" on wide windows while scrolling | Wayne set that timing and keeps it | Replaced by D70 |
-| D70 | The photo card is the Lanyard from React Bits, drawn in 3D with `three`. It hangs beside the intro, falls, and drops in again beside the About text | Wayne chose the component and left the execution to Claude. D49 turned `three` down for the ring because of its size, so here it only loads after the first sign of a visitor | Approved. Since D73 it hangs in one place, beside the welcome |
+| D70 | The photo card is the Lanyard from React Bits, drawn in 3D with `three`. It hangs beside the intro, falls, and drops in again beside the About text | Wayne chose the component and left the execution to Claude. D49 turned `three` down for the ring because of its size, so here it only loads after the first sign of a visitor | Approved. Since D73 it hangs in one place, beside the welcome. Since D74 it loads once the page has loaded |
 | D71 | The component's code is in `src/vendor/`, with its licence and a list of what was changed. It may be used in this site, but not sold or shared on its own | Its licence is MIT with the Commons Clause | Approved |
 | D72 | The hero keys look like real keycaps: sloped sides, a smaller top, and a hole in a keyboard plate that they sink into. The sides are flat tones mixed from the theme's own colours, with no gradients or shadows | Wayne wanted them realistic, also when pressed. Flat tones keep the design rules and follow every colour | Replaced by D73 before review |
-| D73 | The hero and its name keys are gone, and so are the earlier hero's files. The home page opens with a welcome, "Hi, I'm Wayne. Welcome to my **portfolio.**", and the About text below it as one story that starts with "A self-taught developer." The lanyard hangs beside it | An employer Wayne knows found the hero unnecessary. A switch between a short and a full text was tried first, and Wayne preferred one story. It does not mention the break from Klayne, because it read as if he had stopped coding | Approved. The look and words wait for his review |
+| D73 | The hero and its name keys are gone, and so are the earlier hero's files. The home page opens with a welcome, "Hi, I'm Wayne. Welcome to my **portfolio.**", and the About text below it as one story that starts with "A self-taught developer." The lanyard hangs beside it | An employer Wayne knows found the hero unnecessary. A switch between a short and a full text was tried first, and Wayne preferred one story. It does not mention the break from Klayne, because it read as if he had stopped coding | Approved, including the look and words (2026-12-15) |
+| D74 | The lanyard loads as soon as the page has loaded, without waiting for the visitor, and drops in as the loading screen fades. The band shows one "W.". The loading screen is quicker. The About text gets a calmer lead size, a line of its own for the internship, and an "Email me" link | Asked for by Wayne, who is applying for internships. Loading after the page keeps it out of the first load, but it may now count in Lighthouse's performance score | Approved |
 
 ## 2. Open questions
 
@@ -119,6 +120,8 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 ## 3. Project facts
 
 Checked on 2026-12-13 against docs, dependencies, routes, data models and key screens. Not every file was read and no app was tested while logged in. Do not add a claim to the site that is not supported here or confirmed by Wayne.
+
+**About Wayne, confirmed on 2026-12-15:** a Grade 12 student who studies online, looking for an internship. He can start anytime and work from anywhere. Most of his apps are for people he knows, and he changes them based on what they tell him.
 
 | Project | Year | Made for | What it is | State |
 |---|---|---|---|---|
@@ -132,7 +135,7 @@ Checked on 2026-12-13 against docs, dependencies, routes, data models and key sc
 ### Verified features
 
 - **Klayne:** posts with images, video, polls and scheduling. Direct, group and public chat with voice messages. Focus timer, live study sessions, streaks, levels, badges and leaderboards. Wardrobe of unlockable rings, fonts and nameplates. Todo lists, community board, daily Wordle, notifications, installable. Started June 2, 2025, paused about six months, then resumed.
-  Confirmed by Wayne for the story: it began as a simple Twitter clone and grew over about six months of work, alone, ten hours a day. It once had 15 daily users. Posts and comments had separate schemas, and were rebuilt after the break so that a comment is a post with its own page. He worked it out in another project first, and AI helped. It can be slow at times. He would change its look, which is still close to Twitter.
+  Confirmed by Wayne for the story: it began as a simple Twitter clone and grew over about six months of work, alone, ten hours a day. It once had 20 daily users (Wayne corrected this from 15 on 2026-12-15). Posts and comments had separate schemas, and were rebuilt after the break so that a comment is a post with its own page. He worked it out in another project first, and AI helped. It can be slow at times. He would change its look, which is still close to Twitter.
 - **B2B Billiards:** live open or closed status and free tables. Booking without an account. GCash payment with screenshot upload and a countdown. Status page with a booking code. Owner panel for payments, today's schedule, walk-ins, refunds and settings. The database refuses a second booking for the same table and hour.
   Read in its source for the story: a booking is up to three hours, and an unpaid table is held for 15 minutes. The owner approves every payment by hand, and can add walk-ins, block a table, end a game early, and change prices, hours and closed days. Its progress log records the test: 20 identical bookings at once gave 1 booking and 19 refusals.
 - **Chassets:** accounts, income, expenses and transfers. Budgets with alerts, repeating bills, loans, calendar, receipt photos, charts, PIN lock, up to ten profiles, ten colour themes, installable.
@@ -263,6 +266,7 @@ No text is placed on a mat. A tile's name sits on its own bar in the background 
 | Hero size | `clamp(2.5rem, 6vw, 5.5rem)` | 600 | 1.02 | -0.035em |
 | Section heading | `clamp(1.875rem, 3.5vw, 3rem)` | 600 | 1.08 | -0.025em |
 | Project title | `clamp(1.5rem, 2.5vw, 2.25rem)` | 600 | 1.15 | -0.02em |
+| Lead (About) | `clamp(1.25rem, 1.9vw, 1.625rem)` | 500 | 1.35 | -0.012em |
 | Story text (Newsreader) | 1.25rem | 400 | 1.55 | 0 |
 | Body | 1.0625rem | 400 | 1.55 | 0 |
 | Small | 0.875rem | 450 | 1.4 | 0 |
@@ -304,7 +308,7 @@ Copy was approved in B1. The final words live in `src/data/`, so if this file di
 
 ### Loading screen
 
-Five small keys in the middle of the window, typed from W to E as they turn lime. Then the keys fade out and the site fades in, in under a second. It shows on the first page of a visit, whichever page that is. On a fast connection that takes about two and a half seconds. If loading takes longer, the keys keep dipping. With reduced motion the keys stand still, and it ends as soon as the page is ready. The markup and script are in `index.html`, the styles in `loader.css`.
+Five small keys in the middle of the window, typed from W to E as they turn lime. Then the keys fade out and the site fades in, in about half a second. It shows on the first page of a visit, whichever page that is. On a fast connection that takes about one and a half seconds. If loading takes longer, the keys keep dipping. With reduced motion the keys stand still, and it ends as soon as the page is ready. The markup and script are in `index.html`, the styles in `loader.css`.
 
 ### Code background
 
@@ -314,17 +318,21 @@ Only on the home page. Rows of flat bars, like code seen from far away, that scr
 
 The first section of the home page, with the id `about`. Words are in `about` in `site.js`.
 
-- **Heading:** "Hi, I'm Wayne. Welcome to my **portfolio.**" in hero size. Only the last word is marked.
-- **The story:** "A self-taught developer. I learned to code by building things I wanted to use, and most of my web apps are made for people I know." in title size, then the two paragraphs below in the serif.
-- **Under the text:** "950 hours of focus time logged in my own app.", the link "See the work", and "{ still learning }" in heading size, which is left out on phones. Nothing here moves with the scroll.
-- **Lanyard:** Wayne's photo as a badge on a lanyard, drawn in 3D. From tablet up it hangs in the middle of the right 41% of the section, from the header's line. It is drawn across the whole section, so it is not cut off when dragged over the text, but only the right 41% takes the pointer, so the text can still be selected. The card takes at most 60% of that width. On phones it hangs under the text. It loads at the first sign of a visitor, drops in once its place is in view, and falls away when it leaves.
-- **The badge:** photo, name and "Self-taught developer" on a light card, with "W." on the back. The back, the band and the small square follow the colour a visitor has chosen. `badge.js` draws them.
+- **Heading:** "Hi, I'm Wayne." on its own line in a quieter colour, then "I build web apps from **start to finish.**" in hero size. The last words are marked. From 1440px up the heading may reach a little past the text column, so it stays on three lines.
+- **Lead:** "A Grade 12 student and self-taught developer. I work in React, Node.js and MongoDB." in the lead size, about 21em wide so it breaks after the first sentence.
+- **Internship:** "I'm looking for an internship where I can learn from a team. I study online, so I can start anytime and work from anywhere." on its own line, with a small square in the accent used for text, like the one on the badge.
+- **The story:** a line, then the two paragraphs below in the serif.
+- **Under the text:** "950 hours of focus time logged in Klayne, my own app.", the links "See the work" and "Email me", and "{ still learning }" in heading size, which is left out on phones. Nothing here moves with the scroll.
+- **Lanyard:** Wayne's photo as a badge on a lanyard, drawn in 3D. From tablet up it hangs in the middle of the right 41% of the section, from the header's line. It is drawn across the whole section, so it is not cut off when dragged over the text, but only the right 41% takes the pointer, so the text can still be selected. The card takes at most 60% of that width. On phones it hangs under the text. It loads once the page has loaded, drops in as the loading screen fades if its place is in view, or later when it comes into view, and falls away when it leaves.
+- **The badge:** photo, name and "Student and developer" on a light card, with "W." on the back. The band's picture is long, with one "W." near the card, so only one shows. The back, the band and the small square follow the colour a visitor has chosen. `badge.js` draws them.
 - It can be dragged, and a press turns it over. A finger moving up or down on it still scrolls the page. It stops drawing once it hangs still.
 - **Reduced motion, no WebGL, or code that does not load:** the photo as a still card in the same place.
 
-> In June 2025 I started Klayne, a place to study with friends online. I built all of it alone: posts, group chats with voice messages, live study sessions, and levels and badges for the hours people put in. At one point 20 people used it every day.
+> In June 2025 I started Klayne, a place to study with friends online. I built all of it alone, and kept adding what its users asked for. At one point 20 people used it every day. When Klayne outgrew its first design, I tried a new one in a separate project first, then rebuilt the app around it.
 >
-> I've also built a budget app for two, a study planner for the bar exam, and a booking concept for a billiards hall. In a test with 20 identical bookings at once, the booking app accepted one and refused the rest. I like the part where someone actually uses what I made.
+> Most of what I build is for people I know, so I hear what works and what doesn't, and I change it. I also make sure my work holds up: in a booking concept for a billiards hall, I sent 20 identical bookings at once, and the app accepted one and refused the rest. I like the part where someone actually uses what I made.
+
+Written by Wayne, with wording suggested by Claude and chosen by him. The facts are in section 3.
 
 ### Logo strip
 
@@ -690,7 +698,8 @@ Asked for by Wayne before launch. Built after G2 and before G3. The order keeps 
 - [x] **L5. Planner screen and QR code.** Asked for by Wayne. *Needs: L4.* Accept: Wayne approves the new picture, and the code can be read in every colour.
 - [x] **L6. Lanyard.** Asked for by Wayne. *Needs: L5.* Accept: Wayne approves the look, and the first load stays under its limit.
 - [x] **L7. Keycaps in the hero.** Asked for by Wayne. *Needs: L6.* Replaced by L8 before review.
-- [x] **L8. Welcome instead of the hero.** Asked for by Wayne. *Needs: L7.* Accept: Wayne approves the look and the words.
+- [x] **L8. Welcome instead of the hero.** Asked for by Wayne. *Needs: L7.* Accept: Wayne approves the look and the words. Approved by Wayne on 2026-12-15.
+- [x] **L9. Lanyard on load, quicker loading screen, About layout.** Asked for by Wayne. *Needs: L8.* Accept: Wayne approves the look, and the first load stays under its limit. Approved by Wayne on 2026-12-15.
 
 ### Phase H: Optional
 
@@ -772,3 +781,6 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-15 | L8, welcome instead of the hero | The name keys, the keycaps from L7, the earlier hero's three files, `heroSizes.js`, `keys.css`, the `hero` field of each project and the hero's scroll effect are deleted. The welcome and the About text are one section at the top, with a short and a full version. The lanyard hangs in one place, so the fall between two places is gone. The note in braces no longer moves with the scroll, because at the top of the page it could start half out of view. New share image for the home page. Tested in Chrome: 384 new checks pass at seven widths from 320 to 1920px, both themes, with and without reduced motion. They cover the heading, the switch by mouse, touch and keyboard, the lanyard waiting for a visitor and staying clear of the text, the still card without WebGL or with blocked code, the header link to About, layout shift and axe. The 172 colour checks pass. Of the 244 featured project checks, 24 fail: commit 851cdfd took out the chosen ring picture of Klayne and the planner, so the ring shows their first screen. The L1 checks were not run, because they are built around the keys. First-load JavaScript is 149.1 kB compressed of 150 kB |
 | 2026-12-15 | L8, adjustments | Asked for by Wayne. The logo strip goes back to its own speed after a hold or a throw again: the line was commented out together with the pause button, which stays out. The length switch is gone, and the About text is one story without the break. The badge is about a fifth smaller. The lanyard is drawn across the whole section, so dragging it over the text no longer cuts it off, and a new `grabClassName` and `fill` in the component keep the pointer and the card's size to the right 41%. Tested in Chrome: 328 checks for the welcome pass at seven widths in both themes, with and without reduced motion, and text under the lanyard can still be selected. The strip was measured with a mouse and a finger: about 28px a second again within three seconds of a hold or a throw. First-load JavaScript is 149.0 kB compressed of 150 kB |
 | 2026-12-15 | L8, adjustments 2 | Asked for by Wayne: the two About paragraphs written for employers. The rebuild of Klayne's posts and comments is left out. They now name what he built alone in Klayne, its 15 daily users at one point, and the booking test with 20 identical bookings. All three are in section 3. Lint and build pass |
+| 2026-12-15 | L9 | Asked for by Wayne. The lanyard loads after the page's load event and drops in as the loading screen fades, with no input needed. The band's picture is three times longer with one "W." near the card, so one shows instead of two. The loading screen types faster (110ms a letter instead of 180ms), pauses 120ms instead of 250ms and fades in about half a second, so it ends about 0.9 seconds sooner. The About text has a new lead size, the internship on its own line, the greeting on its own line in a quieter colour, a line above the story, and an "Email me" link from Wayne's new `contactAction`. Wayne's own words are kept. Tested in Chrome: 356 checks for the welcome pass at seven widths in both themes, with and without reduced motion, including the lanyard arriving without input, the email link, the still card fallbacks, layout shift and axe. Dragging works and the heading can still be selected. The heading is three lines from 768 to 1920px. Lighthouse was not run. First-load JavaScript is 149.2 kB compressed of 150 kB |
+| 2026-12-15 | L9, wording | Asked for by Wayne. He confirmed 20 daily users, Grade 12 online, and that he can start anytime and work from anywhere; section 3 records all three. The Klayne paragraph says it outgrew its first design instead of naming comments and posts. The booking test is back in the second paragraph. The internship line adds when and where he can work. New share image for the home page with the new heading, and its alt text. Tested in Chrome: the 356 welcome checks pass again. First-load JavaScript is 149.3 kB compressed of 150 kB |
+| 2026-12-15 | L8 and L9, approved | Wayne approved both. The second About paragraph is now about how he works: feedback from the people he builds for, and the booking test. Wayne chose this version and confirmed its claim. Lint and build pass |

@@ -1,23 +1,34 @@
 import { useEffect, useState } from 'react'
 
-const FIRST_SIGNS = ['scroll', 'pointermove', 'touchstart', 'keydown']
+const page = document.documentElement
 
 /*
- * `isWanted` turns true at the first sign of a visitor, so the lanyard's code never slows down the first page.
- * `isHeld` is true while its place is in view, so it drops in when it arrives and falls away when it leaves.
+ * `isWanted` turns true once the page has loaded, so the lanyard's code never slows down the page itself.
+ * `isHeld` is true while its place is in view and the loading screen has gone, so it drops in as the page shows,
+ * and falls away when it leaves.
  */
 export function useLanyardDrop(placeRef) {
-  const [isWanted, setIsWanted] = useState(false)
-  const [isHeld, setIsHeld] = useState(false)
+  const [isWanted, setIsWanted] = useState(document.readyState === 'complete')
+  const [isShown, setIsShown] = useState(page.dataset.loading !== '')
+  const [isInView, setIsInView] = useState(false)
 
   useEffect(() => {
+    if (isWanted) return
     const want = () => setIsWanted(true)
-    FIRST_SIGNS.forEach((type) => window.addEventListener(type, want, { once: true, passive: true }))
-    return () => FIRST_SIGNS.forEach((type) => window.removeEventListener(type, want))
-  }, [])
+    window.addEventListener('load', want, { once: true })
+    return () => window.removeEventListener('load', want)
+  }, [isWanted])
+
+  // The loading screen marks the page 'done' as it starts to fade, which is the moment to drop.
+  useEffect(() => {
+    if (isShown) return
+    const observer = new MutationObserver(() => page.dataset.loading !== '' && setIsShown(true))
+    observer.observe(page, { attributes: true, attributeFilter: ['data-loading'] })
+    return () => observer.disconnect()
+  }, [isShown])
 
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setIsHeld(entry.isIntersecting), {
+    const observer = new IntersectionObserver(([entry]) => setIsInView(entry.isIntersecting), {
       // Only once a good part of its place is in the window, so there is something to see when it drops in.
       rootMargin: '0px 0px -30% 0px',
     })
@@ -25,5 +36,5 @@ export function useLanyardDrop(placeRef) {
     return () => observer.disconnect()
   }, [placeRef])
 
-  return { isWanted, isHeld }
+  return { isWanted, isHeld: isShown && isInView }
 }

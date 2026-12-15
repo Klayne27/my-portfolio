@@ -40,22 +40,25 @@ export const featured = {
 
 // The welcome at the top of the home page, with the About text.
 export const about = {
+  // On its own line, in a quieter colour.
   greeting: 'Hi, I’m Wayne.',
-  // The second line of the heading. Its last word is marked in lime.
-  welcome: 'Welcome to my',
-  welcomeMark: 'portfolio.',
+  // The rest of the heading. Its last words are marked in lime.
+  welcome: 'I build web apps from',
+  welcomeMark: 'start to finish.',
   // In a larger size, before the rest.
-  lead: 'A self-taught developer. I learned to code by building things I wanted to use, and most of my web apps are made for people I know.',
+  lead: 'A Grade 12 student and self-taught developer. I work in React, Node.js and MongoDB.',
+  // On its own line after the lead, with a lime square like the one on the badge.
+  status: 'I’m looking for an internship where I can learn from a team. I study online, so I can start anytime and work from anywhere.',
   paragraphs: [
-    'In June 2025 I started Klayne, a place to study with friends online. I built all of it alone: posts, group chats with voice messages, live study sessions, and levels and badges for the hours people put in. At one point 20 people used it every day.',
-    'I’ve also built a budget app, a study planner for the bar exam, and a booking concept for a billiards hall. I like the part where someone actually uses what I made.',
+    'In June 2025 I started Klayne, a place to study with friends online. I built all of it alone, and kept adding what its users asked for. At one point 20 people used it every day. When Klayne outgrew its first design, I tried a new one in a separate project first, then rebuilt the app around it.',
+    'Most of what I build is for people I know, so I hear what works and what doesn’t, and I change it. I also make sure my work holds up: in a booking concept for a billiards hall, I sent 20 identical bookings at once, and the app accepted one and refused the rest. I like the part where someone actually uses what I made.',
   ],
-  note: '950 hours of focus time logged in my own app.',
-  // Stands in curly braces under the text, on wide windows.
   braces: 'still learning',
+  note: '950 hours of focus time logged in Klayne, my own app.',
   action: 'See the work',
+  contactAction: 'Email me',
   photoName: 'Wayne Austria',
-  photoRole: 'Self-taught developer',
+  photoRole: 'Student and developer',
   photoAlt: 'A black and white photo of Wayne at a table, looking off to the right.',
 }
 

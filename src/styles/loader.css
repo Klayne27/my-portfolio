@@ -21,7 +21,7 @@
 [data-loading='done'] .loader {
   opacity: 0;
   pointer-events: none;
-  transition: opacity 700ms ease-in-out 150ms;
+  transition: opacity 450ms ease-in-out 60ms;
 }
 
 [data-loading='done'] .loader-key {
@@ -31,6 +31,8 @@
 
 .loader-key {
   --travel: 5px;
+  /* The time between two letters. */
+  --stagger: 110ms;
   width: clamp(2.75rem, 12vw, 4.25rem);
   height: calc(clamp(2.75rem, 12vw, 4.25rem) + var(--travel));
   border: 1px solid var(--raw-border-strong);
@@ -69,12 +71,13 @@
   /* Typed once, letter by letter. If loading takes longer, the keys keep dipping until it is done. */
   .loader-cap {
     animation:
-      loader-press var(--duration-change) var(--ease-standard) calc(150ms + var(--order) * 180ms),
-      loader-wait 1.6s var(--ease-standard) calc(1.6s + var(--order) * 180ms) infinite;
+      loader-press var(--duration-change) var(--ease-standard) calc(80ms + var(--order) * var(--stagger)),
+      loader-wait 1.6s var(--ease-standard) calc(1.2s + var(--order) * var(--stagger)) infinite;
   }
 
   .loader-cap::after {
-    animation: loader-light var(--duration-change) var(--ease-standard) calc(150ms + var(--order) * 180ms) backwards;
+    animation: loader-light var(--duration-change) var(--ease-standard) calc(80ms + var(--order) * var(--stagger))
+      backwards;
   }
 }
 

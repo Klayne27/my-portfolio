@@ -12,7 +12,7 @@ export const pages = {
     title: 'Wayne Austria, self-taught developer',
     description:
       'I mostly make web apps for people I know. See what I’ve made, and who each one is for.',
-    image: { src: '/share/home.jpg', alt: 'Hi, I’m Wayne. Welcome to my portfolio. Beside it, a photo of me on a card.' },
+    image: { src: '/share/home.jpg', alt: 'Hi, I’m Wayne. I build web apps from start to finish. Beside it, a photo of me on a card.' },
   },
   notFound: { title: `Page not found | ${siteName}` },
   failed: { title: `This page didn’t load | ${siteName}` },
