@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phases A to G and R, and tasks L1, L2 and L4, are done and approved. The site is live on Vercel. L3 (name in the header, colours), L5 (planner screen, QR code) and L6 (lanyard) are built and verified, waiting for Wayne's review.
+**Current stage:** Phases A to G and R, and tasks L1 to L6, are done and approved. The site is live on Vercel. L7 (hero keycaps) is built and waiting for Wayne's review.
 
 Sections 4 to 9 describe the current site.
 
@@ -97,15 +97,16 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D60 | A loading screen shows once per visit: the name typed on five small keys. It ends when the name is typed and the page and its fonts are ready, and after 6 seconds at the latest. An exception to the rule against loading screens | Asked for by Wayne | Approved |
 | D61 | Faint skeleton lines of code lie behind the home page, and the ones near the mouse light up. Only the lines change colour, so there is no glow. The soft edge of the lit area is the one gradient | Wayne's idea | Approved |
 | D62 | On phones the photo card flips all the way round once while it scrolls into view. On wide windows "{ still learning }" stands in the half the card leaves empty | Wayne found the phone version weak and the wide one empty, and left both to Claude | Replaced by D70 |
-| D63 | Visitors can switch between six colours: lime, crimson, ember orange, signal yellow, antique gold and navy. Each has a dark and a light version. Lime is the start, and the other five are Wayne's. This widens the rule that the site itself is only charcoal, off-white and lime | Wayne's idea, values and button words. "Start over", the label on the last colour, is Claude's | Approved. "Start over" waits for his review |
+| D63 | Visitors can switch between six colours: lime, crimson, ember orange, signal yellow, antique gold and navy. Each has a dark and a light version. Lime is the start, and the other five are Wayne's. This widens the rule that the site itself is only charcoal, off-white and lime | Wayne's idea, values and button words. "Start over", the label on the last colour, is Claude's | Approved |
 | D64 | The header shows "W." and the full name rises beside it on hover or keyboard focus | Wayne's idea. The link is always read out with the full name, and the footer shows it on phones | Approved |
 | D65 | The featured project has no mat. Its screen sits on a plate like the keys in the hero, with the three names beside it. It opens with the home feed, under "Talk" | Wayne wanted the blue gone and the home feed shown, and left the look to Claude | Approved |
 | D66 | Klayne shows its home feed on the ring, and the ring no longer leans towards the pointer | Wayne's choice | Approved |
 | D67 | Links in the header land at once, also within the page. Gliding there was tried and taken out again | Wayne: passing the project ring on the way made it feel bad | Approved |
 | D68 | `qrcode.react` draws a QR code for the site in the contact section. It loads separately and is always dark on light | Wayne's choice of library. Many phones cannot read a light code on a dark background | Approved |
 | D69 | The photo card may pass over "{ still learning }" on wide windows while scrolling | Wayne set that timing and keeps it | Replaced by D70 |
-| D70 | The photo card is the Lanyard from React Bits, drawn in 3D with `three`. It hangs beside the intro, falls, and drops in again beside the About text | Wayne chose the component and left the execution to Claude. D49 turned `three` down for the ring because of its size, so here it only loads after the first sign of a visitor | Approved. The look waits for his review |
+| D70 | The photo card is the Lanyard from React Bits, drawn in 3D with `three`. It hangs beside the intro, falls, and drops in again beside the About text | Wayne chose the component and left the execution to Claude. D49 turned `three` down for the ring because of its size, so here it only loads after the first sign of a visitor | Approved |
 | D71 | The component's code is in `src/vendor/`, with its licence and a list of what was changed. It may be used in this site, but not sold or shared on its own | Its licence is MIT with the Commons Clause | Approved |
+| D72 | The hero keys look like real keycaps: sloped sides, a smaller top, and a hole in a keyboard plate that they sink into. The sides are flat tones mixed from the theme's own colours, with no gradients or shadows | Wayne wanted them realistic, also when pressed. Flat tones keep the design rules and follow every colour | Approved. The look waits for his review |
 
 ## 2. Open questions
 
@@ -314,6 +315,7 @@ Only on the home page. Rows of flat bars, like code seen from far away, that scr
 
 - Supporting line: "Self-taught developer. I mostly make web apps for people I know." Link: "See the work".
 - Press by mouse, touch or Tab and Enter. Once a key has focus, typing a letter of the name works too.
+- The keys are drawn as keycaps in a keyboard plate (D72). Holding one pushes it to the bottom. After letting go it stays a little above that, like Caps Lock, and the key that was down comes back up.
 - It never changes by itself. The keys dip once, in order, when the page opens.
 - Space for the longest line is reserved, so nothing below moves.
 - For screen readers the heading is "Hi, I'm Wayne."
@@ -437,7 +439,7 @@ The same four parts for every project:
 | Loading screen | The name is typed once, then the keys fade and the site fades in over 850ms | Same | Still keys, no fade |
 | Code background | Bars near the pointer light up and trail it a little | Faint bars only | Lights up without trailing |
 | Featured screen | Grows into place while scrolling. Its three names choose the screen | Tap a name | Stays the same size |
-| Name keys | The pressed key drops and turns lime, and its line fades in over 240ms. The keys dip once when the page opens | Tap | No dip, 100ms fade |
+| Name keys | The key follows the press at once, bounces a little and settles down in 420ms, while the last one comes back up. It turns lime, and its line fades in over 240ms. The keys dip once when the page opens | Tap | No dip or bounce, 100ms fade |
 | Logo strip | Moves slowly. Hold, drag or pause it | Drag sideways | A list that lies still |
 | Tools squares | Fill in row by row while scrolling | Fill in when a project is chosen | Always full |
 | Email line | Draws itself while scrolling, thickens on hover | Draws itself | Always complete |
@@ -724,6 +726,7 @@ Asked for by Wayne before launch. Built after G2 and before G3. The order keeps 
 - [x] **L4. Featured project and ring.** Asked for by Wayne. *Needs: L3.* Accept: Wayne approves the new look of the featured project.
 - [x] **L5. Planner screen and QR code.** Asked for by Wayne. *Needs: L4.* Accept: Wayne approves the new picture, and the code can be read in every colour.
 - [x] **L6. Lanyard.** Asked for by Wayne. *Needs: L5.* Accept: Wayne approves the look, and the first load stays under its limit.
+- [x] **L7. Keycaps in the hero.** Asked for by Wayne. *Needs: L6.* Accept: Wayne approves the look and the press.
 
 ### Phase H: Optional
 
@@ -800,3 +803,5 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-14 | L5, planner screen, gliding links and QR code | The picture comes from a fresh copy of the public code, with invented progress that adds up to the numbers on the other planner screens. Only that one answer was made up, so no database was needed. Its header, which has a name in it, is cropped out. 128 new checks pass: every header link and the name land in the right place on a phone and a laptop, back is still instant, reduced motion jumps, a wheel glide does not get in the way, and the QR code was read from screenshots in all six colours and both themes. Fixed on the way: the end of an earlier scroll could cancel the next glide. The 244 checks for L4, 172 for L3 and 327 for L1 pass. Of the 94 for L2, 5 fail because of D69, and one failed once: the light behind the page had not loaded yet when the test moved the mouse. It then passed 20 times out of 20. First-load JavaScript is 149.4 kB compressed of 150 kB |
 | 2026-12-14 | L5, adjustments | Asked for by Wayne. Links within the page land at once again, and `lib/glide.js` is gone. The email address is slightly smaller on phones, so it stays on one line. 25 checks pass: the address on one line at 13 widths from 320 to 1600px, and every header link and the name landing at once in the right place at three widths. First-load JavaScript is 149.4 kB compressed of 150 kB |
 | 2026-12-14 | L6, lanyard | Replaces the photo card and its scroll animation. On a 1280 x 720 window the two sections went from 2.1 to 1.9 windows tall. 77 new checks pass at seven sizes from 320 to 1920px: it hangs inside its space, drag, press, colours, quick scrolling back and forth, a finger scrolling over it, axe, no layout shift, and the still card with reduced motion, without WebGL and with blocked code. Changed in the component: dropping in and falling out, scrolling by touch, and stopping when still, which it never did. The 172 checks for L3, 244 for L4 and 327 for L1 pass. The old card checks no longer apply. Nothing of it loads before a visitor moves, scrolls or types. First-load JavaScript is 149.9 kB compressed of 150 kB. Lighthouse and a real phone still have to be checked |
+| 2026-12-14 | L6, live check | Wayne approved L3, L5 and L6. Lighthouse mobile on the live site: accessibility, best practices and SEO are 100 on all seven pages, and layout shift is 0. The computer ran about five times slower than at the L2 check for part of the test, so performance looked lower there: home 88, Albion 88, the planner 93, and the other four 98 to 100. With the simulated slowdown adjusted, home is 99 and Albion 100, median of five. The lanyard does not load during the test, so its cost is not in these scores |
+| 2026-12-14 | L7, keycaps in the hero | Only the keys' styles and markup changed. Tested in Chrome: 27 new checks pass, for the press, hover, hold, typing, reduced motion and all twelve colour versions with axe. They were also looked at from 320 to 1600px and in high contrast mode. Of the 326 L1 checks run, 324 pass. One measured a key while the tap still held it. The other is the logo strip not returning to its speed after a hold or throw, which comes from commit 851cdfd and not from this task. That commit also took out the pause button that D56 describes. First-load JavaScript is 149.9 kB compressed of 150 kB |

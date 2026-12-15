@@ -45,36 +45,26 @@ export default function NameKeys() {
         aria-label={nameKeys.keysLabel}
         aria-describedby="keys-hint"
         onKeyDown={type}
-        className="mt-5 grid grid-cols-5 gap-1.5 tablet:mt-8 tablet:gap-3"
+        className="name-keys mt-5 grid grid-cols-5 gap-1 rounded-control border border-border p-1.5 tablet:mt-8 tablet:gap-2 tablet:p-3"
       >
-        {keys.map(({ letter }, index) => {
-          const isActive = index === activeIndex
-
-          return (
-            <button
-              key={letter}
-              ref={(element) => {
-                keyRefs.current[index] = element
-              }}
-              type="button"
-              aria-pressed={isActive}
-              data-cursor="press"
-              onClick={() => press(index)}
-              style={{ '--order': index }}
-              className="name-key rounded-control border border-border-strong bg-pressed"
-            >
-              <span
-                className={`name-key-cap flex rounded-control border p-2 text-hero tablet:p-4 ${
-                  isActive
-                    ? 'border-accent-text bg-accent text-on-accent'
-                    : 'border-border-strong bg-surface-raised text-text-primary'
-                }`}
-              >
-                {letter}
-              </span>
-            </button>
-          )
-        })}
+        {keys.map(({ letter }, index) => (
+          <button
+            key={letter}
+            ref={(element) => {
+              keyRefs.current[index] = element
+            }}
+            type="button"
+            aria-pressed={index === activeIndex}
+            data-cursor="press"
+            onClick={() => press(index)}
+            style={{ '--order': index }}
+            className="name-key"
+          >
+            <span className="name-key-cap">
+              <span className="name-key-top flex px-1.5 py-1 text-heading tablet:px-4 tablet:py-3">{letter}</span>
+            </span>
+          </button>
+        ))}
       </div>
 
       <div className="mt-8 grid gap-x-6 gap-y-8 tablet:mt-10 laptop:grid-cols-12">

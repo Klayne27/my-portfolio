@@ -1,11 +1,32 @@
 /*
- * The keys in the hero. Each is a flat plate with a cap on it. The cap sits a little high, and drops when pressed.
+ * The keys in the hero, drawn like the caps of a real keyboard: sloped sides, a smaller top, and a hole they sink into.
+ * Light comes from above, so each side is one flat tone of the cap's own colour. That works for every colour of the site.
  * Only the cap moves, so the button and everything around it stay still.
  */
+.name-keys {
+  --plate: color-mix(in oklab, var(--raw-pressed), var(--raw-background) 45%);
+  background-color: var(--plate);
+}
+
 .name-key {
-  --key-travel: clamp(5px, 0.9vw, 12px);
+  --cap: color-mix(in oklab, var(--raw-surface-raised), white 7%);
+  --legend: var(--raw-text-primary);
+  /* How much of each side shows. The front is the tallest, because you look at a keyboard from there. */
+  --front: clamp(13px, 2.5vw, 36px);
+  --back: clamp(3px, 0.5vw, 7px);
+  --side: clamp(5px, 1.35vw, 19px);
+  --round: clamp(6px, 1.05vw, 14px);
   position: relative;
+  /* Hides the part of the cap that is down in the hole. */
+  overflow: hidden;
   aspect-ratio: 4 / 5;
+  border-radius: calc(var(--round) + 1px);
+  background-color: color-mix(in oklab, var(--plate), black 62%);
+}
+
+.name-key[aria-pressed='true'] {
+  --cap: var(--raw-accent);
+  --legend: var(--raw-on-accent);
 }
 
 @media (width >= 48rem) {
@@ -22,29 +43,54 @@
   }
 }
 
+/* The four borders are the sides. They meet in slanted corners, like the edges of a cap. */
 .name-key-cap {
   position: absolute;
-  /* Covers the plate's own edge, so a pressed cap fits exactly. */
-  inset: -1px -1px calc(var(--key-travel) - 1px);
+  inset: 1px 1px 0;
+  border-style: solid;
+  border-width: var(--back) var(--side) var(--front);
+  border-color: color-mix(in oklab, var(--cap), white 24%) color-mix(in oklab, var(--cap), black 20%)
+    color-mix(in oklab, var(--cap), black 34%) color-mix(in oklab, var(--cap), black 10%);
+  border-radius: var(--round);
+  /* A spring pushes it back up, and it stops against the top with hardly a bounce. */
   transition:
-    transform var(--duration-feedback) var(--ease-standard),
-    background-color var(--duration-feedback) var(--ease-standard);
+    transform var(--duration-scene) linear(0, 0.5 8%, 1 18%, 1.05 26%, 1 40%, 1),
+    border-color var(--duration-feedback) var(--ease-standard);
 }
 
-.name-key:active .name-key-cap,
+.name-key-top {
+  position: absolute;
+  /* Reaches over the corners where the sides meet. */
+  inset: calc(var(--round) * -0.3);
+  border-radius: var(--round);
+  border-block: 1px solid;
+  border-color: color-mix(in oklab, var(--cap), black 8%) transparent color-mix(in oklab, var(--cap), white 30%);
+  background-color: var(--cap);
+  color: var(--legend);
+  transition:
+    background-color var(--duration-feedback) var(--ease-standard),
+    border-color var(--duration-feedback) var(--ease-standard);
+}
+
+/* The chosen key stays down, like Caps Lock. It goes a little too far first, then settles. */
 .name-key[aria-pressed='true'] .name-key-cap {
-  transform: translateY(var(--key-travel));
+  transform: translateY(calc(var(--front) * 0.6));
+  transition-timing-function:
+    linear(0, 0.55 8%, 1 16%, 1.22 26%, 1.16 36%, 0.97 52%, 0.95 60%, 1.01 78%, 1), var(--ease-standard);
 }
 
 @media (hover: hover) {
-  .name-key:hover .name-key-cap {
-    transform: translateY(calc(var(--key-travel) / 2));
+  .name-key[aria-pressed='false']:hover .name-key-cap {
+    transform: translateY(calc(var(--front) * 0.12));
   }
+}
 
-  .name-key:active .name-key-cap,
-  .name-key[aria-pressed='true']:hover .name-key-cap {
-    transform: translateY(var(--key-travel));
-  }
+/* Held down: all the way to the bottom, and it follows the finger at once. */
+.name-key:active .name-key-cap,
+.name-key[aria-pressed]:active:hover .name-key-cap {
+  transform: translateY(var(--front));
+  transition-duration: calc(var(--duration-feedback) / 2), var(--duration-feedback);
+  transition-timing-function: var(--ease-standard);
 }
 
 /* The name is typed once when the page opens. The letters are readable the whole time. */
@@ -56,6 +102,13 @@
 
 @keyframes type-key {
   50% {
-    transform: translateY(var(--key-travel));
+    transform: translateY(var(--front));
+  }
+}
+
+/* High contrast mode removes the colours, so the sides show which key is chosen. */
+@media (forced-colors: active) {
+  .name-key[aria-pressed='true'] .name-key-cap {
+    border-color: Highlight;
   }
 }
