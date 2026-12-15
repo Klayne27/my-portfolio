@@ -74,15 +74,6 @@
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    /* The hero's picture falls a little behind the text. Only where the two are side by side. */
-    @media (width >= 64rem) {
-      .drift {
-        animation: drift linear both;
-        animation-timeline: scroll(root);
-        animation-range: 0 100vh;
-      }
-    }
-
     /* Squares fill in row by row, and from left to right. Their edges are always there. */
     .fill-in {
       animation: fill-in var(--ease-standard) both;
@@ -95,12 +86,6 @@
       animation-timeline: view();
       animation-range: entry 100% cover 24%;
     }
-  }
-}
-
-@keyframes drift {
-  to {
-    transform: translateY(4.5rem);
   }
 }
 

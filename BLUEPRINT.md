@@ -2,7 +2,7 @@
 
 The single source of truth for design, architecture and progress. Read it before every task. Update it after every task.
 
-**Current stage:** Phases A to G and R, and tasks L1 to L6, are done and approved. The site is live on Vercel. L7 (hero keycaps) is built and waiting for Wayne's review.
+**Current stage:** Phases A to G and R, and tasks L1 to L6, are done and approved. The site is live on Vercel. L8 (welcome instead of the hero) is built and waiting for Wayne's review.
 
 Sections 4 to 9 describe the current site.
 
@@ -84,12 +84,12 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D47 | The words for Chassets, Ourverse, the bar exam planner and Albion in `src/data/stories.js` are drafts | Wayne asked for generic text now and will revise it | Approved as drafts |
 | D48 | The projects are shown on a ring of six curved screens that turns as the visitor scrolls, like the one on valentin-chevalier.com. It replaces the wall | Wayne's choice. D44 applies here too: the look and behaviour are followed, with our own code, words, colours and fonts | Approved |
 | D49 | The ring is made with CSS 3D and Framer Motion, without a new library | Wayne allowed a well-known library if one fits. No carousel library draws a curved ring. Three.js could, but it adds at least 135 kB to a 148 kB site, and the CSS version looks the same | Approved |
-| D50 | Order of the home page: hero, About, Klayne as the featured project, the ring, Tools, Contact. "Work" in the header leads to Klayne | Wayne's choice | Approved |
+| D50 | Order of the home page: hero, About, Klayne as the featured project, the ring, Tools, Contact. "Work" in the header leads to Klayne | Wayne's choice | Approved. Since D73 the welcome with the About text comes first, then the logo strip |
 | D51 | Klayne gets its own section with the three scenes from the old Selected work, and stays on the ring too, which is now called "All projects" | Wayne's biggest project. The section and the ring show different screens of it | Approved |
 | D52 | A photo of Wayne, made into a card, starts beside an intro line and travels down to its place beside the About text. It crosses the page, turns over once and straightens | Wayne's idea and photo. It replaces the margin note effect planned in D42 | Replaced by D70 |
 | D53 | Chassets comes before B2B Billiards everywhere | Wayne changed the order in `projects.js` and `pages.js` | Approved |
 | D54 | The hero, Tools and Contact effects are CSS animations tied to the scroll, not JavaScript | Adds nothing to the first load and nothing for the processor. Browsers without this feature show the finished state, so nothing is lost | Approved |
-| D55 | The hero shows Wayne's name as five keyboard keys, with no projects in it. It replaces the project sentence (D9, D25 to D27), which is commented out in `HomePage.jsx` and keeps its files | Wayne found the projects repetitive in every section, and left the idea to Claude. It leads into "away from the keyboard" | Approved |
+| D55 | The hero shows Wayne's name as five keyboard keys, with no projects in it. It replaces the project sentence (D9, D25 to D27), which is commented out in `HomePage.jsx` and keeps its files | Wayne found the projects repetitive in every section, and left the idea to Claude. It leads into "away from the keyboard" | Replaced by D73 |
 | D56 | A slow strip of single-colour logos sits under the hero, and can be held or dragged. This is the one exception to the rules against logo walls and content that moves by itself | Asked for by Wayne. It has a pause button, because anything that keeps moving must be possible to stop | Approved |
 | D57 | On phones the tools section shows one project at a time, as a checklist of all 13 tools | Wayne found the long text list hard to read. The table stays on larger screens | Approved |
 | D58 | The logo shapes come from simpleicons.org (CC0), copied into `public/logos.svg`. No package is added | One small file, and nothing added to the JavaScript | Approved |
@@ -104,9 +104,10 @@ The whole blueprint was approved on 2026-12-13. Approving the blueprint does not
 | D67 | Links in the header land at once, also within the page. Gliding there was tried and taken out again | Wayne: passing the project ring on the way made it feel bad | Approved |
 | D68 | `qrcode.react` draws a QR code for the site in the contact section. It loads separately and is always dark on light | Wayne's choice of library. Many phones cannot read a light code on a dark background | Approved |
 | D69 | The photo card may pass over "{ still learning }" on wide windows while scrolling | Wayne set that timing and keeps it | Replaced by D70 |
-| D70 | The photo card is the Lanyard from React Bits, drawn in 3D with `three`. It hangs beside the intro, falls, and drops in again beside the About text | Wayne chose the component and left the execution to Claude. D49 turned `three` down for the ring because of its size, so here it only loads after the first sign of a visitor | Approved |
+| D70 | The photo card is the Lanyard from React Bits, drawn in 3D with `three`. It hangs beside the intro, falls, and drops in again beside the About text | Wayne chose the component and left the execution to Claude. D49 turned `three` down for the ring because of its size, so here it only loads after the first sign of a visitor | Approved. Since D73 it hangs in one place, beside the welcome |
 | D71 | The component's code is in `src/vendor/`, with its licence and a list of what was changed. It may be used in this site, but not sold or shared on its own | Its licence is MIT with the Commons Clause | Approved |
-| D72 | The hero keys look like real keycaps: sloped sides, a smaller top, and a hole in a keyboard plate that they sink into. The sides are flat tones mixed from the theme's own colours, with no gradients or shadows | Wayne wanted them realistic, also when pressed. Flat tones keep the design rules and follow every colour | Approved. The look waits for his review |
+| D72 | The hero keys look like real keycaps: sloped sides, a smaller top, and a hole in a keyboard plate that they sink into. The sides are flat tones mixed from the theme's own colours, with no gradients or shadows | Wayne wanted them realistic, also when pressed. Flat tones keep the design rules and follow every colour | Replaced by D73 before review |
+| D73 | The hero and its name keys are gone, and so are the earlier hero's files. The home page opens with a welcome, "Hi, I'm Wayne. Welcome to my **portfolio.**", and the About text below it. A switch shows the text short or in full, and the short one is shown first. The lanyard hangs beside it | An employer Wayne knows found the hero unnecessary. Wayne chose the switch from three ideas, so people with little time get the short version | Approved. The look and words wait for his review |
 
 ## 2. Open questions
 
@@ -259,7 +260,7 @@ No text is placed on a mat. A tile's name sits on its own bar in the background 
 
 | Role | Size | Weight | Line height | Tracking |
 |---|---|---|---|---|
-| Hero sentence | `clamp(2.5rem, 6vw, 5.5rem)` | 600 | 1.02 | -0.035em |
+| Hero size | `clamp(2.5rem, 6vw, 5.5rem)` | 600 | 1.02 | -0.035em |
 | Section heading | `clamp(1.875rem, 3.5vw, 3rem)` | 600 | 1.08 | -0.025em |
 | Project title | `clamp(1.5rem, 2.5vw, 2.25rem)` | 600 | 1.15 | -0.02em |
 | Story text (Newsreader) | 1.25rem | 400 | 1.55 | 0 |
@@ -285,7 +286,7 @@ Text lines stay under 62 characters, using the `measure` utility for body text a
 | `--duration-scene` | 420ms | Theme wipe, page change |
 | `--ease-standard` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | Everything except the scroll spring |
 
-Only the hero has an entrance animation. Scroll effects follow the rules in section 7.
+Only the loading screen and the lanyard have an entrance. Scroll effects follow the rules in section 7.
 
 ## 6. Pages and sections
 
@@ -309,42 +310,27 @@ Five small keys in the middle of the window, typed from W to E as they turn lime
 
 Only on the home page. Rows of flat bars, like code seen from far away, that scroll with the page. With a mouse, the bars within about 230px of the pointer light up, dimmer over muted text so it stays readable. Phones see the faint bars only. Colours: `--raw-line` and `--raw-line-lit`.
 
-### Hero
+### Welcome and About
 
-"Hi, I'm", then five large keys: W, A, Y, N, E. One key is always down, in lime, and chooses the line under the keys. Each line starts with its own letter. The words are in `nameKeys` in `site.js`.
+The first section of the home page, with the id `about`. Words are in `about` in `site.js`.
 
-- Supporting line: "Self-taught developer. I mostly make web apps for people I know." Link: "See the work".
-- Press by mouse, touch or Tab and Enter. Once a key has focus, typing a letter of the name works too.
-- The keys are drawn as keycaps in a keyboard plate (D72). Holding one pushes it to the bottom. After letting go it stays a little above that, like Caps Lock, and the key that was down comes back up.
-- It never changes by itself. The keys dip once, in order, when the page opens.
-- Space for the longest line is reserved, so nothing below moves.
-- For screen readers the heading is "Hi, I'm Wayne."
+- **Heading:** "Hi, I'm Wayne. Welcome to my **portfolio.**" in hero size. Only the last word is marked.
+- **Length switch:** two buttons, "Short" and "The full story", in a group called "How much to read". Short is chosen first. The chosen text fades in over 240ms. What is below moves with it, because only the visitor's own press causes that.
+- **Short:** "Self-taught developer. I mostly make web apps for people I know. The biggest one is Klayne, a place to study with friends online."
+- **The full story:** the two About paragraphs below.
+- **Under the text:** "950 hours of focus time logged in my own app.", the link "See the work", and "{ still learning }" in heading size, which is left out on phones. Nothing here moves with the scroll.
+- **Lanyard:** Wayne's photo as a badge on a lanyard, drawn in 3D. From tablet up it hangs in the right 41% of the section, from the header's line. On phones it hangs under the text. It loads at the first sign of a visitor, drops in once its place is in view, and falls away when it leaves.
+- **The badge:** photo, name and "Self-taught developer" on a light card, with "W." on the back. The back, the band and the small square follow the colour a visitor has chosen. `badge.js` draws them.
+- It can be dragged, and a press turns it over. A finger moving up or down on it still scrolls the page. It stops drawing once it hangs still.
+- **Reduced motion, no WebGL, or code that does not load:** the photo as a still card in the same place.
+
+> I taught myself to code by building things I wanted to use. In June 2025 I started Klayne, a place to study with friends online. I worked on it every day, stopped for five months, then came back and saw how much I had learned.
+>
+> Since then I've kept making things for people around me. I like the part where someone actually uses it.
 
 ### Logo strip
 
-Right under the hero. Fifteen small logos with their names, in muted text, moving left at 28px a second. Holding stops it, dragging moves it, and after letting go it glides back to its own speed. Up and down still scrolls the page on phones. A button at the right end pauses it. With reduced motion it is a plain list.
-
-### Earlier hero, switched off (D55)
-
-> I'm Wayne. I built **a study app** for **friends who study online**.
-
-The two marked parts are one button. Pressing it moves to the next project, changing the words, mat and screenshot together.
-
-| Project | What | For |
-|---|---|---|
-| Klayne | a study app | friends who study online |
-| B2B Billiards | a booking concept | a real billiards hall |
-| Chassets | a budget app | me and someone I know |
-| Albion | a market simulator | a game I play |
-
-- Supporting line: "Self-taught developer. I mostly make web apps for people I know."
-- Link: "See the work"
-- It never changes by itself.
-- Desktop: the sentence spans columns 1 to 8 and the preview overlaps columns 7 to 12. Mobile and tablet: the preview sits below the sentence.
-- The preview starts at the third line. The first two lines may use all 8 columns, and the rest wrap before the mat.
-- A small arrow ends the sentence and belongs to the button.
-- Space for the longest sentence is reserved so nothing below moves.
-- The preview moves slower than the text as the page scrolls away, by up to 72px. Laptop and desktop only, where the two are side by side.
+Right under the welcome. Fifteen small logos with their names, in muted text, moving left at 28px a second. Holding stops it, dragging moves it, and after letting go it glides back to its own speed. Up and down still scrolls the page on phones. A button at the right end pauses it. Wayne commented the button out in commit 851cdfd. With reduced motion it is a plain list.
 
 ### All projects
 
@@ -365,24 +351,6 @@ Heading: "All projects". Six curved screens stand on a ring in the middle of the
 | Reduced motion, or a window under 34rem tall | A plain list: two columns from tablet up, one on phones |
 
 `/#project-<slug>` leads to one project on the ring. "Close" on a project page uses it.
-
-### Intro and About
-
-Wayne's photo is a badge on a lanyard, drawn in 3D. It hangs from the line above a section, and there is only one at a time. Right under the hero.
-
-- **Intro:** "This is me, away from **the keyboard.**" in hero size, with the lanyard at the right, from tablet up.
-- **Scrolling down:** once the About section reaches 70% of the window, the lanyard falls out of the intro. Half a second later it drops in at the left of the About text, bounces and swings. Scrolling back up does the same the other way.
-- **On phones:** there is one lanyard, between the two texts. It drops in when it scrolls into view.
-- **The badge:** photo, name and "Self-taught developer" on a light card, with "W." on the back. The back, the band and the small square follow the colour a visitor has chosen. `badge.js` draws them.
-- It can be dragged, and a press turns it over. A finger moving up or down on it still scrolls the page. It stops drawing once it hangs still.
-- **The note in braces:** "{ still learning }", in hero size, ends the About text. It slides in from the right and the braces close around it. Left out on phones.
-- **Reduced motion, no WebGL, or code that does not load:** the photo as a still card beside the text.
-
-> I taught myself to code by building things I wanted to use. In June 2025 I started Klayne, a place to study with friends online. I worked on it every day, stopped for six months, then came back and saw how much I had learned.
->
-> Since then I've kept making things for people around me. I like the part where someone actually uses it.
-
-Under the text: "950 hours of focus time logged in my own app."
 
 ### Featured project
 
@@ -434,12 +402,12 @@ The same four parts for every project:
 | Tooltips | Theme switch and the squares in the tools table | Not needed to understand anything | No movement |
 | Project ring | Turns as the page scrolls. The front screen grows by 2.5% under the pointer | Same, and it can be swiped | A plain list |
 | Project name | Lights up from left to right as its screen arrives | Same | Always lit |
-| Lanyard | Drops in, swings and bounces. Falls out of the intro and drops in beside the About text. Drag it, or press it to turn it over | Same, in one place. Drag sideways, scroll over it freely | A still photo card |
+| Lanyard | Drops in, swings and bounces when its place comes into view, and falls away when it leaves. Drag it, or press it to turn it over | Same, under the text. Drag sideways, scroll over it freely | A still photo card |
 | Note in braces | The words slide in from the right, then the braces close around them | Left out on phones | Stands still |
 | Loading screen | The name is typed once, then the keys fade and the site fades in over 850ms | Same | Still keys, no fade |
 | Code background | Bars near the pointer light up and trail it a little | Faint bars only | Lights up without trailing |
 | Featured screen | Grows into place while scrolling. Its three names choose the screen | Tap a name | Stays the same size |
-| Name keys | The key follows the press at once, bounces a little and settles down in 420ms, while the last one comes back up. It turns lime, and its line fades in over 240ms. The keys dip once when the page opens | Tap | No dip or bounce, 100ms fade |
+| About length | The chosen text fades in over 240ms | Same | 100ms fade |
 | Logo strip | Moves slowly. Hold, drag or pause it | Drag sideways | A list that lies still |
 | Tools squares | Fill in row by row while scrolling | Fill in when a project is chosen | Always full |
 | Email line | Draws itself while scrolling, thickens on hover | Draws itself | Always complete |
@@ -484,7 +452,7 @@ The same four parts for every project:
 |---|---|
 | Theme and colour | `ThemeProvider` context, and the `data-theme` and `data-palette` attributes |
 | Front project on the ring | The scroll position, so the scroll bar, buttons, links and Back always agree |
-| Pressed key in the hero, chosen project in Tools, mobile menu | Local component state |
+| Length of the About text, chosen project in Tools, mobile menu | Local component state |
 | Cursor and scroll position | Motion values, so React does not re-render |
 
 Add Zustand or Immer only if this table stops being enough, and ask first.
@@ -516,22 +484,22 @@ public/
 src/
   main.jsx
   App.jsx
-  styles/       index.css, tokens.css, palettes.css, base.css, transitions.css, gallery.css, carousel.css, meet.css, effects.css, keys.css, loader.css
+  styles/       index.css, tokens.css, palettes.css, base.css, transitions.css, gallery.css, carousel.css, meet.css, effects.css, loader.css
   data/         projects.js, tools.js, links.js, site.js (section copy), pages.js (titles, descriptions, live address), stories.js (drafts)
   context/      ThemeProvider.jsx, themeContext.js
   hooks/        useTheme.js, useMediaQuery.js, usePageMeta.js
-  lib/          motion.js, gallery.js, carousel.js, heroSizes.js
+  lib/          motion.js, gallery.js, carousel.js
   vendor/       Lanyard from React Bits, with its licence
   components/
     layout/     Layout, Header, HomeLink, ScrollProgress, CursorTag, SmoothScroll (these three loaded separately), Tooltips, Footer, PageError
     ui/         ThemeSwitch, PaletteButton, TextLink, Button, ProjectMat, Screenshot, Swap, CopyButton
   features/
-    hero/       NameKeys. Hero, HeroSentence and HeroPreview are switched off
+
     backdrop/   CodeLines (loaded separately)
     logos/      LogoStrip, MovingLogos (loaded separately), Logos
     tools/      ToolsTable, ToolsPicker (phones)
     contact/    Contact, SiteCode (loaded separately)
-    about/      About, PhotoPrint, useLanyardPlace, PhotoLanyard and badge (these two loaded separately)
+    about/      About, AboutLength, PhotoPrint, useLanyardDrop, PhotoLanyard and badge (these two loaded separately)
     featured/   FeaturedProject
     projects/   Projects, ProjectRing, RingScreens (loaded separately), ProjectText, ProjectList
     project/    ProjectGallery, ProjectIntro, ProjectFacts, NextProject
@@ -558,9 +526,8 @@ App
     Pages, with the crossfade from the browser's View Transitions
       HomePage
         CodeLines
-        NameKeys
+        About > AboutLength, PhotoLanyard > Lanyard, or PhotoPrint
         LogoStrip > MovingLogos > Logos
-        About > PhotoLanyard > Lanyard, or PhotoPrint
         FeaturedProject
         Projects > ProjectRing > RingScreens, ProjectText
         Projects > ProjectList > ProjectText (reduced motion and short windows)
@@ -573,7 +540,7 @@ App
     CursorTag, SmoothScroll, Tooltips
 ```
 
-`ProjectMat`, `Screenshot` and `Swap` (shows one screen at a time) are shared by the hero, the project list and the project pages.
+`ProjectMat`, `Screenshot` and `Swap` (shows one screen at a time) are shared by the featured project, the project list and the project pages.
 
 ### Project data shape
 
@@ -583,7 +550,6 @@ App
   name: 'B2B Billiards',
   year: '2026',
   madeFor: ['business'],      // community, person, business, myself. One or more
-  hero: { what: 'a booking site', who: 'a billiards hall' },
   summary: '',
   tools: ['react', 'express'],
   state: '',
@@ -619,11 +585,11 @@ This is the one place in JavaScript where hex values are allowed.
 | | K6 | Daily Wordle, solved | Desktop | Page |
 | | K7 | Home feed with posts, a drawing and hashtags | Desktop | Featured project, ring, page |
 | | K8 | Wayne's profile with a study calendar | Desktop | Page |
-| B2B Billiards | B1 | Booking grid with some hours taken | Desktop | Hero, ring, page |
+| B2B Billiards | B1 | Booking grid with some hours taken | Desktop | Ring, page |
 | | B2 | Payment step with the countdown | Phone | Page |
 | | B3 | The owner's day on one screen | Desktop | Page |
 | | B4 | The owner approving a payment | Phone | Page |
-| Chassets | C1 | Dashboard | Phone | Hero, ring, page |
+| Chassets | C1 | Dashboard | Phone | Ring, page |
 | | C2 | Budgets, one of them nearly used up | Phone | Ring, page |
 | | C3 | Calendar | Phone | Ring, page |
 | | C4 | Dashboard in another colour theme | Phone | Page |
@@ -634,7 +600,7 @@ This is the one place in JavaScript where hex values are allowed.
 | | P2 | One subject opened to single topics | Desktop | Page |
 | | P3 | Flashcard | Desktop | Page |
 | | P4 | All six subjects with their progress | Desktop | Page, first |
-| Albion market simulator | A1 | Market list | Desktop | Hero, ring, page |
+| Albion market simulator | A1 | Market list | Desktop | Ring, page |
 | | A2 | Selling from the inventory | Desktop | Page |
 | | A3 | Inventory after a few purchases | Desktop | Page |
 
@@ -726,7 +692,8 @@ Asked for by Wayne before launch. Built after G2 and before G3. The order keeps 
 - [x] **L4. Featured project and ring.** Asked for by Wayne. *Needs: L3.* Accept: Wayne approves the new look of the featured project.
 - [x] **L5. Planner screen and QR code.** Asked for by Wayne. *Needs: L4.* Accept: Wayne approves the new picture, and the code can be read in every colour.
 - [x] **L6. Lanyard.** Asked for by Wayne. *Needs: L5.* Accept: Wayne approves the look, and the first load stays under its limit.
-- [x] **L7. Keycaps in the hero.** Asked for by Wayne. *Needs: L6.* Accept: Wayne approves the look and the press.
+- [x] **L7. Keycaps in the hero.** Asked for by Wayne. *Needs: L6.* Replaced by L8 before review.
+- [x] **L8. Welcome instead of the hero.** Asked for by Wayne. *Needs: L7.* Accept: Wayne approves the look and the words.
 
 ### Phase H: Optional
 
@@ -805,3 +772,4 @@ Lighthouse scores change from run to run, so use the median of five, on a compre
 | 2026-12-14 | L6, lanyard | Replaces the photo card and its scroll animation. On a 1280 x 720 window the two sections went from 2.1 to 1.9 windows tall. 77 new checks pass at seven sizes from 320 to 1920px: it hangs inside its space, drag, press, colours, quick scrolling back and forth, a finger scrolling over it, axe, no layout shift, and the still card with reduced motion, without WebGL and with blocked code. Changed in the component: dropping in and falling out, scrolling by touch, and stopping when still, which it never did. The 172 checks for L3, 244 for L4 and 327 for L1 pass. The old card checks no longer apply. Nothing of it loads before a visitor moves, scrolls or types. First-load JavaScript is 149.9 kB compressed of 150 kB. Lighthouse and a real phone still have to be checked |
 | 2026-12-14 | L6, live check | Wayne approved L3, L5 and L6. Lighthouse mobile on the live site: accessibility, best practices and SEO are 100 on all seven pages, and layout shift is 0. The computer ran about five times slower than at the L2 check for part of the test, so performance looked lower there: home 88, Albion 88, the planner 93, and the other four 98 to 100. With the simulated slowdown adjusted, home is 99 and Albion 100, median of five. The lanyard does not load during the test, so its cost is not in these scores |
 | 2026-12-14 | L7, keycaps in the hero | Only the keys' styles and markup changed. Tested in Chrome: 27 new checks pass, for the press, hover, hold, typing, reduced motion and all twelve colour versions with axe. They were also looked at from 320 to 1600px and in high contrast mode. Of the 326 L1 checks run, 324 pass. One measured a key while the tap still held it. The other is the logo strip not returning to its speed after a hold or throw, which comes from commit 851cdfd and not from this task. That commit also took out the pause button that D56 describes. First-load JavaScript is 149.9 kB compressed of 150 kB |
+| 2026-12-15 | L8, welcome instead of the hero | The name keys, the keycaps from L7, the earlier hero's three files, `heroSizes.js`, `keys.css`, the `hero` field of each project and the hero's scroll effect are deleted. The welcome and the About text are one section at the top, with a short and a full version. The lanyard hangs in one place, so the fall between two places is gone. The note in braces no longer moves with the scroll, because at the top of the page it could start half out of view. New share image for the home page. Tested in Chrome: 384 new checks pass at seven widths from 320 to 1920px, both themes, with and without reduced motion. They cover the heading, the switch by mouse, touch and keyboard, the lanyard waiting for a visitor and staying clear of the text, the still card without WebGL or with blocked code, the header link to About, layout shift and axe. The 172 colour checks pass. Of the 244 featured project checks, 24 fail: commit 851cdfd took out the chosen ring picture of Klayne and the planner, so the ring shows their first screen. The L1 checks were not run, because they are built around the keys. First-load JavaScript is 149.1 kB compressed of 150 kB |

@@ -2,7 +2,6 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { pages, projectPages, siteUrl } from '../src/data/pages.js'
 import { getProject } from '../src/data/projects.js'
-// import { heroSizes } from '../src/lib/heroSizes.js'
 import { screenSizes } from '../src/lib/gallery.js'
 
 const escape = (text) =>
@@ -11,11 +10,10 @@ const escape = (text) =>
 const { notFound, home } = pages
 const publicPages = [home, ...Object.values(projectPages)]
 
-// The picture each page opens with, and how wide it is shown. The home page opens without one.
-const firstPictures = new Map([
-  // For the earlier hero: [home, { slug: 'klayne', sizes: heroSizes.desktop }],
-  ...Object.entries(projectPages).map(([slug, page]) => [page, { slug, sizes: screenSizes(getProject(slug).views[0]) }]),
-])
+// The picture each project page opens with, and how wide it is shown. The home page opens without one.
+const firstPictures = new Map(
+  Object.entries(projectPages).map(([slug, page]) => [page, { slug, sizes: screenSizes(getProject(slug).views[0]) }]),
+)
 
 /* Asks for the first picture right away. Otherwise the browser only finds it once React has drawn the page. */
 function preloadPicture(page) {

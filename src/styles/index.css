@@ -9,7 +9,6 @@
 @import './carousel.css';
 @import './meet.css';
 @import './effects.css';
-@import './keys.css';
 @import './loader.css';
 
 /* Where project galleries move sideways. The same conditions are in gallery.css and lib/gallery.js. */

@@ -10,7 +10,6 @@ export const audiences = [
 ]
 
 /*
- * hero     fills the sentence "I built [what] for [who]." Only projects that have it appear there.
  * mat      flat colour behind screenshots. This file is the only place in JavaScript for hex values.
  * views    screenshots in public/projects/<slug>/<id>-<width>.avif and .webp.
  *          Desktop ones are 800 and 1600px wide (16:10). `device: 'phone'` ones are 390 and 780px (390:844).
@@ -24,7 +23,6 @@ export const projects = [
     name: 'Klayne',
     year: '2025 to 2026',
     madeFor: ['community'],
-    hero: { what: 'a study app', who: 'friends who study online' },
     summary: 'A social app for people who study. Post, chat, and keep each other company while you work.',
     tools: [
       'javascript',
@@ -104,7 +102,6 @@ export const projects = [
     name: 'Chassets',
     year: '2026',
     madeFor: ['person', 'myself'],
-    hero: { what: 'a budget app', who: 'me and someone I know' },
     summary: 'A budget app in Philippine pesos, made for two people. Each has their own profile and PIN.',
     tools: [
       'javascript',
@@ -158,7 +155,6 @@ export const projects = [
     name: 'B2B Billiards',
     year: '2026',
     madeFor: ['business'],
-    hero: { what: 'a booking concept', who: 'a real billiards hall' },
     summary: 'A booking demo for a three-table hall in Caloocan. It isn’t finished, and the hall didn’t hire me or use it.',
     tools: [
       'javascript',
@@ -210,7 +206,6 @@ export const projects = [
     name: 'Ourverse',
     year: '2026',
     madeFor: ['person'],
-    hero: null,
     summary: 'A private app for two people to keep their memories, letters and plans.',
     tools: [
       'javascript',
@@ -254,7 +249,6 @@ export const projects = [
     name: 'Bar exam planner',
     year: '2026',
     madeFor: ['person'],
-    hero: null,
     summary: 'The Philippine bar exam syllabus as a checklist, made for someone preparing to take it.',
     tools: [
       'javascript',
@@ -296,7 +290,6 @@ export const projects = [
     name: 'Albion market simulator',
     year: '2025',
     madeFor: ['myself'],
-    hero: { what: 'a market simulator', who: 'a game I play' },
     summary: 'Real market prices from Albion Online, and a pretend wallet to trade with.',
     tools: ['javascript', 'react', 'tailwind', 'tanstack-query', 'redux-toolkit'],
     state: 'Live',

@@ -3,8 +3,6 @@ import { pages } from '../data/pages.js'
 import About from '../features/about/About.jsx'
 import Contact from '../features/contact/Contact.jsx'
 import FeaturedProject from '../features/featured/FeaturedProject.jsx'
-// import Hero from '../features/hero/Hero.jsx'
-import NameKeys from '../features/hero/NameKeys.jsx'
 import LogoStrip from '../features/logos/LogoStrip.jsx'
 import Projects from '../features/projects/Projects.jsx'
 import ToolsTable from '../features/tools/ToolsTable.jsx'
@@ -21,11 +19,8 @@ export default function HomePage() {
       <Suspense fallback={null}>
         <CodeLines />
       </Suspense>
-      {/* The earlier hero, with the project sentence. To bring it back, also restore its picture in build/pageFiles.js. */}
-      {/* <Hero /> */}
-      <NameKeys />
-      <LogoStrip />
       <About />
+      <LogoStrip />
       <FeaturedProject />
       <Projects />
       <ToolsTable />

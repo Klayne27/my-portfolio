@@ -1,34 +1,5 @@
 // Words for the page sections. Project words are in projects.js.
 
-// The five keys that spell his name. Each line starts with its own letter.
-export const nameKeys = {
-  greeting: 'Hi, I’m',
-  name: 'Wayne',
-  hint: 'Press a letter.',
-  keysLabel: 'The letters of my name',
-  keys: [
-    { letter: 'W', line: 'What I like most is when someone actually uses the thing I made.' },
-    { letter: 'A', line: 'A simple Twitter clone turned into the biggest app I’ve made.' },
-    { letter: 'Y', line: 'You can write to me if you have something in mind.' },
-    { letter: 'N', line: 'Not always in a straight line. I stopped for months once, then came back.' },
-    { letter: 'E', line: 'Each app was made for someone. Sometimes that someone is me.' },
-  ],
-  intro: 'Self-taught developer. I mostly make web apps for people I know.',
-  action: 'See the work',
-}
-
-// The earlier hero, switched off in HomePage.jsx.
-export const hero = {
-  greeting: 'I’m Wayne.',
-  // Joined with each project: "I built [what] for [who]."
-  built: 'I built',
-  join: 'for',
-  // Tells screen readers what pressing the sentence does.
-  next: 'Shows the next project',
-  intro: 'Self-taught developer. I mostly make web apps for people I know.',
-  action: 'See the work',
-}
-
 // Shown next to screenshots of projects that have demoData.
 export const demoNote = 'Shown with demo data'
 
@@ -38,7 +9,6 @@ export const cursorLabels = {
   view: 'View project',
   open: 'Open',
   copy: 'Copy',
-  press: 'Press',
   drag: 'Drag',
 }
 
@@ -68,21 +38,26 @@ export const featured = {
   liveLink: 'Visit Klayne',
 }
 
+// The welcome at the top of the home page, with the About text in two lengths.
 export const about = {
-  // The large line above the section. The second part is marked in lime.
-  intro: 'This is me, away from',
-  introMark: 'the keyboard.',
-  // Stands in curly braces beside the photo card, on wide windows.
-  braces: 'still learning',
-  photoName: 'Wayne Austria',
-  photoRole: 'Self-taught developer',
-  photoAlt: 'A black and white photo of Wayne at a table, looking off to the right.',
-  title: 'About',
+  greeting: 'Hi, I’m Wayne.',
+  // The second line of the heading. Its last word is marked in lime.
+  welcome: 'Welcome to my',
+  welcomeMark: 'portfolio.',
+  lengthsLabel: 'How much to read',
+  lengths: { short: 'Short', full: 'The full story' },
+  short: 'Self-taught developer. I mostly make web apps for people I know. The biggest one is Klayne, a place to study with friends online.',
   paragraphs: [
     'I taught myself to code by building things I wanted to use. In June 2025 I started Klayne, a place to study with friends online. I worked on it every day, stopped for five months, then came back and saw how much I had learned.',
     'Since then I’ve kept making things for people around me. I like the part where someone actually uses it.',
   ],
   note: '950 hours of focus time logged in my own app.',
+  // Stands in curly braces under the text, on wide windows.
+  braces: 'still learning',
+  action: 'See the work',
+  photoName: 'Wayne Austria',
+  photoRole: 'Self-taught developer',
+  photoAlt: 'A black and white photo of Wayne at a table, looking off to the right.',
 }
 
 export const toolsSection = {

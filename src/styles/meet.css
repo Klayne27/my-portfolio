@@ -1,6 +1,6 @@
 /*
- * The intro and the About section. A lanyard with Wayne's photo hangs from the line above each of them,
- * one at a time. The heights are set here, so nothing jumps while it loads.
+ * The welcome at the top of the home page. A lanyard with Wayne's photo hangs beside the text, or under it on phones.
+ * The height is set here, so nothing jumps while it loads.
  */
 .meet {
   --hang-height: clamp(24rem, 76svh, 34rem);
@@ -8,12 +8,11 @@
 
 @media (width >= 48rem) {
   .meet {
-    --intro-height: clamp(30rem, calc(100svh - var(--header-height)), 48rem);
-    --hang-height: clamp(32rem, 88svh, 46rem);
+    --hang-height: clamp(32rem, calc(100svh - var(--header-height)), 46rem);
   }
 }
 
-/* The words in braces at the end of the text. Only on wide windows, where they have room. */
+/* The words in braces under the text. Only on wide windows, where they have room. */
 .code-note {
   display: none;
 }
@@ -24,33 +23,14 @@
   }
 }
 
-@media (width >= 48rem) and (prefers-reduced-motion: no-preference) {
-  /* The words slide in from the right, then the braces close around them. */
-  @supports (animation-timeline: view()) {
-    .code-note {
-      animation: enter-note linear both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 13%;
-    }
-
-    .code-brace {
-      display: inline-block;
-      animation: close-brace var(--ease-standard) both;
-      animation-timeline: view();
-      animation-range: cover 8% cover 24%;
-    }
-  }
+/* The About text after switching its length. */
+.fade-in {
+  animation: fade-in var(--duration-change) var(--ease-standard);
 }
 
-@keyframes enter-note {
+@keyframes fade-in {
   from {
-    transform: translateX(calc(100% + var(--page-gutter) + 5vw));
-  }
-}
-
-@keyframes close-brace {
-  from {
-    transform: translateX(var(--from));
+    opacity: 0;
   }
 }
 
