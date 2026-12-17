@@ -92,7 +92,7 @@ export const projects = [
       },
     ],
     links: {
-      live: 'https://klayne.onrender.com',
+      live: 'https://klayne.onrender.com/demo',
       // PLACEHOLDER: use 'https://github.com/Klayne27/klayne' once Wayne has replaced the README images.
       code: null,
       story: '/work/klayne',
